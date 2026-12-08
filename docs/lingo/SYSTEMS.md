@@ -34,8 +34,7 @@ The [platform program](../../examples/lingo/platform-observations.lingo) imports
 these actual response envelopes into shared typed objects, computes Task eligibility,
 explores a policy scenario and reopens the same world. The service verifier runs this
 stage against freshly captured results in two separate native processes. See
-[shared classes](../LINGO_PLATFORM.md), [stored worlds](WORLDS.md), and the
-[retained service and foundation evidence](../../reports/lingo-foundation-20260910/services/services-verification.json).
+[shared classes](../LINGO_PLATFORM.md), [stored worlds](WORLDS.md).
 
 With the three services already configured and a known pure `local:uppercase` tool registered in the selected Autobot service:
 
@@ -173,4 +172,4 @@ python3 scripts/verify_lingo_services.py \
 
 The launcher creates fresh local service state, registers the existing Autobot uppercase callable in the real Tool Management app, generates temporary authentication credentials, runs the combined script, verifies Router execution/billing tables remain empty, and stops its own service processes. It requires the native GraphSub release binary plus Autobot and Router `.venv` environments. Missing dependencies fail explicitly. Endpoint/path overrides are available in `--help`.
 
-Run `make test-lingo`, `make test-lingo-operator`, `make test-lingo-systems` and `make test-gate-claims`. The systems test distinguishes adversarial transport fixtures from optional actual-service proof. See [retained cross-system evidence](../../reports/lingo-systems-20260909/REVIEW.md) and the [GraphSub browse contract](../operator/LIVE_BROWSE.md) for tested identities and remaining boundaries.
+Run `make test-lingo`, `make test-lingo-operator`, `make test-lingo-systems` and `make test-gate-claims`. The systems test distinguishes adversarial transport fixtures from optional actual-service proof. See the [GraphSub browse contract](../operator/LIVE_BROWSE.md) for tested identities and remaining boundaries.

@@ -775,10 +775,11 @@ test-lingo-systems: dsco
 	python3 tests/test_lingo_systems.py ./dsco
 
 # embedded_data.c and tools.c pull in the generated registry.
-$(OBJ_DIR)/embedded_data.o: include/embedded_data_registry.h include/embedded_key.gen.h
-$(OBJ_DIR)/tools.o: include/embedded_data_registry.h
-$(DEBUG_OBJ_DIR)/embedded_data.o: include/embedded_data_registry.h include/embedded_key.gen.h
-$(TEST_OBJ_DIR)/embedded_data.o: include/embedded_data_registry.h include/embedded_key.gen.h
+EMBED_CONSUMER_DIRS := $(OBJ_DIR) $(DEBUG_OBJ_DIR) $(TEST_OBJ_DIR) $(TEST_COVERAGE_OBJ_DIR) \
+                      $(ASAN_OBJ_DIR) $(UBSAN_OBJ_DIR) $(ASAN_TEST_OBJ_DIR) $(UBSAN_TEST_OBJ_DIR) \
+                      $(ASAN_UBSAN_TEST_OBJ_DIR) $(TSAN_TEST_OBJ_DIR)
+$(addsuffix /tools.o,$(EMBED_CONSUMER_DIRS)): $(GENERATED_REGISTRY)
+$(addsuffix /embedded_data.o,$(EMBED_CONSUMER_DIRS)): $(GENERATED_REGISTRY) include/embedded_key.gen.h
 
 # The __cstring decryptor runs at constructor priority 101 — before libSystem
 # initializes __stack_chk_guard — so it must be stack-protector-free (a canary

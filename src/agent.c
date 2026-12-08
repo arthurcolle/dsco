@@ -6541,6 +6541,25 @@ bool agent_run(const char *api_key, const char *model, const char *topology_name
         }
 
         /* ── Slash commands ────────────────────────────────────────────── */
+        /* A longer command word is not an argument to a shorter one. Resolve
+         * exact names first (e.g. /model and /models), including the /pool alias. */
+        if (input_buf[0] == '/') {
+            size_t word = strcspn(input_buf, " \t");
+            bool exact = word == 5 && !strncmp(input_buf, "/pool", 5);
+            bool collision = false;
+            for (int i = 0; !exact && s_slash_commands[i].command; i++) {
+                const char *name = s_slash_commands[i].command;
+                size_t n = strcspn(name, " ");
+                if (word >= n && !strncmp(input_buf, name, n)) {
+                    if (word == n) exact = true;
+                    else collision = true;
+                }
+            }
+            if (!exact && collision) {
+                tui_error("unknown command; use /help for command names");
+                continue;
+            }
+        }
 
         if (strncmp(input_buf, "/zoom", 5) == 0 &&
             (input_buf[5] == '\0' || isspace((unsigned char)input_buf[5]))) {
@@ -7292,11 +7311,9 @@ bool agent_run(const char *api_key, const char *model, const char *topology_name
             for (const char *c = bname; *c && si < 63; c++) {
                 safe[si++] = (isalnum((unsigned char)*c) || *c == '-' || *c == '_') ? *c : '_';
             }
-            const char *bhome = getenv("HOME");
-            if (!bhome)
-                bhome = "/tmp";
-            char bpath[600];
-            snprintf(bpath, sizeof(bpath), "%s/.dsco/sessions/_branch_%s.json", bhome, safe);
+            char bpath[600], slot[80];
+            snprintf(slot, sizeof(slot), "_branch_%s", safe);
+            session_file_path(slot, bpath, sizeof(bpath));
             if (conv_save(&conv, bpath)) {
                 char msg[256];
                 snprintf(msg, sizeof(msg), "branch '%s' saved (%d messages)", safe, conv.count);
@@ -7365,8 +7382,8 @@ bool agent_run(const char *api_key, const char *model, const char *topology_name
             }
             continue;
         }
-        if (strncmp(input_buf, "/ask", 4) == 0 && input_buf[4] == ' ') {
-            const char *arg = input_buf + 5;
+        if (strncmp(input_buf, "/ask", 4) == 0 && (!input_buf[4] || input_buf[4] == ' ')) {
+            const char *arg = input_buf + 4;
             while (*arg == ' ')
                 arg++;
             const char *aq = strchr(arg, ' ');

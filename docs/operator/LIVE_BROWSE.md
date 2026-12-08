@@ -1,8 +1,8 @@
 # Live GraphSub browsing from Lingo
 
-The implemented `lingo.operator` source provides a small read-only attachment to the native GraphSub HTTP API. It exposes the backend's current health, dynamic-schema listing, node pages and individual nodes through DSCO's governed tool bridge. It does not claim the full [operator language target](LINGO_OPERATOR_LANGUAGE.md) is implemented.
+The implemented `lingo.operator` source provides a small read-only attachment to the native GraphSub HTTP API. It exposes the backend's current health, dynamic-schema listing, node pages and individual nodes through DSCO's governed tool bridge. It does not claim the full operator language target is implemented.
 
-This document describes the implemented source contract. The checkout binary passed 65 operator checks, including a read against an isolated native GraphSub engine. See the [retained validation and compatibility review](../../reports/lingo-operator-20260909/REVIEW.md) for the tested binary identities and boundaries. This does not certify another installed binary or deployment.
+This document describes the implemented source contract. The checkout binary passed 65 operator checks, including a read against an isolated native GraphSub engine. Use `make test-lingo-operator` to check the current binary. This does not certify another installed binary or deployment.
 
 ## Configure the host and run
 

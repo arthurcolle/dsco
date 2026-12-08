@@ -508,6 +508,54 @@
       "category": "include_guard",
       "comment": "",
       "env_status": "none",
+      "file": "include/app_control.h",
+      "function_like": false,
+      "line": 2,
+      "mapped_env": [],
+      "name": "DSCO_APP_CONTROL_H",
+      "proposed_env": null,
+      "value": ""
+    },
+    {
+      "category": "prompt_or_blob",
+      "comment": "* without moving the user's pointer, stealing focus or reading other apps. * Element ids (e1, e2, ...) come from the latest observe/find and stay valid * until the next observe/find. */",
+      "env_status": "none",
+      "file": "include/app_control.h",
+      "function_like": false,
+      "line": 12,
+      "mapped_env": [],
+      "name": "APP_CONTROL_DESCRIPTION",
+      "proposed_env": null,
+      "value": "\"Operate a macOS app in the background without touching the user's cursor or focus. \"     \"Target an app by pid or app name. observe lists actionable UI elements with ids and \"     \"window-relative frames; find ranks elements for a description (accessibility text first, \"     \"TypeSafe vision fallback on the window image); press/set_value/focus act on an element id; \"     \"type/key send keystrokes only to that app; menu picks a menu path like [\\\"File\\\",\\\"Save\\\"]; \"     \"screenshot attaches only that window. Prefer press/set_value/menu over type/key. \"     \"Re-observe after actions that change the UI.\""
+    },
+    {
+      "category": "prompt_or_blob",
+      "comment": "",
+      "env_status": "none",
+      "file": "include/app_control.h",
+      "function_like": false,
+      "line": 21,
+      "mapped_env": [],
+      "name": "APP_CONTROL_SCHEMA",
+      "proposed_env": null,
+      "value": "\"{\\\"type\\\":\\\"object\\\",\\\"additionalProperties\\\":false,\\\"properties\\\":{\"     \"\\\"action\\\":{\\\"type\\\":\\\"string\\\",\\\"enum\\\":[\\\"apps\\\",\\\"observe\\\",\\\"find\\\",\\\"press\\\",\"     \"\\\"set_value\\\",\\\"focus\\\",\\\"type\\\",\\\"key\\\",\\\"menu\\\",\\\"screenshot\\\"]},\"     \"\\\"pid\\\":{\\\"type\\\":\\\"integer\\\",\\\"minimum\\\":1},\"     \"\\\"app\\\":{\\\"type\\\":\\\"string\\\",\\\"description\\\":\\\"App name (alternative to pid)\\\"},\"     \"\\\"window_id\\\":{\\\"type\\\":\\\"integer\\\",\\\"minimum\\\":1,\\\"description\\\":\\\"Defaults to the app's focused or main window\\\"},\"     \"\\\"element\\\":{\\\"type\\\":\\\"string\\\",\\\"description\\\":\\\"Element id from observe/find, e.g. e12\\\"},\"     \"\\\"query\\\":{\\\"type\\\":\\\"string\\\",\\\"description\\\":\\\"find: what to locate, e.g. 'Save button'\\\"},\"     \"\\\"text\\\":{\\\"type\\\":\\\"string\\\",\\\"description\\\":\\\"set_value/type text\\\"},\"     \"\\\"keys\\\":{\\\"type\\\":\\\"string\\\",\\\"description\\\":\\\"key: combo like cmd+s, return, shift+tab\\\"},\"     \"\\\"path\\\":{\\\"type\\\":\\\"array\\\",\\\"items\\\":{\\\"type\\\":\\\"string\\\"},\\\"description\\\":\\\"menu: titles from the menu bar down\\\"},\"     \"\\\"max_elements\\\":{\\\"type\\\":\\\"integer\\\",\\\"minimum\\\":1,\\\"maximum\\\":400},\"     \"\\\"include_text\\\":{\\\"type\\\":\\\"boolean\\\",\\\"description\\\":\\\"observe: include static text (default true)\\\"},\"     \"\\\"screenshot\\\":{\\\"type\\\":\\\"boolean\\\",\\\"description\\\":\\\"observe: also attach the window image (default false)\\\"},\"     \"\\\"vision\\\":{\\\"type\\\":\\\"boolean\\\",\\\"description\\\":\\\"find: allow TypeSafe vision fallback (default true when configured)\\\"},\"     \"\\\"min_confidence\\\":{\\\"type\\\":\\\"number\\\",\\\"minimum\\\":0,\\\"maximum\\\":1}\"     \"},\\\"required\\\":[\\\"action\\\"]}\""
+    },
+    {
+      "category": "numeric_literal",
+      "comment": "",
+      "env_status": "proposed",
+      "file": "include/app_control.h",
+      "function_like": false,
+      "line": 40,
+      "mapped_env": [],
+      "name": "APP_CONTROL_MAX_ELEMENTS",
+      "proposed_env": "DSCO_APP_CONTROL_MAX_ELEMENTS",
+      "value": "400"
+    },
+    {
+      "category": "include_guard",
+      "comment": "",
+      "env_status": "none",
       "file": "include/arena_alloc.h",
       "function_like": false,
       "line": 2,
@@ -1396,6 +1444,54 @@
       "category": "include_guard",
       "comment": "",
       "env_status": "none",
+      "file": "include/computer_screen.h",
+      "function_like": false,
+      "line": 2,
+      "mapped_env": [],
+      "name": "DSCO_COMPUTER_SCREEN_H",
+      "proposed_env": null,
+      "value": ""
+    },
+    {
+      "category": "numeric_literal",
+      "comment": "* different coordinate space than the screen. We send a screenshot that no * provider will resize and map every coordinate between that space and * display points. */",
+      "env_status": "proposed",
+      "file": "include/computer_screen.h",
+      "function_like": false,
+      "line": 16,
+      "mapped_env": [],
+      "name": "COMPUTER_SCREEN_DEFAULT_LONG",
+      "proposed_env": "DSCO_COMPUTER_SCREEN_DEFAULT_LONG",
+      "value": "1280"
+    },
+    {
+      "category": "numeric_literal",
+      "comment": "* provider will resize and map every coordinate between that space and * display points. */",
+      "env_status": "proposed",
+      "file": "include/computer_screen.h",
+      "function_like": false,
+      "line": 17,
+      "mapped_env": [],
+      "name": "COMPUTER_SCREEN_DEFAULT_SHORT",
+      "proposed_env": "DSCO_COMPUTER_SCREEN_DEFAULT_SHORT",
+      "value": "768"
+    },
+    {
+      "category": "numeric_literal",
+      "comment": "* display points. */",
+      "env_status": "proposed",
+      "file": "include/computer_screen.h",
+      "function_like": false,
+      "line": 18,
+      "mapped_env": [],
+      "name": "COMPUTER_SCREEN_MIN_EDGE",
+      "proposed_env": "DSCO_COMPUTER_SCREEN_MIN_EDGE",
+      "value": "320"
+    },
+    {
+      "category": "include_guard",
+      "comment": "",
+      "env_status": "none",
       "file": "include/config.h",
       "function_like": false,
       "line": 2,
@@ -1579,7 +1675,7 @@
       "mapped_env": [],
       "name": "TOOL_REG_WARM",
       "proposed_env": "DSCO_TOOL_REG_WARM",
-      "value": "11   /* file I/O + run_command, evictable */"
+      "value": "10   /* file I/O + run_command, evictable */"
     },
     {
       "category": "numeric_expression",
@@ -1603,7 +1699,7 @@
       "mapped_env": [],
       "name": "TOOL_REG_DISCOVERY",
       "proposed_env": "DSCO_TOOL_REG_DISCOVERY",
-      "value": "6   /* compact progressive schema, ephemeral */"
+      "value": "4   /* compact progressive schema, ephemeral */"
     },
     {
       "category": "numeric_expression",
@@ -16135,6 +16231,66 @@
       "category": "include_guard",
       "comment": "",
       "env_status": "none",
+      "file": "include/vision_ground.h",
+      "function_like": false,
+      "line": 2,
+      "mapped_env": [],
+      "name": "DSCO_VISION_GROUND_H",
+      "proposed_env": null,
+      "value": ""
+    },
+    {
+      "category": "string_default",
+      "comment": "",
+      "env_status": "proposed",
+      "file": "include/vision_ground.h",
+      "function_like": false,
+      "line": 14,
+      "mapped_env": [],
+      "name": "VISION_GROUND_DEFAULT_MODEL",
+      "proposed_env": "DSCO_VISION_GROUND_DEFAULT_MODEL",
+      "value": "\"jev-1.14.0\""
+    },
+    {
+      "category": "string_default",
+      "comment": "//api.typesafe.ai/v1/systemone\"",
+      "env_status": "proposed",
+      "file": "include/vision_ground.h",
+      "function_like": false,
+      "line": 15,
+      "mapped_env": [],
+      "name": "VISION_GROUND_ENDPOINT",
+      "proposed_env": "DSCO_VISION_GROUND_ENDPOINT",
+      "value": "\"https://api.typesafe.ai/v1/systemone\""
+    },
+    {
+      "category": "numeric_literal",
+      "comment": "",
+      "env_status": "proposed",
+      "file": "include/vision_ground.h",
+      "function_like": false,
+      "line": 16,
+      "mapped_env": [],
+      "name": "VISION_GROUND_TARGET_MAX",
+      "proposed_env": "DSCO_VISION_GROUND_TARGET_MAX",
+      "value": "512"
+    },
+    {
+      "category": "numeric_expression",
+      "comment": "/* API per-image limit */ /* True when a key is configured and DSCO_VISION_GROUND is not \"0\". */",
+      "env_status": "proposed",
+      "file": "include/vision_ground.h",
+      "function_like": false,
+      "line": 17,
+      "mapped_env": [],
+      "name": "VISION_GROUND_IMAGE_MAX",
+      "proposed_env": "DSCO_VISION_GROUND_IMAGE_MAX",
+      "value": "(16u * 1024u * 1024u) /* API per-image limit */"
+    },
+    {
+      "category": "include_guard",
+      "comment": "",
+      "env_status": "none",
       "file": "include/vm.h",
       "function_like": false,
       "line": 2,
@@ -16963,6 +17119,150 @@
       "name": "LIFE_APRON",
       "proposed_env": "DSCO_LIFE_APRON",
       "value": "16"
+    },
+    {
+      "category": "numeric_literal",
+      "comment": "",
+      "env_status": "proposed",
+      "file": "src/app_control.c",
+      "function_like": false,
+      "line": 20,
+      "mapped_env": [],
+      "name": "APP_CONTROL_HAS_MACOS",
+      "proposed_env": "DSCO_APP_CONTROL_HAS_MACOS",
+      "value": "1"
+    },
+    {
+      "category": "numeric_literal",
+      "comment": "",
+      "env_status": "proposed",
+      "file": "src/app_control.c",
+      "function_like": false,
+      "line": 23,
+      "mapped_env": [],
+      "name": "APP_CONTROL_HAS_MACOS",
+      "proposed_env": "DSCO_APP_CONTROL_HAS_MACOS",
+      "value": "0"
+    },
+    {
+      "category": "string_default",
+      "comment": "",
+      "env_status": "proposed",
+      "file": "src/app_control.c",
+      "function_like": false,
+      "line": 26,
+      "mapped_env": [],
+      "name": "LABEL_MAX",
+      "proposed_env": "DSCO_LABEL_MAX",
+      "value": "160"
+    },
+    {
+      "category": "numeric_literal",
+      "comment": "",
+      "env_status": "proposed",
+      "file": "src/app_control.c",
+      "function_like": false,
+      "line": 27,
+      "mapped_env": [],
+      "name": "VALUE_MAX",
+      "proposed_env": "DSCO_VALUE_MAX",
+      "value": "200"
+    },
+    {
+      "category": "numeric_literal",
+      "comment": "",
+      "env_status": "proposed",
+      "file": "src/app_control.c",
+      "function_like": false,
+      "line": 28,
+      "mapped_env": [],
+      "name": "WALK_NODE_BUDGET",
+      "proposed_env": "DSCO_WALK_NODE_BUDGET",
+      "value": "4000"
+    },
+    {
+      "category": "numeric_literal",
+      "comment": "",
+      "env_status": "proposed",
+      "file": "src/app_control.c",
+      "function_like": false,
+      "line": 29,
+      "mapped_env": [],
+      "name": "WALK_DEPTH_MAX",
+      "proposed_env": "DSCO_WALK_DEPTH_MAX",
+      "value": "40"
+    },
+    {
+      "category": "numeric_literal",
+      "comment": "",
+      "env_status": "proposed",
+      "file": "src/app_control.c",
+      "function_like": false,
+      "line": 30,
+      "mapped_env": [],
+      "name": "WALK_SECONDS",
+      "proposed_env": "DSCO_WALK_SECONDS",
+      "value": "3.0"
+    },
+    {
+      "category": "numeric_literal",
+      "comment": "",
+      "env_status": "proposed",
+      "file": "src/app_control.c",
+      "function_like": false,
+      "line": 31,
+      "mapped_env": [],
+      "name": "FIND_RESULTS",
+      "proposed_env": "DSCO_FIND_RESULTS",
+      "value": "5"
+    },
+    {
+      "category": "numeric_literal",
+      "comment": "",
+      "env_status": "proposed",
+      "file": "src/app_control.c",
+      "function_like": false,
+      "line": 32,
+      "mapped_env": [],
+      "name": "FIND_AX_GOOD_ENOUGH",
+      "proposed_env": "DSCO_FIND_AX_GOOD_ENOUGH",
+      "value": "0.7"
+    },
+    {
+      "category": "numeric_literal",
+      "comment": "",
+      "env_status": "proposed",
+      "file": "src/app_control.c",
+      "function_like": false,
+      "line": 33,
+      "mapped_env": [],
+      "name": "VISION_DEFAULT_MIN_CONFIDENCE",
+      "proposed_env": "DSCO_VISION_DEFAULT_MIN_CONFIDENCE",
+      "value": "0.5"
+    },
+    {
+      "category": "string_default",
+      "comment": "",
+      "env_status": "proposed",
+      "file": "src/app_control.c",
+      "function_like": false,
+      "line": 34,
+      "mapped_env": [],
+      "name": "VISION_IMAGE_LONG_EDGE",
+      "proposed_env": "DSCO_VISION_IMAGE_LONG_EDGE",
+      "value": "\"1280\""
+    },
+    {
+      "category": "numeric_expression",
+      "comment": "/* TypeSafe minimum per side */",
+      "env_status": "proposed",
+      "file": "src/app_control.c",
+      "function_like": false,
+      "line": 35,
+      "mapped_env": [],
+      "name": "VISION_IMAGE_MIN_SIDE",
+      "proposed_env": "DSCO_VISION_IMAGE_MIN_SIDE",
+      "value": "280 /* TypeSafe minimum per side */"
     },
     {
       "category": "numeric_literal",
@@ -18017,6 +18317,30 @@
       "name": "STREAM_BENCH_MAX_CHUNKS",
       "proposed_env": "DSCO_STREAM_BENCH_MAX_CHUNKS",
       "value": "10000"
+    },
+    {
+      "category": "numeric_literal",
+      "comment": "",
+      "env_status": "proposed",
+      "file": "src/computer_screen.c",
+      "function_like": false,
+      "line": 11,
+      "mapped_env": [],
+      "name": "COMPUTER_SCREEN_HAS_MACOS",
+      "proposed_env": "DSCO_COMPUTER_SCREEN_HAS_MACOS",
+      "value": "1"
+    },
+    {
+      "category": "numeric_literal",
+      "comment": "",
+      "env_status": "proposed",
+      "file": "src/computer_screen.c",
+      "function_like": false,
+      "line": 14,
+      "mapped_env": [],
+      "name": "COMPUTER_SCREEN_HAS_MACOS",
+      "proposed_env": "DSCO_COMPUTER_SCREEN_HAS_MACOS",
+      "value": "0"
     },
     {
       "category": "macro_constant",
@@ -26128,7 +26452,7 @@
       "env_status": "proposed",
       "file": "src/tools.c",
       "function_like": false,
-      "line": 6,
+      "line": 5,
       "mapped_env": [],
       "name": "_GNU_SOURCE",
       "proposed_env": "DSCO__GNU_SOURCE",
@@ -26140,7 +26464,7 @@
       "env_status": "proposed",
       "file": "src/tools.c",
       "function_like": false,
-      "line": 7,
+      "line": 6,
       "mapped_env": [],
       "name": "_DARWIN_C_SOURCE",
       "proposed_env": "DSCO__DARWIN_C_SOURCE",
@@ -26152,7 +26476,7 @@
       "env_status": "proposed",
       "file": "src/tools.c",
       "function_like": false,
-      "line": 1611,
+      "line": 1613,
       "mapped_env": [],
       "name": "CTX_EMBED_DIM",
       "proposed_env": "DSCO_CTX_EMBED_DIM",
@@ -26164,7 +26488,7 @@
       "env_status": "proposed",
       "file": "src/tools.c",
       "function_like": false,
-      "line": 1612,
+      "line": 1614,
       "mapped_env": [],
       "name": "CTX_EMBED_WORDS",
       "proposed_env": "DSCO_CTX_EMBED_WORDS",
@@ -26176,7 +26500,7 @@
       "env_status": "proposed",
       "file": "src/tools.c",
       "function_like": false,
-      "line": 1613,
+      "line": 1615,
       "mapped_env": [],
       "name": "CTX_MAX_CHUNKS",
       "proposed_env": "DSCO_CTX_MAX_CHUNKS",
@@ -26188,7 +26512,7 @@
       "env_status": "proposed",
       "file": "src/tools.c",
       "function_like": false,
-      "line": 1614,
+      "line": 1616,
       "mapped_env": [],
       "name": "CTX_MAX_TOTAL_BYTES",
       "proposed_env": "DSCO_CTX_MAX_TOTAL_BYTES",
@@ -26200,7 +26524,7 @@
       "env_status": "proposed",
       "file": "src/tools.c",
       "function_like": false,
-      "line": 1615,
+      "line": 1617,
       "mapped_env": [],
       "name": "CTX_CHUNK_TARGET_CHARS",
       "proposed_env": "DSCO_CTX_CHUNK_TARGET_CHARS",
@@ -26212,7 +26536,7 @@
       "env_status": "proposed",
       "file": "src/tools.c",
       "function_like": false,
-      "line": 1616,
+      "line": 1618,
       "mapped_env": [],
       "name": "CTX_CHUNK_MIN_CHARS",
       "proposed_env": "DSCO_CTX_CHUNK_MIN_CHARS",
@@ -26224,7 +26548,7 @@
       "env_status": "proposed",
       "file": "src/tools.c",
       "function_like": false,
-      "line": 1617,
+      "line": 1619,
       "mapped_env": [],
       "name": "CTX_CHUNK_OVERLAP_CHARS",
       "proposed_env": "DSCO_CTX_CHUNK_OVERLAP_CHARS",
@@ -26236,7 +26560,7 @@
       "env_status": "proposed",
       "file": "src/tools.c",
       "function_like": false,
-      "line": 1618,
+      "line": 1620,
       "mapped_env": [],
       "name": "CTX_SEARCH_DEFAULT_K",
       "proposed_env": "DSCO_CTX_SEARCH_DEFAULT_K",
@@ -26248,7 +26572,7 @@
       "env_status": "proposed",
       "file": "src/tools.c",
       "function_like": false,
-      "line": 1619,
+      "line": 1621,
       "mapped_env": [],
       "name": "CTX_SEARCH_MAX_K",
       "proposed_env": "DSCO_CTX_SEARCH_MAX_K",
@@ -26260,7 +26584,7 @@
       "env_status": "proposed",
       "file": "src/tools.c",
       "function_like": false,
-      "line": 1620,
+      "line": 1622,
       "mapped_env": [],
       "name": "CTX_SEARCH_CANDIDATES",
       "proposed_env": "DSCO_CTX_SEARCH_CANDIDATES",
@@ -26272,7 +26596,7 @@
       "env_status": "proposed",
       "file": "src/tools.c",
       "function_like": false,
-      "line": 1621,
+      "line": 1623,
       "mapped_env": [],
       "name": "CTX_RESULT_OFFLOAD_BYTES",
       "proposed_env": "DSCO_CTX_RESULT_OFFLOAD_BYTES",
@@ -26284,7 +26608,7 @@
       "env_status": "proposed",
       "file": "src/tools.c",
       "function_like": false,
-      "line": 1622,
+      "line": 1624,
       "mapped_env": [],
       "name": "CTX_TURN_PIN_IDS_MAX",
       "proposed_env": "DSCO_CTX_TURN_PIN_IDS_MAX",
@@ -26296,7 +26620,7 @@
       "env_status": "proposed",
       "file": "src/tools.c",
       "function_like": false,
-      "line": 3462,
+      "line": 3464,
       "mapped_env": [],
       "name": "RD_DEDUP_SLOTS",
       "proposed_env": "DSCO_RD_DEDUP_SLOTS",
@@ -26308,7 +26632,7 @@
       "env_status": "proposed",
       "file": "src/tools.c",
       "function_like": false,
-      "line": 4503,
+      "line": 4505,
       "mapped_env": [],
       "name": "ARTIFACT_CONTRACT_MAX_PATHS",
       "proposed_env": "DSCO_ARTIFACT_CONTRACT_MAX_PATHS",
@@ -26320,7 +26644,7 @@
       "env_status": "proposed",
       "file": "src/tools.c",
       "function_like": false,
-      "line": 6350,
+      "line": 6352,
       "mapped_env": [],
       "name": "MQ_MAX_SYMBOLS",
       "proposed_env": "DSCO_MQ_MAX_SYMBOLS",
@@ -26332,7 +26656,7 @@
       "env_status": "proposed",
       "file": "src/tools.c",
       "function_like": false,
-      "line": 11059,
+      "line": 11108,
       "mapped_env": [],
       "name": "SWARM_COLLECT_DRAIN_GRACE_SEC",
       "proposed_env": "DSCO_SWARM_COLLECT_DRAIN_GRACE_SEC",
@@ -26344,7 +26668,7 @@
       "env_status": "proposed",
       "file": "src/tools.c",
       "function_like": false,
-      "line": 11062,
+      "line": 11111,
       "mapped_env": [],
       "name": "SWARM_REDUCE_MIN_TIMEOUT_SEC",
       "proposed_env": "DSCO_SWARM_REDUCE_MIN_TIMEOUT_SEC",
@@ -26356,7 +26680,7 @@
       "env_status": "proposed",
       "file": "src/tools.c",
       "function_like": false,
-      "line": 11314,
+      "line": 11363,
       "mapped_env": [],
       "name": "SWARM_LANE_MAX",
       "proposed_env": "DSCO_SWARM_LANE_MAX",
@@ -26368,7 +26692,7 @@
       "env_status": "proposed",
       "file": "src/tools.c",
       "function_like": false,
-      "line": 11315,
+      "line": 11364,
       "mapped_env": [],
       "name": "SWARM_LANE_EWMA_ALPHA",
       "proposed_env": "DSCO_SWARM_LANE_EWMA_ALPHA",
@@ -26380,7 +26704,7 @@
       "env_status": "proposed",
       "file": "src/tools.c",
       "function_like": false,
-      "line": 11316,
+      "line": 11365,
       "mapped_env": [],
       "name": "SWARM_LANE_TRIP_THRESHOLD",
       "proposed_env": "DSCO_SWARM_LANE_TRIP_THRESHOLD",
@@ -26392,7 +26716,7 @@
       "env_status": "proposed",
       "file": "src/tools.c",
       "function_like": false,
-      "line": 11317,
+      "line": 11366,
       "mapped_env": [],
       "name": "SWARM_LANE_BACKOFF_BASE",
       "proposed_env": "DSCO_SWARM_LANE_BACKOFF_BASE",
@@ -26404,7 +26728,7 @@
       "env_status": "proposed",
       "file": "src/tools.c",
       "function_like": false,
-      "line": 11318,
+      "line": 11367,
       "mapped_env": [],
       "name": "SWARM_LANE_BACKOFF_MAX",
       "proposed_env": "DSCO_SWARM_LANE_BACKOFF_MAX",
@@ -26416,7 +26740,7 @@
       "env_status": "proposed",
       "file": "src/tools.c",
       "function_like": false,
-      "line": 11319,
+      "line": 11368,
       "mapped_env": [],
       "name": "SWARM_LANE_SEED_BACKOFF",
       "proposed_env": "DSCO_SWARM_LANE_SEED_BACKOFF",
@@ -26428,7 +26752,7 @@
       "env_status": "proposed",
       "file": "src/tools.c",
       "function_like": false,
-      "line": 11493,
+      "line": 11542,
       "mapped_env": [],
       "name": "SWARM_SCALE_MIN_WINDOW",
       "proposed_env": "DSCO_SWARM_SCALE_MIN_WINDOW",
@@ -26440,7 +26764,7 @@
       "env_status": "proposed",
       "file": "src/tools.c",
       "function_like": false,
-      "line": 11494,
+      "line": 11543,
       "mapped_env": [],
       "name": "SWARM_SCALE_COOLDOWN_SEC",
       "proposed_env": "DSCO_SWARM_SCALE_COOLDOWN_SEC",
@@ -26452,7 +26776,7 @@
       "env_status": "proposed",
       "file": "src/tools.c",
       "function_like": false,
-      "line": 11495,
+      "line": 11544,
       "mapped_env": [],
       "name": "SWARM_SCALE_PRESSURE_RATIO",
       "proposed_env": "DSCO_SWARM_SCALE_PRESSURE_RATIO",
@@ -26464,7 +26788,7 @@
       "env_status": "proposed",
       "file": "src/tools.c",
       "function_like": false,
-      "line": 11496,
+      "line": 11545,
       "mapped_env": [],
       "name": "SWARM_SCALE_EWMA_ALPHA",
       "proposed_env": "DSCO_SWARM_SCALE_EWMA_ALPHA",
@@ -26476,7 +26800,7 @@
       "env_status": "proposed",
       "file": "src/tools.c",
       "function_like": false,
-      "line": 11497,
+      "line": 11546,
       "mapped_env": [],
       "name": "SWARM_SCALE_REGRESS_LIMIT",
       "proposed_env": "DSCO_SWARM_SCALE_REGRESS_LIMIT",
@@ -26488,7 +26812,7 @@
       "env_status": "proposed",
       "file": "src/tools.c",
       "function_like": false,
-      "line": 11670,
+      "line": 11719,
       "mapped_env": [],
       "name": "SWARM_PARTIAL_EVIDENCE_MIN_BYTES",
       "proposed_env": "DSCO_SWARM_PARTIAL_EVIDENCE_MIN_BYTES",
@@ -26500,7 +26824,7 @@
       "env_status": "proposed",
       "file": "src/tools.c",
       "function_like": false,
-      "line": 13513,
+      "line": 13562,
       "mapped_env": [],
       "name": "PROVIDER_FABRIC_MAX_CANDIDATES",
       "proposed_env": "DSCO_PROVIDER_FABRIC_MAX_CANDIDATES",
@@ -26512,7 +26836,7 @@
       "env_status": "proposed",
       "file": "src/tools.c",
       "function_like": false,
-      "line": 16407,
+      "line": 16456,
       "mapped_env": [],
       "name": "AST_IDX_COLLECTION",
       "proposed_env": "DSCO_AST_IDX_COLLECTION",
@@ -26524,7 +26848,7 @@
       "env_status": "proposed",
       "file": "src/tools.c",
       "function_like": false,
-      "line": 16408,
+      "line": 16457,
       "mapped_env": [],
       "name": "AST_IDX_MAX_BLOCKS",
       "proposed_env": "DSCO_AST_IDX_MAX_BLOCKS",
@@ -26536,7 +26860,7 @@
       "env_status": "proposed",
       "file": "src/tools.c",
       "function_like": false,
-      "line": 16409,
+      "line": 16458,
       "mapped_env": [],
       "name": "AST_IDX_CARD_MAX",
       "proposed_env": "DSCO_AST_IDX_CARD_MAX",
@@ -26548,7 +26872,7 @@
       "env_status": "proposed",
       "file": "src/tools.c",
       "function_like": false,
-      "line": 16491,
+      "line": 16540,
       "mapped_env": [],
       "name": "AST_EMBED_MAXDIM",
       "proposed_env": "DSCO_AST_EMBED_MAXDIM",
@@ -26560,7 +26884,7 @@
       "env_status": "proposed",
       "file": "src/tools.c",
       "function_like": false,
-      "line": 16494,
+      "line": 16543,
       "mapped_env": [],
       "name": "AST_EMBED_BATCH",
       "proposed_env": "DSCO_AST_EMBED_BATCH",
@@ -26572,7 +26896,7 @@
       "env_status": "proposed",
       "file": "src/tools.c",
       "function_like": false,
-      "line": 20386,
+      "line": 20435,
       "mapped_env": [],
       "name": "WF_MAX_PLANS",
       "proposed_env": "DSCO_WF_MAX_PLANS",
@@ -26584,7 +26908,7 @@
       "env_status": "proposed",
       "file": "src/tools.c",
       "function_like": false,
-      "line": 20387,
+      "line": 20436,
       "mapped_env": [],
       "name": "WF_MAX_STEPS",
       "proposed_env": "DSCO_WF_MAX_STEPS",
@@ -26596,7 +26920,7 @@
       "env_status": "proposed",
       "file": "src/tools.c",
       "function_like": false,
-      "line": 20388,
+      "line": 20437,
       "mapped_env": [],
       "name": "WF_STEP_TEXT_MAX",
       "proposed_env": "DSCO_WF_STEP_TEXT_MAX",
@@ -26608,7 +26932,7 @@
       "env_status": "proposed",
       "file": "src/tools.c",
       "function_like": false,
-      "line": 20389,
+      "line": 20438,
       "mapped_env": [],
       "name": "WF_NOTE_MAX",
       "proposed_env": "DSCO_WF_NOTE_MAX",
@@ -26620,7 +26944,7 @@
       "env_status": "proposed",
       "file": "src/tools.c",
       "function_like": false,
-      "line": 20909,
+      "line": 20958,
       "mapped_env": [],
       "name": "BROWSER_MAX_SNAPSHOTS",
       "proposed_env": "DSCO_BROWSER_MAX_SNAPSHOTS",
@@ -26632,7 +26956,7 @@
       "env_status": "proposed",
       "file": "src/tools.c",
       "function_like": false,
-      "line": 20910,
+      "line": 20959,
       "mapped_env": [],
       "name": "BROWSER_MAX_URL_LEN",
       "proposed_env": "DSCO_BROWSER_MAX_URL_LEN",
@@ -26644,7 +26968,7 @@
       "env_status": "proposed",
       "file": "src/tools.c",
       "function_like": false,
-      "line": 20911,
+      "line": 20960,
       "mapped_env": [],
       "name": "BROWSER_HOST_MEMORY_MAX",
       "proposed_env": "DSCO_BROWSER_HOST_MEMORY_MAX",
@@ -26656,7 +26980,7 @@
       "env_status": "proposed",
       "file": "src/tools.c",
       "function_like": false,
-      "line": 20912,
+      "line": 20961,
       "mapped_env": [],
       "name": "BROWSER_FETCH_STRATEGY_COUNT",
       "proposed_env": "DSCO_BROWSER_FETCH_STRATEGY_COUNT",
@@ -26668,7 +26992,7 @@
       "env_status": "proposed",
       "file": "src/tools.c",
       "function_like": false,
-      "line": 20913,
+      "line": 20962,
       "mapped_env": [],
       "name": "BROWSER_HOST_DB_PATH_MAX",
       "proposed_env": "DSCO_BROWSER_HOST_DB_PATH_MAX",
@@ -26680,7 +27004,7 @@
       "env_status": "proposed",
       "file": "src/tools.c",
       "function_like": false,
-      "line": 22997,
+      "line": 23046,
       "mapped_env": [],
       "name": "S_SYM",
       "proposed_env": "DSCO_S_SYM",
@@ -26692,7 +27016,7 @@
       "env_status": "proposed",
       "file": "src/tools.c",
       "function_like": false,
-      "line": 23000,
+      "line": 23049,
       "mapped_env": [],
       "name": "S_SYM_OUT",
       "proposed_env": "DSCO_S_SYM_OUT",
@@ -26704,7 +27028,7 @@
       "env_status": "none",
       "file": "src/tools.c",
       "function_like": false,
-      "line": 23004,
+      "line": 23053,
       "mapped_env": [],
       "name": "S_INTRA",
       "proposed_env": null,
@@ -26716,7 +27040,7 @@
       "env_status": "proposed",
       "file": "src/tools.c",
       "function_like": false,
-      "line": 23012,
+      "line": 23061,
       "mapped_env": [],
       "name": "S_NONE",
       "proposed_env": "DSCO_S_NONE",
@@ -26728,7 +27052,7 @@
       "env_status": "proposed",
       "file": "src/tools.c",
       "function_like": false,
-      "line": 23013,
+      "line": 23062,
       "mapped_env": [],
       "name": "S_NEWS",
       "proposed_env": "DSCO_S_NEWS",
@@ -26740,7 +27064,7 @@
       "env_status": "proposed",
       "file": "src/tools.c",
       "function_like": false,
-      "line": 23019,
+      "line": 23068,
       "mapped_env": [],
       "name": "S_FX",
       "proposed_env": "DSCO_S_FX",
@@ -26752,7 +27076,7 @@
       "env_status": "proposed",
       "file": "src/tools.c",
       "function_like": false,
-      "line": 23024,
+      "line": 23073,
       "mapped_env": [],
       "name": "S_FXP",
       "proposed_env": "DSCO_S_FXP",
@@ -26764,7 +27088,7 @@
       "env_status": "proposed",
       "file": "src/tools.c",
       "function_like": false,
-      "line": 23029,
+      "line": 23078,
       "mapped_env": [],
       "name": "S_FXI",
       "proposed_env": "DSCO_S_FXI",
@@ -26776,7 +27100,7 @@
       "env_status": "proposed",
       "file": "src/tools.c",
       "function_like": false,
-      "line": 23035,
+      "line": 23084,
       "mapped_env": [],
       "name": "S_CRYPTO",
       "proposed_env": "DSCO_S_CRYPTO",
@@ -26788,7 +27112,7 @@
       "env_status": "proposed",
       "file": "src/tools.c",
       "function_like": false,
-      "line": 23039,
+      "line": 23088,
       "mapped_env": [],
       "name": "S_CRYI",
       "proposed_env": "DSCO_S_CRYI",
@@ -26800,7 +27124,7 @@
       "env_status": "proposed",
       "file": "src/tools.c",
       "function_like": false,
-      "line": 23045,
+      "line": 23094,
       "mapped_env": [],
       "name": "S_INTV",
       "proposed_env": "DSCO_S_INTV",
@@ -26812,7 +27136,7 @@
       "env_status": "proposed",
       "file": "src/tools.c",
       "function_like": false,
-      "line": 23048,
+      "line": 23097,
       "mapped_env": [],
       "name": "S_TREAS",
       "proposed_env": "DSCO_S_TREAS",
@@ -26824,7 +27148,7 @@
       "env_status": "proposed",
       "file": "src/tools.c",
       "function_like": false,
-      "line": 23052,
+      "line": 23101,
       "mapped_env": [],
       "name": "S_ECON",
       "proposed_env": "DSCO_S_ECON",
@@ -26836,7 +27160,7 @@
       "env_status": "none",
       "file": "src/tools.c",
       "function_like": false,
-      "line": 23055,
+      "line": 23104,
       "mapped_env": [],
       "name": "S_IND",
       "proposed_env": null,
@@ -26848,7 +27172,7 @@
       "env_status": "none",
       "file": "src/tools.c",
       "function_like": false,
-      "line": 23063,
+      "line": 23112,
       "mapped_env": [],
       "name": "S_IND_MACD",
       "proposed_env": null,
@@ -26860,7 +27184,7 @@
       "env_status": "proposed",
       "file": "src/tools.c",
       "function_like": false,
-      "line": 23071,
+      "line": 23120,
       "mapped_env": [],
       "name": "S_IND_STOCH",
       "proposed_env": "DSCO_S_IND_STOCH",
@@ -26872,7 +27196,7 @@
       "env_status": "none",
       "file": "src/tools.c",
       "function_like": false,
-      "line": 23078,
+      "line": 23127,
       "mapped_env": [],
       "name": "S_IND_BB",
       "proposed_env": null,
@@ -26884,7 +27208,7 @@
       "env_status": "proposed",
       "file": "src/tools.c",
       "function_like": false,
-      "line": 23087,
+      "line": 23136,
       "mapped_env": [],
       "name": "S_IND_SAR",
       "proposed_env": "DSCO_S_IND_SAR",
@@ -26896,7 +27220,7 @@
       "env_status": "proposed",
       "file": "src/tools.c",
       "function_like": false,
-      "line": 23093,
+      "line": 23142,
       "mapped_env": [],
       "name": "S_IND_ADOSC",
       "proposed_env": "DSCO_S_IND_ADOSC",
@@ -26908,7 +27232,7 @@
       "env_status": "proposed",
       "file": "src/tools.c",
       "function_like": false,
-      "line": 23099,
+      "line": 23148,
       "mapped_env": [],
       "name": "S_IND_ULTOSC",
       "proposed_env": "DSCO_S_IND_ULTOSC",
@@ -26920,7 +27244,7 @@
       "env_status": "proposed",
       "file": "src/tools.c",
       "function_like": false,
-      "line": 23106,
+      "line": 23155,
       "mapped_env": [],
       "name": "S_IND_MAMA",
       "proposed_env": "DSCO_S_IND_MAMA",
@@ -26932,7 +27256,7 @@
       "env_status": "none",
       "file": "src/tools.c",
       "function_like": false,
-      "line": 23113,
+      "line": 23162,
       "mapped_env": [],
       "name": "S_IND_MACDEXT",
       "proposed_env": null,
@@ -26944,7 +27268,7 @@
       "env_status": "proposed",
       "file": "src/tools.c",
       "function_like": false,
-      "line": 23122,
+      "line": 23171,
       "mapped_env": [],
       "name": "S_IND_STOCHF",
       "proposed_env": "DSCO_S_IND_STOCHF",
@@ -26956,7 +27280,7 @@
       "env_status": "proposed",
       "file": "src/tools.c",
       "function_like": false,
-      "line": 23129,
+      "line": 23178,
       "mapped_env": [],
       "name": "S_GOLD",
       "proposed_env": "DSCO_S_GOLD",
@@ -26968,7 +27292,7 @@
       "env_status": "proposed",
       "file": "src/tools.c",
       "function_like": false,
-      "line": 23132,
+      "line": 23181,
       "mapped_env": [],
       "name": "S_GOLDH",
       "proposed_env": "DSCO_S_GOLDH",
@@ -26980,7 +27304,7 @@
       "env_status": "proposed",
       "file": "src/tools.c",
       "function_like": false,
-      "line": 23136,
+      "line": 23185,
       "mapped_env": [],
       "name": "S_OPTS",
       "proposed_env": "DSCO_S_OPTS",
@@ -26992,7 +27316,7 @@
       "env_status": "proposed",
       "file": "src/tools.c",
       "function_like": false,
-      "line": 23141,
+      "line": 23190,
       "mapped_env": [],
       "name": "S_OPTSH",
       "proposed_env": "DSCO_S_OPTSH",
@@ -27004,7 +27328,7 @@
       "env_status": "proposed",
       "file": "src/tools.c",
       "function_like": false,
-      "line": 23145,
+      "line": 23194,
       "mapped_env": [],
       "name": "S_TRANS",
       "proposed_env": "DSCO_S_TRANS",
@@ -27016,7 +27340,7 @@
       "env_status": "proposed",
       "file": "src/tools.c",
       "function_like": false,
-      "line": 23149,
+      "line": 23198,
       "mapped_env": [],
       "name": "S_LIST",
       "proposed_env": "DSCO_S_LIST",
@@ -27028,7 +27352,7 @@
       "env_status": "proposed",
       "file": "src/tools.c",
       "function_like": false,
-      "line": 23153,
+      "line": 23202,
       "mapped_env": [],
       "name": "S_ECAL",
       "proposed_env": "DSCO_S_ECAL",
@@ -27040,7 +27364,7 @@
       "env_status": "proposed",
       "file": "src/tools.c",
       "function_like": false,
-      "line": 23157,
+      "line": 23206,
       "mapped_env": [],
       "name": "S_BULK",
       "proposed_env": "DSCO_S_BULK",
@@ -27052,7 +27376,7 @@
       "env_status": "none",
       "file": "src/tools.c",
       "function_like": false,
-      "line": 23160,
+      "line": 23209,
       "mapped_env": [],
       "name": "S_AFIXED",
       "proposed_env": null,
@@ -27064,7 +27388,7 @@
       "env_status": "none",
       "file": "src/tools.c",
       "function_like": false,
-      "line": 23169,
+      "line": 23218,
       "mapped_env": [],
       "name": "S_ASLIDE",
       "proposed_env": null,
@@ -27076,7 +27400,7 @@
       "env_status": "proposed",
       "file": "src/tools.c",
       "function_like": false,
-      "line": 23178,
+      "line": 23227,
       "mapped_env": [],
       "name": "S_KWD",
       "proposed_env": "DSCO_S_KWD",
@@ -27088,7 +27412,7 @@
       "env_status": "proposed",
       "file": "src/tools.c",
       "function_like": false,
-      "line": 25198,
+      "line": 25247,
       "mapped_env": [],
       "name": "PB_MAX_BULLETS",
       "proposed_env": "DSCO_PB_MAX_BULLETS",
@@ -27100,7 +27424,7 @@
       "env_status": "proposed",
       "file": "src/tools.c",
       "function_like": false,
-      "line": 25199,
+      "line": 25248,
       "mapped_env": [],
       "name": "PB_MAX_CONTENT",
       "proposed_env": "DSCO_PB_MAX_CONTENT",
@@ -27112,7 +27436,7 @@
       "env_status": "proposed",
       "file": "src/tools.c",
       "function_like": false,
-      "line": 25200,
+      "line": 25249,
       "mapped_env": [],
       "name": "PB_MAX_SECTION",
       "proposed_env": "DSCO_PB_MAX_SECTION",
@@ -27124,7 +27448,7 @@
       "env_status": "proposed",
       "file": "src/tools.c",
       "function_like": false,
-      "line": 25201,
+      "line": 25250,
       "mapped_env": [],
       "name": "PB_MAX_TAGS",
       "proposed_env": "DSCO_PB_MAX_TAGS",
@@ -27136,7 +27460,7 @@
       "env_status": "proposed",
       "file": "src/tools.c",
       "function_like": false,
-      "line": 25202,
+      "line": 25251,
       "mapped_env": [],
       "name": "PB_TAG_LEN",
       "proposed_env": "DSCO_PB_TAG_LEN",
@@ -27148,7 +27472,7 @@
       "env_status": "proposed",
       "file": "src/tools.c",
       "function_like": false,
-      "line": 25203,
+      "line": 25252,
       "mapped_env": [],
       "name": "PB_DEDUP_THRESHOLD",
       "proposed_env": "DSCO_PB_DEDUP_THRESHOLD",
@@ -27160,7 +27484,7 @@
       "env_status": "proposed",
       "file": "src/tools.c",
       "function_like": false,
-      "line": 25864,
+      "line": 25913,
       "mapped_env": [],
       "name": "SP_MAX_ENTRIES",
       "proposed_env": "DSCO_SP_MAX_ENTRIES",
@@ -27172,7 +27496,7 @@
       "env_status": "proposed",
       "file": "src/tools.c",
       "function_like": false,
-      "line": 25865,
+      "line": 25914,
       "mapped_env": [],
       "name": "SP_KEY_LEN",
       "proposed_env": "DSCO_SP_KEY_LEN",
@@ -27184,7 +27508,7 @@
       "env_status": "proposed",
       "file": "src/tools.c",
       "function_like": false,
-      "line": 25866,
+      "line": 25915,
       "mapped_env": [],
       "name": "SP_VALUE_LEN",
       "proposed_env": "DSCO_SP_VALUE_LEN",
@@ -27196,7 +27520,7 @@
       "env_status": "proposed",
       "file": "src/tools.c",
       "function_like": false,
-      "line": 26579,
+      "line": 26628,
       "mapped_env": [],
       "name": "LOOP_STACK_MAX",
       "proposed_env": "DSCO_LOOP_STACK_MAX",
@@ -27208,7 +27532,7 @@
       "env_status": "proposed",
       "file": "src/tools.c",
       "function_like": false,
-      "line": 26580,
+      "line": 26629,
       "mapped_env": [],
       "name": "LOOP_LABEL_MAX",
       "proposed_env": "DSCO_LOOP_LABEL_MAX",
@@ -27220,7 +27544,7 @@
       "env_status": "proposed",
       "file": "src/tools.c",
       "function_like": false,
-      "line": 26581,
+      "line": 26630,
       "mapped_env": [],
       "name": "LOOP_COND_MAX",
       "proposed_env": "DSCO_LOOP_COND_MAX",
@@ -27232,7 +27556,7 @@
       "env_status": "proposed",
       "file": "src/tools.c",
       "function_like": false,
-      "line": 26582,
+      "line": 26631,
       "mapped_env": [],
       "name": "LOOP_EXPR_MAX",
       "proposed_env": "DSCO_LOOP_EXPR_MAX",
@@ -27244,7 +27568,7 @@
       "env_status": "proposed",
       "file": "src/tools.c",
       "function_like": false,
-      "line": 26583,
+      "line": 26632,
       "mapped_env": [],
       "name": "LOOP_META_MAX",
       "proposed_env": "DSCO_LOOP_META_MAX",
@@ -27256,7 +27580,7 @@
       "env_status": "proposed",
       "file": "src/tools.c",
       "function_like": false,
-      "line": 26584,
+      "line": 26633,
       "mapped_env": [],
       "name": "LOOP_DYAD_MAX",
       "proposed_env": "DSCO_LOOP_DYAD_MAX",
@@ -27268,7 +27592,7 @@
       "env_status": "proposed",
       "file": "src/tools.c",
       "function_like": false,
-      "line": 26585,
+      "line": 26634,
       "mapped_env": [],
       "name": "LOOP_REFINE_MAX",
       "proposed_env": "DSCO_LOOP_REFINE_MAX",
@@ -27280,7 +27604,7 @@
       "env_status": "proposed",
       "file": "src/tools.c",
       "function_like": false,
-      "line": 26586,
+      "line": 26635,
       "mapped_env": [],
       "name": "LOOP_REWRITE_MAX",
       "proposed_env": "DSCO_LOOP_REWRITE_MAX",
@@ -27292,7 +27616,7 @@
       "env_status": "proposed",
       "file": "src/tools.c",
       "function_like": false,
-      "line": 26587,
+      "line": 26636,
       "mapped_env": [],
       "name": "LOOP_MAPREDUCE_MAX",
       "proposed_env": "DSCO_LOOP_MAPREDUCE_MAX",
@@ -27304,7 +27628,7 @@
       "env_status": "proposed",
       "file": "src/tools.c",
       "function_like": false,
-      "line": 26588,
+      "line": 26637,
       "mapped_env": [],
       "name": "LOOP_SRM_MAX",
       "proposed_env": "DSCO_LOOP_SRM_MAX",
@@ -27316,7 +27640,7 @@
       "env_status": "proposed",
       "file": "src/tools.c",
       "function_like": false,
-      "line": 26589,
+      "line": 26638,
       "mapped_env": [],
       "name": "LOOP_MEASUREMENT_MAX",
       "proposed_env": "DSCO_LOOP_MEASUREMENT_MAX",
@@ -27328,7 +27652,7 @@
       "env_status": "proposed",
       "file": "src/tools.c",
       "function_like": false,
-      "line": 26590,
+      "line": 26639,
       "mapped_env": [],
       "name": "LOOP_SRM_OPERATION_MAX",
       "proposed_env": "DSCO_LOOP_SRM_OPERATION_MAX",
@@ -27340,7 +27664,7 @@
       "env_status": "proposed",
       "file": "src/tools.c",
       "function_like": false,
-      "line": 26591,
+      "line": 26640,
       "mapped_env": [],
       "name": "LOOP_GRAPH_NODE_MAX",
       "proposed_env": "DSCO_LOOP_GRAPH_NODE_MAX",
@@ -27352,7 +27676,7 @@
       "env_status": "proposed",
       "file": "src/tools.c",
       "function_like": false,
-      "line": 26592,
+      "line": 26641,
       "mapped_env": [],
       "name": "LOOP_GRAPH_EDGE_MAX",
       "proposed_env": "DSCO_LOOP_GRAPH_EDGE_MAX",
@@ -27364,7 +27688,7 @@
       "env_status": "proposed",
       "file": "src/tools.c",
       "function_like": false,
-      "line": 26593,
+      "line": 26642,
       "mapped_env": [],
       "name": "LOOP_META_KIND_MAX",
       "proposed_env": "DSCO_LOOP_META_KIND_MAX",
@@ -27376,7 +27700,7 @@
       "env_status": "proposed",
       "file": "src/tools.c",
       "function_like": false,
-      "line": 26594,
+      "line": 26643,
       "mapped_env": [],
       "name": "LOOP_META_NAME_MAX",
       "proposed_env": "DSCO_LOOP_META_NAME_MAX",
@@ -27388,7 +27712,7 @@
       "env_status": "proposed",
       "file": "src/tools.c",
       "function_like": false,
-      "line": 26595,
+      "line": 26644,
       "mapped_env": [],
       "name": "LOOP_META_VALUE_MAX",
       "proposed_env": "DSCO_LOOP_META_VALUE_MAX",
@@ -27400,7 +27724,7 @@
       "env_status": "none",
       "file": "src/tools.c",
       "function_like": true,
-      "line": 30902,
+      "line": 30951,
       "mapped_env": [],
       "name": "APPEND_ACTION",
       "proposed_env": null,
@@ -27412,7 +27736,7 @@
       "env_status": "none",
       "file": "src/tools.c",
       "function_like": true,
-      "line": 31409,
+      "line": 31458,
       "mapped_env": [],
       "name": "PROFILE_KEY",
       "proposed_env": null,
@@ -27424,7 +27748,7 @@
       "env_status": "proposed",
       "file": "src/tools.c",
       "function_like": false,
-      "line": 32299,
+      "line": 32348,
       "mapped_env": [],
       "name": "BG_SHELL_MAX",
       "proposed_env": "DSCO_BG_SHELL_MAX",
@@ -27436,7 +27760,7 @@
       "env_status": "proposed",
       "file": "src/tools.c",
       "function_like": false,
-      "line": 35809,
+      "line": 35865,
       "mapped_env": [],
       "name": "S_ACTION",
       "proposed_env": "DSCO_S_ACTION",
@@ -27448,7 +27772,7 @@
       "env_status": "proposed",
       "file": "src/tools.c",
       "function_like": false,
-      "line": 35813,
+      "line": 35869,
       "mapped_env": [],
       "name": "OUT_TEXT",
       "proposed_env": "DSCO_OUT_TEXT",
@@ -27460,7 +27784,7 @@
       "env_status": "proposed",
       "file": "src/tools.c",
       "function_like": false,
-      "line": 35816,
+      "line": 35872,
       "mapped_env": [],
       "name": "OUT_VERIFIED_WRITE",
       "proposed_env": "DSCO_OUT_VERIFIED_WRITE",
@@ -27472,7 +27796,7 @@
       "env_status": "proposed",
       "file": "src/tools.c",
       "function_like": false,
-      "line": 35819,
+      "line": 35875,
       "mapped_env": [],
       "name": "OUT_DISCOVER_TOOLS",
       "proposed_env": "DSCO_OUT_DISCOVER_TOOLS",
@@ -27484,7 +27808,7 @@
       "env_status": "proposed",
       "file": "src/tools.c",
       "function_like": false,
-      "line": 35823,
+      "line": 35879,
       "mapped_env": [],
       "name": "OUT_LOAD_TOOLS",
       "proposed_env": "DSCO_OUT_LOAD_TOOLS",
@@ -27496,7 +27820,7 @@
       "env_status": "mapped",
       "file": "src/tools.c",
       "function_like": false,
-      "line": 40335,
+      "line": 40398,
       "mapped_env": [
         {
           "confidence": "direct",
@@ -27517,7 +27841,7 @@
       "env_status": "proposed",
       "file": "src/tools.c",
       "function_like": false,
-      "line": 40336,
+      "line": 40399,
       "mapped_env": [],
       "name": "MAX_GROUP_TOOLS",
       "proposed_env": "DSCO_MAX_GROUP_TOOLS",
@@ -27529,7 +27853,7 @@
       "env_status": "proposed",
       "file": "src/tools.c",
       "function_like": false,
-      "line": 40337,
+      "line": 40400,
       "mapped_env": [],
       "name": "HOT_CACHE_SIZE",
       "proposed_env": "DSCO_HOT_CACHE_SIZE",
@@ -27541,7 +27865,7 @@
       "env_status": "proposed",
       "file": "src/tools.c",
       "function_like": false,
-      "line": 40355,
+      "line": 40418,
       "mapped_env": [],
       "name": "LOADED_BUILTIN_MAX",
       "proposed_env": "DSCO_LOADED_BUILTIN_MAX",
@@ -27553,7 +27877,7 @@
       "env_status": "proposed",
       "file": "src/tools.c",
       "function_like": false,
-      "line": 41285,
+      "line": 41348,
       "mapped_env": [],
       "name": "COOC_MAX_TOOLS",
       "proposed_env": "DSCO_COOC_MAX_TOOLS",
@@ -27565,7 +27889,7 @@
       "env_status": "none",
       "file": "src/tools.c",
       "function_like": false,
-      "line": 41286,
+      "line": 41349,
       "mapped_env": [],
       "name": "COOC_MAGIC",
       "proposed_env": null,
@@ -27577,7 +27901,7 @@
       "env_status": "proposed",
       "file": "src/tools.c",
       "function_like": false,
-      "line": 41287,
+      "line": 41350,
       "mapped_env": [],
       "name": "COOC_VERSION",
       "proposed_env": "DSCO_COOC_VERSION",
@@ -27589,13 +27913,13 @@
       "env_status": "mapped",
       "file": "src/tools.c",
       "function_like": false,
-      "line": 42286,
+      "line": 42349,
       "mapped_env": [
         {
           "confidence": "high",
           "env": "DSCO_LOADED_EXTERNAL_MAX",
           "file": "src/tools.c",
-          "line": 42290,
+          "line": 42353,
           "reason": "same-file proximity (4 lines) + token overlap",
           "score": 1.0
         }
@@ -27610,13 +27934,13 @@
       "env_status": "mapped",
       "file": "src/tools.c",
       "function_like": false,
-      "line": 42287,
+      "line": 42350,
       "mapped_env": [
         {
           "confidence": "direct",
           "env": "DSCO_LOADED_EXTERNAL_MAX",
           "file": "src/tools.c",
-          "line": 42290,
+          "line": 42353,
           "reason": "env name equals constant or DSCO_<constant>",
           "score": 1.0
         },
@@ -27624,7 +27948,7 @@
           "confidence": "direct",
           "env": "DSCO_LOADED_EXTERNAL_MAX",
           "file": "src/tools.c",
-          "line": 42290,
+          "line": 42353,
           "reason": "env name suffix equals constant",
           "score": 0.95
         },
@@ -27632,7 +27956,7 @@
           "confidence": "high",
           "env": "DSCO_LOADED_EXTERNAL_MAX",
           "file": "src/tools.c",
-          "line": 42290,
+          "line": 42353,
           "reason": "same-file proximity (3 lines) + token overlap",
           "score": 1.0
         }
@@ -27647,7 +27971,7 @@
       "env_status": "none",
       "file": "src/tools.c",
       "function_like": true,
-      "line": 43293,
+      "line": 43356,
       "mapped_env": [],
       "name": "TOOL_GOV_EXEMPT_RO",
       "proposed_env": null,
@@ -27659,7 +27983,7 @@
       "env_status": "proposed",
       "file": "src/tools.c",
       "function_like": false,
-      "line": 43406,
+      "line": 43469,
       "mapped_env": [],
       "name": "TOOL_APPROVAL_ALWAYS_MAX",
       "proposed_env": "DSCO_TOOL_APPROVAL_ALWAYS_MAX",
@@ -27671,7 +27995,7 @@
       "env_status": "none",
       "file": "src/tools.c",
       "function_like": true,
-      "line": 44136,
+      "line": 44199,
       "mapped_env": [],
       "name": "PIXEL_TOOL_RETURN",
       "proposed_env": null,
@@ -27683,7 +28007,7 @@
       "env_status": "proposed",
       "file": "src/tools.c",
       "function_like": false,
-      "line": 44548,
+      "line": 44611,
       "mapped_env": [],
       "name": "WATCHDOG_REGISTRY_MAX",
       "proposed_env": "DSCO_WATCHDOG_REGISTRY_MAX",
@@ -29270,7 +29594,7 @@
           "confidence": "direct",
           "constant": "MAX_GROUPS",
           "file": "src/tools.c",
-          "line": 40335,
+          "line": 40398,
           "reason": "env name suffix equals constant",
           "score": 0.95
         },
@@ -30541,7 +30865,7 @@
     },
     {
       "file": "src/agent.c",
-      "line": 7011,
+      "line": 7030,
       "mapped_constants": [],
       "name": "DSCO_GOAL_NO_AUTORUN",
       "operation": "getenv",
@@ -30550,25 +30874,7 @@
     },
     {
       "file": "src/agent.c",
-      "line": 7011,
-      "mapped_constants": [],
-      "name": "DSCO_GOAL_NO_AUTORUN",
-      "operation": "string",
-      "sensitive": false,
-      "source": "envish_string_literal"
-    },
-    {
-      "file": "src/agent.c",
-      "line": 7084,
-      "mapped_constants": [],
-      "name": "DSCO_GOAL_NO_AUTORUN",
-      "operation": "getenv",
-      "sensitive": false,
-      "source": "env_call"
-    },
-    {
-      "file": "src/agent.c",
-      "line": 7084,
+      "line": 7030,
       "mapped_constants": [],
       "name": "DSCO_GOAL_NO_AUTORUN",
       "operation": "string",
@@ -30595,7 +30901,7 @@
     },
     {
       "file": "src/agent.c",
-      "line": 7115,
+      "line": 7122,
       "mapped_constants": [],
       "name": "DSCO_GOAL_NO_AUTORUN",
       "operation": "getenv",
@@ -30604,7 +30910,7 @@
     },
     {
       "file": "src/agent.c",
-      "line": 7115,
+      "line": 7122,
       "mapped_constants": [],
       "name": "DSCO_GOAL_NO_AUTORUN",
       "operation": "string",
@@ -30613,7 +30919,7 @@
     },
     {
       "file": "src/agent.c",
-      "line": 7121,
+      "line": 7134,
       "mapped_constants": [],
       "name": "DSCO_GOAL_NO_AUTORUN",
       "operation": "getenv",
@@ -30622,7 +30928,7 @@
     },
     {
       "file": "src/agent.c",
-      "line": 7121,
+      "line": 7134,
       "mapped_constants": [],
       "name": "DSCO_GOAL_NO_AUTORUN",
       "operation": "string",
@@ -30631,7 +30937,25 @@
     },
     {
       "file": "src/agent.c",
-      "line": 7509,
+      "line": 7140,
+      "mapped_constants": [],
+      "name": "DSCO_GOAL_NO_AUTORUN",
+      "operation": "getenv",
+      "sensitive": false,
+      "source": "env_call"
+    },
+    {
+      "file": "src/agent.c",
+      "line": 7140,
+      "mapped_constants": [],
+      "name": "DSCO_GOAL_NO_AUTORUN",
+      "operation": "string",
+      "sensitive": false,
+      "source": "envish_string_literal"
+    },
+    {
+      "file": "src/agent.c",
+      "line": 7526,
       "mapped_constants": [],
       "name": "DSCO_DHT_SWARM",
       "operation": "getenv",
@@ -30640,7 +30964,7 @@
     },
     {
       "file": "src/agent.c",
-      "line": 7509,
+      "line": 7526,
       "mapped_constants": [],
       "name": "DSCO_DHT_SWARM",
       "operation": "string",
@@ -30649,7 +30973,7 @@
     },
     {
       "file": "src/agent.c",
-      "line": 7513,
+      "line": 7530,
       "mapped_constants": [],
       "name": "DSCO_MESH_PORT",
       "operation": "getenv",
@@ -30658,7 +30982,7 @@
     },
     {
       "file": "src/agent.c",
-      "line": 7513,
+      "line": 7530,
       "mapped_constants": [],
       "name": "DSCO_MESH_PORT",
       "operation": "string",
@@ -30667,7 +30991,7 @@
     },
     {
       "file": "src/agent.c",
-      "line": 7517,
+      "line": 7534,
       "mapped_constants": [],
       "name": "DSCO_DHT_PORT",
       "operation": "getenv",
@@ -30676,7 +31000,7 @@
     },
     {
       "file": "src/agent.c",
-      "line": 7517,
+      "line": 7534,
       "mapped_constants": [],
       "name": "DSCO_DHT_PORT",
       "operation": "string",
@@ -30685,7 +31009,7 @@
     },
     {
       "file": "src/agent.c",
-      "line": 7876,
+      "line": 7893,
       "mapped_constants": [],
       "name": "DSCO_GOAL_NO_AUTORUN",
       "operation": "getenv",
@@ -30694,7 +31018,7 @@
     },
     {
       "file": "src/agent.c",
-      "line": 7876,
+      "line": 7893,
       "mapped_constants": [],
       "name": "DSCO_GOAL_NO_AUTORUN",
       "operation": "string",
@@ -30703,7 +31027,7 @@
     },
     {
       "file": "src/agent.c",
-      "line": 8103,
+      "line": 8120,
       "mapped_constants": [],
       "name": "DSCO_GOAL_NO_AUTORUN",
       "operation": "getenv",
@@ -30712,7 +31036,7 @@
     },
     {
       "file": "src/agent.c",
-      "line": 8103,
+      "line": 8120,
       "mapped_constants": [],
       "name": "DSCO_GOAL_NO_AUTORUN",
       "operation": "string",
@@ -30721,7 +31045,7 @@
     },
     {
       "file": "src/agent.c",
-      "line": 8166,
+      "line": 8183,
       "mapped_constants": [],
       "name": "DSCO_GOAL_NO_AUTORUN",
       "operation": "getenv",
@@ -30730,7 +31054,7 @@
     },
     {
       "file": "src/agent.c",
-      "line": 8166,
+      "line": 8183,
       "mapped_constants": [],
       "name": "DSCO_GOAL_NO_AUTORUN",
       "operation": "string",
@@ -30739,7 +31063,7 @@
     },
     {
       "file": "src/agent.c",
-      "line": 8322,
+      "line": 8339,
       "mapped_constants": [],
       "name": "DSCO_VOICE_SCRIPT",
       "operation": "getenv",
@@ -30748,7 +31072,7 @@
     },
     {
       "file": "src/agent.c",
-      "line": 8322,
+      "line": 8339,
       "mapped_constants": [],
       "name": "DSCO_VOICE_SCRIPT",
       "operation": "string",
@@ -30757,7 +31081,7 @@
     },
     {
       "file": "src/agent.c",
-      "line": 9269,
+      "line": 9286,
       "mapped_constants": [],
       "name": "DSCO_MAX_INPUT_TOKENS",
       "operation": "unsetenv",
@@ -30766,7 +31090,7 @@
     },
     {
       "file": "src/agent.c",
-      "line": 9269,
+      "line": 9286,
       "mapped_constants": [],
       "name": "DSCO_MAX_INPUT_TOKENS",
       "operation": "string",
@@ -30775,7 +31099,7 @@
     },
     {
       "file": "src/agent.c",
-      "line": 9283,
+      "line": 9300,
       "mapped_constants": [],
       "name": "DSCO_MAX_INPUT_TOKENS",
       "operation": "setenv",
@@ -30784,7 +31108,7 @@
     },
     {
       "file": "src/agent.c",
-      "line": 9283,
+      "line": 9300,
       "mapped_constants": [],
       "name": "DSCO_MAX_INPUT_TOKENS",
       "operation": "string",
@@ -30793,7 +31117,7 @@
     },
     {
       "file": "src/agent.c",
-      "line": 9319,
+      "line": 9336,
       "mapped_constants": [],
       "name": "DSCO_LEARNED_TUNING",
       "operation": "getenv",
@@ -30802,7 +31126,7 @@
     },
     {
       "file": "src/agent.c",
-      "line": 9319,
+      "line": 9336,
       "mapped_constants": [],
       "name": "DSCO_LEARNED_TUNING",
       "operation": "string",
@@ -30811,7 +31135,7 @@
     },
     {
       "file": "src/agent.c",
-      "line": 9442,
+      "line": 9459,
       "mapped_constants": [],
       "name": "ANTHROPIC_API_KEY",
       "operation": "string",
@@ -30820,7 +31144,7 @@
     },
     {
       "file": "src/agent.c",
-      "line": 9443,
+      "line": 9460,
       "mapped_constants": [],
       "name": "OPENAI_API_KEY",
       "operation": "string",
@@ -30829,7 +31153,7 @@
     },
     {
       "file": "src/agent.c",
-      "line": 9444,
+      "line": 9461,
       "mapped_constants": [],
       "name": "OPENROUTER_API_KEY",
       "operation": "string",
@@ -30838,7 +31162,7 @@
     },
     {
       "file": "src/agent.c",
-      "line": 9445,
+      "line": 9462,
       "mapped_constants": [],
       "name": "ABLITERATION_API_KEY",
       "operation": "string",
@@ -30847,7 +31171,7 @@
     },
     {
       "file": "src/agent.c",
-      "line": 9446,
+      "line": 9463,
       "mapped_constants": [],
       "name": "GROQ_API_KEY",
       "operation": "string",
@@ -30856,7 +31180,7 @@
     },
     {
       "file": "src/agent.c",
-      "line": 9447,
+      "line": 9464,
       "mapped_constants": [],
       "name": "DEEPSEEK_API_KEY",
       "operation": "string",
@@ -30865,7 +31189,7 @@
     },
     {
       "file": "src/agent.c",
-      "line": 9448,
+      "line": 9465,
       "mapped_constants": [],
       "name": "XAI_API_KEY",
       "operation": "string",
@@ -30874,7 +31198,7 @@
     },
     {
       "file": "src/agent.c",
-      "line": 9449,
+      "line": 9466,
       "mapped_constants": [],
       "name": "MISTRAL_API_KEY",
       "operation": "string",
@@ -30883,7 +31207,7 @@
     },
     {
       "file": "src/agent.c",
-      "line": 9450,
+      "line": 9467,
       "mapped_constants": [],
       "name": "TOGETHER_API_KEY",
       "operation": "string",
@@ -30892,7 +31216,7 @@
     },
     {
       "file": "src/agent.c",
-      "line": 9451,
+      "line": 9468,
       "mapped_constants": [],
       "name": "PERPLEXITY_API_KEY",
       "operation": "string",
@@ -30901,7 +31225,7 @@
     },
     {
       "file": "src/agent.c",
-      "line": 9452,
+      "line": 9469,
       "mapped_constants": [],
       "name": "CEREBRAS_API_KEY",
       "operation": "string",
@@ -30910,7 +31234,7 @@
     },
     {
       "file": "src/agent.c",
-      "line": 9453,
+      "line": 9470,
       "mapped_constants": [],
       "name": "COHERE_API_KEY",
       "operation": "string",
@@ -30919,7 +31243,7 @@
     },
     {
       "file": "src/agent.c",
-      "line": 9454,
+      "line": 9471,
       "mapped_constants": [],
       "name": "FUGU_API_KEY",
       "operation": "string",
@@ -30928,7 +31252,7 @@
     },
     {
       "file": "src/agent.c",
-      "line": 9558,
+      "line": 9575,
       "mapped_constants": [],
       "name": "DSCO_TRUST_TIER",
       "operation": "setenv",
@@ -30937,7 +31261,7 @@
     },
     {
       "file": "src/agent.c",
-      "line": 9558,
+      "line": 9575,
       "mapped_constants": [],
       "name": "DSCO_TRUST_TIER",
       "operation": "string",
@@ -30946,7 +31270,7 @@
     },
     {
       "file": "src/agent.c",
-      "line": 10306,
+      "line": 10323,
       "mapped_constants": [],
       "name": "DSCO_DISABLE_DIRECT_ANSWER_GATE",
       "operation": "getenv",
@@ -30955,7 +31279,7 @@
     },
     {
       "file": "src/agent.c",
-      "line": 10306,
+      "line": 10323,
       "mapped_constants": [],
       "name": "DSCO_DISABLE_DIRECT_ANSWER_GATE",
       "operation": "string",
@@ -30964,7 +31288,7 @@
     },
     {
       "file": "src/agent.c",
-      "line": 10324,
+      "line": 10341,
       "mapped_constants": [],
       "name": "DSCO_OR_DISABLE_TOOLS",
       "operation": "getenv",
@@ -30973,7 +31297,7 @@
     },
     {
       "file": "src/agent.c",
-      "line": 10324,
+      "line": 10341,
       "mapped_constants": [],
       "name": "DSCO_OR_DISABLE_TOOLS",
       "operation": "string",
@@ -30982,7 +31306,7 @@
     },
     {
       "file": "src/agent.c",
-      "line": 10330,
+      "line": 10347,
       "mapped_constants": [],
       "name": "DSCO_TOOL_ASSURANCE_RETRIES",
       "operation": "dsco_env_size",
@@ -30991,7 +31315,7 @@
     },
     {
       "file": "src/agent.c",
-      "line": 10330,
+      "line": 10347,
       "mapped_constants": [],
       "name": "DSCO_TOOL_ASSURANCE_RETRIES",
       "operation": "string",
@@ -31000,7 +31324,7 @@
     },
     {
       "file": "src/agent.c",
-      "line": 10336,
+      "line": 10353,
       "mapped_constants": [],
       "name": "DSCO_ALLOW_SELF_EXIT",
       "operation": "getenv",
@@ -31009,7 +31333,7 @@
     },
     {
       "file": "src/agent.c",
-      "line": 10336,
+      "line": 10353,
       "mapped_constants": [],
       "name": "DSCO_ALLOW_SELF_EXIT",
       "operation": "string",
@@ -31018,7 +31342,7 @@
     },
     {
       "file": "src/agent.c",
-      "line": 10475,
+      "line": 10492,
       "mapped_constants": [],
       "name": "DSCO_FANOUT_WORKERS",
       "operation": "getenv",
@@ -31027,7 +31351,7 @@
     },
     {
       "file": "src/agent.c",
-      "line": 10475,
+      "line": 10492,
       "mapped_constants": [],
       "name": "DSCO_FANOUT_WORKERS",
       "operation": "string",
@@ -31036,7 +31360,7 @@
     },
     {
       "file": "src/agent.c",
-      "line": 10505,
+      "line": 10522,
       "mapped_constants": [],
       "name": "DSCO_AUTONOMY_VERBOSE",
       "operation": "getenv",
@@ -31045,7 +31369,7 @@
     },
     {
       "file": "src/agent.c",
-      "line": 10505,
+      "line": 10522,
       "mapped_constants": [],
       "name": "DSCO_AUTONOMY_VERBOSE",
       "operation": "string",
@@ -31054,7 +31378,7 @@
     },
     {
       "file": "src/agent.c",
-      "line": 10606,
+      "line": 10623,
       "mapped_constants": [],
       "name": "DSCO_LEARNED_TUNING",
       "operation": "getenv",
@@ -31063,7 +31387,7 @@
     },
     {
       "file": "src/agent.c",
-      "line": 10606,
+      "line": 10623,
       "mapped_constants": [],
       "name": "DSCO_LEARNED_TUNING",
       "operation": "string",
@@ -31072,7 +31396,7 @@
     },
     {
       "file": "src/agent.c",
-      "line": 10664,
+      "line": 10681,
       "mapped_constants": [],
       "name": "DSCO_CACHE_TTL",
       "operation": "getenv",
@@ -31081,7 +31405,7 @@
     },
     {
       "file": "src/agent.c",
-      "line": 10664,
+      "line": 10681,
       "mapped_constants": [],
       "name": "DSCO_CACHE_TTL",
       "operation": "string",
@@ -31090,7 +31414,7 @@
     },
     {
       "file": "src/agent.c",
-      "line": 10665,
+      "line": 10682,
       "mapped_constants": [],
       "name": "DSCO_CACHE_TTL",
       "operation": "setenv",
@@ -31099,7 +31423,7 @@
     },
     {
       "file": "src/agent.c",
-      "line": 10665,
+      "line": 10682,
       "mapped_constants": [],
       "name": "DSCO_CACHE_TTL",
       "operation": "string",
@@ -31108,7 +31432,7 @@
     },
     {
       "file": "src/agent.c",
-      "line": 10682,
+      "line": 10699,
       "mapped_constants": [],
       "name": "DSCO_ALLOW_CRITICAL_BUDGET_CONTINUE",
       "operation": "getenv",
@@ -31117,7 +31441,7 @@
     },
     {
       "file": "src/agent.c",
-      "line": 10682,
+      "line": 10699,
       "mapped_constants": [],
       "name": "DSCO_ALLOW_CRITICAL_BUDGET_CONTINUE",
       "operation": "string",
@@ -31126,7 +31450,7 @@
     },
     {
       "file": "src/agent.c",
-      "line": 11143,
+      "line": 11160,
       "mapped_constants": [],
       "name": "DSCO_DYNAMIC_FAILOVER",
       "operation": "dsco_env_bool",
@@ -31135,7 +31459,7 @@
     },
     {
       "file": "src/agent.c",
-      "line": 11143,
+      "line": 11160,
       "mapped_constants": [],
       "name": "DSCO_DYNAMIC_FAILOVER",
       "operation": "string",
@@ -31144,7 +31468,7 @@
     },
     {
       "file": "src/agent.c",
-      "line": 11522,
+      "line": 11539,
       "mapped_constants": [],
       "name": "DSCO_WORKER",
       "operation": "getenv",
@@ -31153,7 +31477,7 @@
     },
     {
       "file": "src/agent.c",
-      "line": 11522,
+      "line": 11539,
       "mapped_constants": [],
       "name": "DSCO_WORKER",
       "operation": "string",
@@ -31162,7 +31486,7 @@
     },
     {
       "file": "src/agent.c",
-      "line": 11766,
+      "line": 11783,
       "mapped_constants": [],
       "name": "DSCO_CACHE_PREFIX_HASH",
       "operation": "getenv",
@@ -31171,7 +31495,7 @@
     },
     {
       "file": "src/agent.c",
-      "line": 11766,
+      "line": 11783,
       "mapped_constants": [],
       "name": "DSCO_CACHE_PREFIX_HASH",
       "operation": "string",
@@ -31180,7 +31504,7 @@
     },
     {
       "file": "src/agent.c",
-      "line": 11767,
+      "line": 11784,
       "mapped_constants": [],
       "name": "DSCO_CACHE_PREFIX_HASH",
       "operation": "setenv",
@@ -31189,7 +31513,7 @@
     },
     {
       "file": "src/agent.c",
-      "line": 11767,
+      "line": 11784,
       "mapped_constants": [],
       "name": "DSCO_CACHE_PREFIX_HASH",
       "operation": "string",
@@ -31198,7 +31522,7 @@
     },
     {
       "file": "src/agent.c",
-      "line": 11774,
+      "line": 11791,
       "mapped_constants": [],
       "name": "DSCO_CACHE_CHURN_STOP",
       "operation": "getenv",
@@ -31207,7 +31531,7 @@
     },
     {
       "file": "src/agent.c",
-      "line": 11774,
+      "line": 11791,
       "mapped_constants": [],
       "name": "DSCO_CACHE_CHURN_STOP",
       "operation": "string",
@@ -31216,7 +31540,7 @@
     },
     {
       "file": "src/agent.c",
-      "line": 11837,
+      "line": 11854,
       "mapped_constants": [],
       "name": "DSCO_WORKER",
       "operation": "getenv",
@@ -31225,7 +31549,7 @@
     },
     {
       "file": "src/agent.c",
-      "line": 11837,
+      "line": 11854,
       "mapped_constants": [],
       "name": "DSCO_WORKER",
       "operation": "string",
@@ -31234,7 +31558,7 @@
     },
     {
       "file": "src/agent.c",
-      "line": 11887,
+      "line": 11904,
       "mapped_constants": [],
       "name": "DSCO_WORKER",
       "operation": "getenv",
@@ -31243,7 +31567,7 @@
     },
     {
       "file": "src/agent.c",
-      "line": 11887,
+      "line": 11904,
       "mapped_constants": [],
       "name": "DSCO_WORKER",
       "operation": "string",
@@ -31252,7 +31576,7 @@
     },
     {
       "file": "src/agent.c",
-      "line": 11983,
+      "line": 12000,
       "mapped_constants": [],
       "name": "DSCO_DISABLE_CROSS_PROVIDER_ROUTING",
       "operation": "getenv",
@@ -31261,7 +31585,7 @@
     },
     {
       "file": "src/agent.c",
-      "line": 11983,
+      "line": 12000,
       "mapped_constants": [],
       "name": "DSCO_DISABLE_CROSS_PROVIDER_ROUTING",
       "operation": "string",
@@ -31270,7 +31594,7 @@
     },
     {
       "file": "src/agent.c",
-      "line": 13166,
+      "line": 13183,
       "mapped_constants": [],
       "name": "DSCO_STALL_STOP",
       "operation": "getenv",
@@ -31279,7 +31603,7 @@
     },
     {
       "file": "src/agent.c",
-      "line": 13166,
+      "line": 13183,
       "mapped_constants": [],
       "name": "DSCO_STALL_STOP",
       "operation": "string",
@@ -31288,7 +31612,7 @@
     },
     {
       "file": "src/agent.c",
-      "line": 13491,
+      "line": 13508,
       "mapped_constants": [],
       "name": "DSCO_GOAL_NO_AUTORUN",
       "operation": "getenv",
@@ -31297,7 +31621,7 @@
     },
     {
       "file": "src/agent.c",
-      "line": 13491,
+      "line": 13508,
       "mapped_constants": [],
       "name": "DSCO_GOAL_NO_AUTORUN",
       "operation": "string",
@@ -31306,7 +31630,7 @@
     },
     {
       "file": "src/agent.c",
-      "line": 13528,
+      "line": 13545,
       "mapped_constants": [],
       "name": "DSCO_GOAL_NO_AUTORUN",
       "operation": "getenv",
@@ -31315,7 +31639,7 @@
     },
     {
       "file": "src/agent.c",
-      "line": 13528,
+      "line": 13545,
       "mapped_constants": [],
       "name": "DSCO_GOAL_NO_AUTORUN",
       "operation": "string",
@@ -31324,7 +31648,7 @@
     },
     {
       "file": "src/agent.c",
-      "line": 13542,
+      "line": 13559,
       "mapped_constants": [],
       "name": "DSCO_SELF_EXIT_QUITS",
       "operation": "getenv",
@@ -31333,7 +31657,7 @@
     },
     {
       "file": "src/agent.c",
-      "line": 13542,
+      "line": 13559,
       "mapped_constants": [],
       "name": "DSCO_SELF_EXIT_QUITS",
       "operation": "string",
@@ -31342,7 +31666,7 @@
     },
     {
       "file": "src/agent.c",
-      "line": 13549,
+      "line": 13566,
       "mapped_constants": [],
       "name": "DSCO_GOAL_NO_AUTORUN",
       "operation": "getenv",
@@ -31351,7 +31675,7 @@
     },
     {
       "file": "src/agent.c",
-      "line": 13549,
+      "line": 13566,
       "mapped_constants": [],
       "name": "DSCO_GOAL_NO_AUTORUN",
       "operation": "string",
@@ -32062,7 +32386,7 @@
     },
     {
       "file": "src/capability.c",
-      "line": 733,
+      "line": 732,
       "mapped_constants": [],
       "name": "DSCO_ALLOW_WRITE",
       "operation": "getenv",
@@ -32071,7 +32395,7 @@
     },
     {
       "file": "src/capability.c",
-      "line": 733,
+      "line": 732,
       "mapped_constants": [],
       "name": "DSCO_ALLOW_WRITE",
       "operation": "string",
@@ -32080,7 +32404,7 @@
     },
     {
       "file": "src/capability.c",
-      "line": 734,
+      "line": 733,
       "mapped_constants": [],
       "name": "DSCO_ALLOW_READ",
       "operation": "getenv",
@@ -32089,7 +32413,7 @@
     },
     {
       "file": "src/capability.c",
-      "line": 734,
+      "line": 733,
       "mapped_constants": [],
       "name": "DSCO_ALLOW_READ",
       "operation": "string",
@@ -32098,7 +32422,7 @@
     },
     {
       "file": "src/capability.c",
-      "line": 735,
+      "line": 734,
       "mapped_constants": [],
       "name": "DSCO_ALLOW_NET",
       "operation": "getenv",
@@ -32107,7 +32431,7 @@
     },
     {
       "file": "src/capability.c",
-      "line": 735,
+      "line": 734,
       "mapped_constants": [],
       "name": "DSCO_ALLOW_NET",
       "operation": "string",
@@ -32116,7 +32440,7 @@
     },
     {
       "file": "src/capability.c",
-      "line": 838,
+      "line": 837,
       "mapped_constants": [],
       "name": "DSCO_ALLOW_EXFIL",
       "operation": "string",
@@ -33553,6 +33877,24 @@
       "line": 406,
       "mapped_constants": [],
       "name": "DSCO_MODAL_URL",
+      "operation": "string",
+      "sensitive": false,
+      "source": "envish_string_literal"
+    },
+    {
+      "file": "src/computer_screen.c",
+      "line": 37,
+      "mapped_constants": [],
+      "name": "DSCO_COMPUTER_SCREENSHOT_MAX",
+      "operation": "getenv",
+      "sensitive": false,
+      "source": "env_call"
+    },
+    {
+      "file": "src/computer_screen.c",
+      "line": 37,
+      "mapped_constants": [],
+      "name": "DSCO_COMPUTER_SCREENSHOT_MAX",
       "operation": "string",
       "sensitive": false,
       "source": "envish_string_literal"
@@ -50080,6 +50422,42 @@
       "source": "envish_string_literal"
     },
     {
+      "file": "src/surface_policy.c",
+      "line": 94,
+      "mapped_constants": [],
+      "name": "TYPESAFE_API_KEY",
+      "operation": "getenv",
+      "sensitive": true,
+      "source": "env_call"
+    },
+    {
+      "file": "src/surface_policy.c",
+      "line": 94,
+      "mapped_constants": [],
+      "name": "DSCO_VISION_GROUND",
+      "operation": "getenv",
+      "sensitive": false,
+      "source": "env_call"
+    },
+    {
+      "file": "src/surface_policy.c",
+      "line": 94,
+      "mapped_constants": [],
+      "name": "TYPESAFE_API_KEY",
+      "operation": "string",
+      "sensitive": true,
+      "source": "envish_string_literal"
+    },
+    {
+      "file": "src/surface_policy.c",
+      "line": 94,
+      "mapped_constants": [],
+      "name": "DSCO_VISION_GROUND",
+      "operation": "string",
+      "sensitive": false,
+      "source": "envish_string_literal"
+    },
+    {
       "file": "src/surface_registry.c",
       "line": 105,
       "mapped_constants": [],
@@ -50099,7 +50477,7 @@
     },
     {
       "file": "src/swarm.c",
-      "line": 168,
+      "line": 169,
       "mapped_constants": [],
       "name": "AUTH_TOKEN",
       "operation": "string",
@@ -50108,7 +50486,7 @@
     },
     {
       "file": "src/swarm.c",
-      "line": 169,
+      "line": 170,
       "mapped_constants": [],
       "name": "API_SECRET",
       "operation": "string",
@@ -50117,7 +50495,7 @@
     },
     {
       "file": "src/swarm.c",
-      "line": 169,
+      "line": 170,
       "mapped_constants": [],
       "name": "CLIENT_SECRET",
       "operation": "string",
@@ -50126,7 +50504,7 @@
     },
     {
       "file": "src/swarm.c",
-      "line": 169,
+      "line": 170,
       "mapped_constants": [],
       "name": "ACCESS_TOKEN",
       "operation": "string",
@@ -50135,7 +50513,7 @@
     },
     {
       "file": "src/swarm.c",
-      "line": 169,
+      "line": 170,
       "mapped_constants": [],
       "name": "REFRESH_TOKEN",
       "operation": "string",
@@ -50144,7 +50522,7 @@
     },
     {
       "file": "src/swarm.c",
-      "line": 185,
+      "line": 186,
       "mapped_constants": [],
       "name": "DSCO_GOV_BYPASS",
       "operation": "string",
@@ -50153,7 +50531,7 @@
     },
     {
       "file": "src/swarm.c",
-      "line": 185,
+      "line": 186,
       "mapped_constants": [],
       "name": "DSCO_GOV_MODEL",
       "operation": "string",
@@ -50162,7 +50540,7 @@
     },
     {
       "file": "src/swarm.c",
-      "line": 185,
+      "line": 186,
       "mapped_constants": [],
       "name": "DSCO_SYSTEMS_AGENT",
       "operation": "string",
@@ -50171,7 +50549,7 @@
     },
     {
       "file": "src/swarm.c",
-      "line": 185,
+      "line": 186,
       "mapped_constants": [],
       "name": "DSCO_NET_FORCE",
       "operation": "string",
@@ -50180,7 +50558,7 @@
     },
     {
       "file": "src/swarm.c",
-      "line": 186,
+      "line": 187,
       "mapped_constants": [],
       "name": "DSCO_APPROVAL_MODE",
       "operation": "string",
@@ -50189,7 +50567,7 @@
     },
     {
       "file": "src/swarm.c",
-      "line": 186,
+      "line": 187,
       "mapped_constants": [],
       "name": "DSCO_APPROVAL_NEVER",
       "operation": "string",
@@ -50198,7 +50576,7 @@
     },
     {
       "file": "src/swarm.c",
-      "line": 186,
+      "line": 187,
       "mapped_constants": [],
       "name": "DSCO_NO_APPROVAL_PROMPTS",
       "operation": "string",
@@ -50207,7 +50585,7 @@
     },
     {
       "file": "src/swarm.c",
-      "line": 187,
+      "line": 188,
       "mapped_constants": [],
       "name": "DSCO_SECURE_STORE_NO_PROMPT",
       "operation": "string",
@@ -50216,7 +50594,7 @@
     },
     {
       "file": "src/swarm.c",
-      "line": 187,
+      "line": 188,
       "mapped_constants": [],
       "name": "DSCO_TRUST_TIER",
       "operation": "string",
@@ -50225,7 +50603,7 @@
     },
     {
       "file": "src/swarm.c",
-      "line": 200,
+      "line": 201,
       "mapped_constants": [],
       "name": "DSCO_SWARM_INHERIT_ENV",
       "operation": "getenv",
@@ -50234,7 +50612,7 @@
     },
     {
       "file": "src/swarm.c",
-      "line": 200,
+      "line": 201,
       "mapped_constants": [],
       "name": "DSCO_SWARM_INHERIT_ENV",
       "operation": "string",
@@ -50243,7 +50621,7 @@
     },
     {
       "file": "src/swarm.c",
-      "line": 213,
+      "line": 214,
       "mapped_constants": [],
       "name": "DSCO_SWARM_ISOLATE_AUTHORITY",
       "operation": "getenv",
@@ -50252,7 +50630,7 @@
     },
     {
       "file": "src/swarm.c",
-      "line": 213,
+      "line": 214,
       "mapped_constants": [],
       "name": "DSCO_SWARM_ISOLATE_AUTHORITY",
       "operation": "string",
@@ -50261,7 +50639,7 @@
     },
     {
       "file": "src/swarm.c",
-      "line": 473,
+      "line": 474,
       "mapped_constants": [],
       "name": "DSCO_SWARM_PRESERVE_CHILDREN",
       "operation": "getenv",
@@ -50270,7 +50648,7 @@
     },
     {
       "file": "src/swarm.c",
-      "line": 473,
+      "line": 474,
       "mapped_constants": [],
       "name": "DSCO_SWARM_PRESERVE_CHILDREN",
       "operation": "string",
@@ -50279,7 +50657,7 @@
     },
     {
       "file": "src/swarm.c",
-      "line": 751,
+      "line": 757,
       "mapped_constants": [],
       "name": "DSCO_EFFORT",
       "operation": "setenv",
@@ -50288,7 +50666,7 @@
     },
     {
       "file": "src/swarm.c",
-      "line": 751,
+      "line": 757,
       "mapped_constants": [],
       "name": "DSCO_EFFORT",
       "operation": "string",
@@ -50297,7 +50675,7 @@
     },
     {
       "file": "src/swarm.c",
-      "line": 754,
+      "line": 760,
       "mapped_constants": [],
       "name": "DSCO_TEMPERATURE",
       "operation": "setenv",
@@ -50306,7 +50684,7 @@
     },
     {
       "file": "src/swarm.c",
-      "line": 754,
+      "line": 760,
       "mapped_constants": [],
       "name": "DSCO_TEMPERATURE",
       "operation": "string",
@@ -50315,7 +50693,7 @@
     },
     {
       "file": "src/swarm.c",
-      "line": 758,
+      "line": 764,
       "mapped_constants": [],
       "name": "DSCO_TOP_P",
       "operation": "setenv",
@@ -50324,7 +50702,7 @@
     },
     {
       "file": "src/swarm.c",
-      "line": 758,
+      "line": 764,
       "mapped_constants": [],
       "name": "DSCO_TOP_P",
       "operation": "string",
@@ -50333,7 +50711,7 @@
     },
     {
       "file": "src/swarm.c",
-      "line": 762,
+      "line": 768,
       "mapped_constants": [],
       "name": "DSCO_TOP_K",
       "operation": "setenv",
@@ -50342,7 +50720,7 @@
     },
     {
       "file": "src/swarm.c",
-      "line": 762,
+      "line": 768,
       "mapped_constants": [],
       "name": "DSCO_TOP_K",
       "operation": "string",
@@ -50351,7 +50729,7 @@
     },
     {
       "file": "src/swarm.c",
-      "line": 766,
+      "line": 772,
       "mapped_constants": [],
       "name": "DSCO_THINKING_BUDGET",
       "operation": "setenv",
@@ -50360,7 +50738,7 @@
     },
     {
       "file": "src/swarm.c",
-      "line": 766,
+      "line": 772,
       "mapped_constants": [],
       "name": "DSCO_THINKING_BUDGET",
       "operation": "string",
@@ -50369,7 +50747,7 @@
     },
     {
       "file": "src/swarm.c",
-      "line": 770,
+      "line": 776,
       "mapped_constants": [
         {
           "confidence": "direct",
@@ -50395,7 +50773,7 @@
     },
     {
       "file": "src/swarm.c",
-      "line": 770,
+      "line": 776,
       "mapped_constants": [],
       "name": "DSCO_MAX_AGENT_TURNS",
       "operation": "string",
@@ -50404,7 +50782,7 @@
     },
     {
       "file": "src/swarm.c",
-      "line": 773,
+      "line": 779,
       "mapped_constants": [],
       "name": "DSCO_TOOL_CHOICE",
       "operation": "setenv",
@@ -50413,7 +50791,7 @@
     },
     {
       "file": "src/swarm.c",
-      "line": 773,
+      "line": 779,
       "mapped_constants": [],
       "name": "DSCO_TOOL_CHOICE",
       "operation": "string",
@@ -50422,7 +50800,7 @@
     },
     {
       "file": "src/swarm.c",
-      "line": 775,
+      "line": 781,
       "mapped_constants": [
         {
           "confidence": "direct",
@@ -50456,7 +50834,7 @@
     },
     {
       "file": "src/swarm.c",
-      "line": 775,
+      "line": 781,
       "mapped_constants": [],
       "name": "DSCO_SYSTEM_PROMPT",
       "operation": "string",
@@ -50465,7 +50843,7 @@
     },
     {
       "file": "src/swarm.c",
-      "line": 780,
+      "line": 786,
       "mapped_constants": [
         {
           "confidence": "direct",
@@ -50491,7 +50869,7 @@
     },
     {
       "file": "src/swarm.c",
-      "line": 780,
+      "line": 786,
       "mapped_constants": [],
       "name": "DSCO_MAX_TOKENS",
       "operation": "string",
@@ -50500,7 +50878,7 @@
     },
     {
       "file": "src/swarm.c",
-      "line": 783,
+      "line": 789,
       "mapped_constants": [],
       "name": "DSCO_STRUCTURED_OUTPUT",
       "operation": "setenv",
@@ -50509,7 +50887,7 @@
     },
     {
       "file": "src/swarm.c",
-      "line": 783,
+      "line": 789,
       "mapped_constants": [],
       "name": "DSCO_STRUCTURED_OUTPUT",
       "operation": "string",
@@ -50518,7 +50896,7 @@
     },
     {
       "file": "src/swarm.c",
-      "line": 785,
+      "line": 791,
       "mapped_constants": [],
       "name": "DSCO_STRUCTURED_OUTPUT_NAME",
       "operation": "setenv",
@@ -50527,7 +50905,7 @@
     },
     {
       "file": "src/swarm.c",
-      "line": 785,
+      "line": 791,
       "mapped_constants": [],
       "name": "DSCO_STRUCTURED_OUTPUT_NAME",
       "operation": "string",
@@ -50536,7 +50914,7 @@
     },
     {
       "file": "src/swarm.c",
-      "line": 786,
+      "line": 792,
       "mapped_constants": [
         {
           "confidence": "direct",
@@ -50554,7 +50932,7 @@
     },
     {
       "file": "src/swarm.c",
-      "line": 786,
+      "line": 792,
       "mapped_constants": [],
       "name": "DSCO_STRUCTURED_OUTPUT_SCHEMA",
       "operation": "string",
@@ -50563,7 +50941,7 @@
     },
     {
       "file": "src/swarm.c",
-      "line": 787,
+      "line": 793,
       "mapped_constants": [],
       "name": "DSCO_STRUCTURED_OUTPUT_STRICT",
       "operation": "setenv",
@@ -50572,7 +50950,7 @@
     },
     {
       "file": "src/swarm.c",
-      "line": 787,
+      "line": 793,
       "mapped_constants": [],
       "name": "DSCO_STRUCTURED_OUTPUT_STRICT",
       "operation": "string",
@@ -50581,7 +50959,7 @@
     },
     {
       "file": "src/swarm.c",
-      "line": 790,
+      "line": 796,
       "mapped_constants": [],
       "name": "DSCO_STRUCTURED_OUTPUT_REPAIRS",
       "operation": "setenv",
@@ -50590,7 +50968,7 @@
     },
     {
       "file": "src/swarm.c",
-      "line": 790,
+      "line": 796,
       "mapped_constants": [],
       "name": "DSCO_STRUCTURED_OUTPUT_REPAIRS",
       "operation": "string",
@@ -50599,7 +50977,7 @@
     },
     {
       "file": "src/swarm.c",
-      "line": 845,
+      "line": 851,
       "mapped_constants": [],
       "name": "DSCO_SWARM_DEPTH",
       "operation": "getenv",
@@ -50608,7 +50986,7 @@
     },
     {
       "file": "src/swarm.c",
-      "line": 845,
+      "line": 851,
       "mapped_constants": [],
       "name": "DSCO_SWARM_DEPTH",
       "operation": "string",
@@ -50617,7 +50995,7 @@
     },
     {
       "file": "src/swarm.c",
-      "line": 874,
+      "line": 880,
       "mapped_constants": [],
       "name": "DSCO_SWARM_FREE_SUBAGENTS",
       "operation": "getenv",
@@ -50626,7 +51004,7 @@
     },
     {
       "file": "src/swarm.c",
-      "line": 874,
+      "line": 880,
       "mapped_constants": [],
       "name": "DSCO_SWARM_FREE_SUBAGENTS",
       "operation": "string",
@@ -50635,7 +51013,7 @@
     },
     {
       "file": "src/swarm.c",
-      "line": 931,
+      "line": 937,
       "mapped_constants": [],
       "name": "DSCO_EXEC",
       "operation": "unsetenv",
@@ -50644,7 +51022,7 @@
     },
     {
       "file": "src/swarm.c",
-      "line": 931,
+      "line": 937,
       "mapped_constants": [],
       "name": "DSCO_EXEC",
       "operation": "string",
@@ -50653,7 +51031,7 @@
     },
     {
       "file": "src/swarm.c",
-      "line": 934,
+      "line": 940,
       "mapped_constants": [],
       "name": "DSCO_INSTANCE_ID",
       "operation": "getenv",
@@ -50662,7 +51040,7 @@
     },
     {
       "file": "src/swarm.c",
-      "line": 934,
+      "line": 940,
       "mapped_constants": [],
       "name": "DSCO_INSTANCE_ID",
       "operation": "string",
@@ -50671,7 +51049,7 @@
     },
     {
       "file": "src/swarm.c",
-      "line": 936,
+      "line": 942,
       "mapped_constants": [],
       "name": "DSCO_PARENT_INSTANCE_ID",
       "operation": "setenv",
@@ -50680,7 +51058,7 @@
     },
     {
       "file": "src/swarm.c",
-      "line": 936,
+      "line": 942,
       "mapped_constants": [],
       "name": "DSCO_PARENT_INSTANCE_ID",
       "operation": "string",
@@ -50689,7 +51067,7 @@
     },
     {
       "file": "src/swarm.c",
-      "line": 940,
+      "line": 946,
       "mapped_constants": [],
       "name": "DSCO_SUBAGENT",
       "operation": "setenv",
@@ -50698,7 +51076,7 @@
     },
     {
       "file": "src/swarm.c",
-      "line": 940,
+      "line": 946,
       "mapped_constants": [],
       "name": "DSCO_SUBAGENT",
       "operation": "string",
@@ -50707,7 +51085,7 @@
     },
     {
       "file": "src/swarm.c",
-      "line": 945,
+      "line": 951,
       "mapped_constants": [],
       "name": "DSCO_SWARM_DEPTH",
       "operation": "setenv",
@@ -50716,7 +51094,7 @@
     },
     {
       "file": "src/swarm.c",
-      "line": 945,
+      "line": 951,
       "mapped_constants": [],
       "name": "DSCO_SWARM_DEPTH",
       "operation": "string",
@@ -50725,7 +51103,7 @@
     },
     {
       "file": "src/swarm.c",
-      "line": 948,
+      "line": 954,
       "mapped_constants": [],
       "name": "DSCO_IPC_DB",
       "operation": "getenv",
@@ -50734,25 +51112,7 @@
     },
     {
       "file": "src/swarm.c",
-      "line": 948,
-      "mapped_constants": [],
-      "name": "DSCO_IPC_DB",
-      "operation": "string",
-      "sensitive": false,
-      "source": "envish_string_literal"
-    },
-    {
-      "file": "src/swarm.c",
-      "line": 950,
-      "mapped_constants": [],
-      "name": "DSCO_IPC_DB",
-      "operation": "setenv",
-      "sensitive": false,
-      "source": "env_call"
-    },
-    {
-      "file": "src/swarm.c",
-      "line": 950,
+      "line": 954,
       "mapped_constants": [],
       "name": "DSCO_IPC_DB",
       "operation": "string",
@@ -50779,7 +51139,25 @@
     },
     {
       "file": "src/swarm.c",
-      "line": 980,
+      "line": 962,
+      "mapped_constants": [],
+      "name": "DSCO_IPC_DB",
+      "operation": "setenv",
+      "sensitive": false,
+      "source": "env_call"
+    },
+    {
+      "file": "src/swarm.c",
+      "line": 962,
+      "mapped_constants": [],
+      "name": "DSCO_IPC_DB",
+      "operation": "string",
+      "sensitive": false,
+      "source": "envish_string_literal"
+    },
+    {
+      "file": "src/swarm.c",
+      "line": 986,
       "mapped_constants": [],
       "name": "DSCO_PROFILE",
       "operation": "setenv",
@@ -50788,7 +51166,7 @@
     },
     {
       "file": "src/swarm.c",
-      "line": 980,
+      "line": 986,
       "mapped_constants": [],
       "name": "DSCO_PROFILE",
       "operation": "string",
@@ -50797,7 +51175,7 @@
     },
     {
       "file": "src/swarm.c",
-      "line": 982,
+      "line": 988,
       "mapped_constants": [],
       "name": "DSCO_WORKER",
       "operation": "setenv",
@@ -50806,7 +51184,7 @@
     },
     {
       "file": "src/swarm.c",
-      "line": 982,
+      "line": 988,
       "mapped_constants": [],
       "name": "DSCO_WORKER",
       "operation": "string",
@@ -50815,7 +51193,7 @@
     },
     {
       "file": "src/swarm.c",
-      "line": 983,
+      "line": 989,
       "mapped_constants": [],
       "name": "DSCO_SWARM_INHERIT_TOOLS",
       "operation": "setenv",
@@ -50824,7 +51202,7 @@
     },
     {
       "file": "src/swarm.c",
-      "line": 983,
+      "line": 989,
       "mapped_constants": [],
       "name": "DSCO_SWARM_INHERIT_TOOLS",
       "operation": "string",
@@ -50833,7 +51211,7 @@
     },
     {
       "file": "src/swarm.c",
-      "line": 984,
+      "line": 990,
       "mapped_constants": [],
       "name": "DSCO_DEBUG_SPAWN",
       "operation": "getenv",
@@ -50842,7 +51220,7 @@
     },
     {
       "file": "src/swarm.c",
-      "line": 984,
+      "line": 990,
       "mapped_constants": [],
       "name": "DSCO_DEBUG_SPAWN",
       "operation": "string",
@@ -50851,7 +51229,7 @@
     },
     {
       "file": "src/swarm.c",
-      "line": 1103,
+      "line": 1109,
       "mapped_constants": [],
       "name": "DSCO_SWARM_DEPTH",
       "operation": "getenv",
@@ -50860,7 +51238,7 @@
     },
     {
       "file": "src/swarm.c",
-      "line": 1103,
+      "line": 1109,
       "mapped_constants": [],
       "name": "DSCO_SWARM_DEPTH",
       "operation": "string",
@@ -50869,7 +51247,7 @@
     },
     {
       "file": "src/swarm.c",
-      "line": 1118,
+      "line": 1124,
       "mapped_constants": [],
       "name": "DSCO_EXEC",
       "operation": "unsetenv",
@@ -50878,7 +51256,7 @@
     },
     {
       "file": "src/swarm.c",
-      "line": 1118,
+      "line": 1124,
       "mapped_constants": [],
       "name": "DSCO_EXEC",
       "operation": "string",
@@ -50887,7 +51265,7 @@
     },
     {
       "file": "src/swarm.c",
-      "line": 1120,
+      "line": 1126,
       "mapped_constants": [],
       "name": "DSCO_SUBAGENT",
       "operation": "setenv",
@@ -50896,7 +51274,7 @@
     },
     {
       "file": "src/swarm.c",
-      "line": 1120,
+      "line": 1126,
       "mapped_constants": [],
       "name": "DSCO_SUBAGENT",
       "operation": "string",
@@ -50905,7 +51283,7 @@
     },
     {
       "file": "src/swarm.c",
-      "line": 1123,
+      "line": 1129,
       "mapped_constants": [],
       "name": "DSCO_SWARM_DEPTH",
       "operation": "setenv",
@@ -50914,7 +51292,7 @@
     },
     {
       "file": "src/swarm.c",
-      "line": 1123,
+      "line": 1129,
       "mapped_constants": [],
       "name": "DSCO_SWARM_DEPTH",
       "operation": "string",
@@ -50923,7 +51301,7 @@
     },
     {
       "file": "src/swarm.c",
-      "line": 1125,
+      "line": 1131,
       "mapped_constants": [],
       "name": "DSCO_INSTANCE_ID",
       "operation": "getenv",
@@ -50932,7 +51310,7 @@
     },
     {
       "file": "src/swarm.c",
-      "line": 1125,
+      "line": 1131,
       "mapped_constants": [],
       "name": "DSCO_INSTANCE_ID",
       "operation": "string",
@@ -50941,7 +51319,7 @@
     },
     {
       "file": "src/swarm.c",
-      "line": 1127,
+      "line": 1133,
       "mapped_constants": [],
       "name": "DSCO_PARENT_INSTANCE_ID",
       "operation": "setenv",
@@ -50950,7 +51328,7 @@
     },
     {
       "file": "src/swarm.c",
-      "line": 1127,
+      "line": 1133,
       "mapped_constants": [],
       "name": "DSCO_PARENT_INSTANCE_ID",
       "operation": "string",
@@ -50959,7 +51337,7 @@
     },
     {
       "file": "src/swarm.c",
-      "line": 1129,
+      "line": 1135,
       "mapped_constants": [],
       "name": "DSCO_IPC_DB",
       "operation": "getenv",
@@ -50968,7 +51346,7 @@
     },
     {
       "file": "src/swarm.c",
-      "line": 1129,
+      "line": 1135,
       "mapped_constants": [],
       "name": "DSCO_IPC_DB",
       "operation": "string",
@@ -50977,7 +51355,7 @@
     },
     {
       "file": "src/swarm.c",
-      "line": 1131,
+      "line": 1137,
       "mapped_constants": [],
       "name": "DSCO_IPC_DB",
       "operation": "setenv",
@@ -50986,7 +51364,7 @@
     },
     {
       "file": "src/swarm.c",
-      "line": 1131,
+      "line": 1137,
       "mapped_constants": [],
       "name": "DSCO_IPC_DB",
       "operation": "string",
@@ -50995,7 +51373,7 @@
     },
     {
       "file": "src/swarm.c",
-      "line": 1136,
+      "line": 1142,
       "mapped_constants": [],
       "name": "DSCO_IPC_DB",
       "operation": "setenv",
@@ -51004,7 +51382,7 @@
     },
     {
       "file": "src/swarm.c",
-      "line": 1136,
+      "line": 1142,
       "mapped_constants": [],
       "name": "DSCO_IPC_DB",
       "operation": "string",
@@ -51013,7 +51391,7 @@
     },
     {
       "file": "src/swarm.c",
-      "line": 1179,
+      "line": 1185,
       "mapped_constants": [],
       "name": "DSCO_PROFILE",
       "operation": "setenv",
@@ -51022,7 +51400,7 @@
     },
     {
       "file": "src/swarm.c",
-      "line": 1179,
+      "line": 1185,
       "mapped_constants": [],
       "name": "DSCO_PROFILE",
       "operation": "string",
@@ -51031,7 +51409,7 @@
     },
     {
       "file": "src/swarm.c",
-      "line": 1181,
+      "line": 1187,
       "mapped_constants": [],
       "name": "DSCO_WORKER",
       "operation": "setenv",
@@ -51040,7 +51418,7 @@
     },
     {
       "file": "src/swarm.c",
-      "line": 1181,
+      "line": 1187,
       "mapped_constants": [],
       "name": "DSCO_WORKER",
       "operation": "string",
@@ -51049,7 +51427,7 @@
     },
     {
       "file": "src/swarm.c",
-      "line": 1182,
+      "line": 1188,
       "mapped_constants": [],
       "name": "DSCO_SWARM_INHERIT_TOOLS",
       "operation": "setenv",
@@ -51058,65 +51436,11 @@
     },
     {
       "file": "src/swarm.c",
-      "line": 1182,
+      "line": 1188,
       "mapped_constants": [],
       "name": "DSCO_SWARM_INHERIT_TOOLS",
       "operation": "string",
       "sensitive": false,
-      "source": "envish_string_literal"
-    },
-    {
-      "file": "src/swarm.c",
-      "line": 1246,
-      "mapped_constants": [],
-      "name": "DSCO_SAKANA_KEY_CLASS",
-      "operation": "getenv",
-      "sensitive": true,
-      "source": "env_call"
-    },
-    {
-      "file": "src/swarm.c",
-      "line": 1246,
-      "mapped_constants": [],
-      "name": "DSCO_SAKANA_KEY_CLASS",
-      "operation": "string",
-      "sensitive": true,
-      "source": "envish_string_literal"
-    },
-    {
-      "file": "src/swarm.c",
-      "line": 1249,
-      "mapped_constants": [],
-      "name": "DSCO_SAKANA_KEY_CLASS",
-      "operation": "setenv",
-      "sensitive": true,
-      "source": "env_call"
-    },
-    {
-      "file": "src/swarm.c",
-      "line": 1249,
-      "mapped_constants": [],
-      "name": "DSCO_SAKANA_KEY_CLASS",
-      "operation": "string",
-      "sensitive": true,
-      "source": "envish_string_literal"
-    },
-    {
-      "file": "src/swarm.c",
-      "line": 1251,
-      "mapped_constants": [],
-      "name": "DSCO_SAKANA_KEY_CLASS",
-      "operation": "setenv",
-      "sensitive": true,
-      "source": "env_call"
-    },
-    {
-      "file": "src/swarm.c",
-      "line": 1251,
-      "mapped_constants": [],
-      "name": "DSCO_SAKANA_KEY_CLASS",
-      "operation": "string",
-      "sensitive": true,
       "source": "envish_string_literal"
     },
     {
@@ -51124,7 +51448,7 @@
       "line": 1252,
       "mapped_constants": [],
       "name": "DSCO_SAKANA_KEY_CLASS",
-      "operation": "unsetenv",
+      "operation": "getenv",
       "sensitive": true,
       "source": "env_call"
     },
@@ -51139,64 +51463,82 @@
     },
     {
       "file": "src/swarm.c",
-      "line": 1268,
+      "line": 1255,
       "mapped_constants": [],
-      "name": "DSCO_OR_PROVIDER_ONLY",
-      "operation": "getenv",
-      "sensitive": false,
-      "source": "env_call"
-    },
-    {
-      "file": "src/swarm.c",
-      "line": 1268,
-      "mapped_constants": [],
-      "name": "DSCO_OR_PROVIDER_ONLY",
-      "operation": "string",
-      "sensitive": false,
-      "source": "envish_string_literal"
-    },
-    {
-      "file": "src/swarm.c",
-      "line": 1269,
-      "mapped_constants": [],
-      "name": "DSCO_OR_QUANTIZATIONS",
-      "operation": "getenv",
-      "sensitive": false,
-      "source": "env_call"
-    },
-    {
-      "file": "src/swarm.c",
-      "line": 1269,
-      "mapped_constants": [],
-      "name": "DSCO_OR_QUANTIZATIONS",
-      "operation": "string",
-      "sensitive": false,
-      "source": "envish_string_literal"
-    },
-    {
-      "file": "src/swarm.c",
-      "line": 1270,
-      "mapped_constants": [],
-      "name": "DSCO_OR_ALLOW_FALLBACKS",
-      "operation": "getenv",
-      "sensitive": false,
-      "source": "env_call"
-    },
-    {
-      "file": "src/swarm.c",
-      "line": 1270,
-      "mapped_constants": [],
-      "name": "DSCO_OR_ALLOW_FALLBACKS",
-      "operation": "string",
-      "sensitive": false,
-      "source": "envish_string_literal"
-    },
-    {
-      "file": "src/swarm.c",
-      "line": 1275,
-      "mapped_constants": [],
-      "name": "DSCO_OR_PROVIDER_ONLY",
+      "name": "DSCO_SAKANA_KEY_CLASS",
       "operation": "setenv",
+      "sensitive": true,
+      "source": "env_call"
+    },
+    {
+      "file": "src/swarm.c",
+      "line": 1255,
+      "mapped_constants": [],
+      "name": "DSCO_SAKANA_KEY_CLASS",
+      "operation": "string",
+      "sensitive": true,
+      "source": "envish_string_literal"
+    },
+    {
+      "file": "src/swarm.c",
+      "line": 1257,
+      "mapped_constants": [],
+      "name": "DSCO_SAKANA_KEY_CLASS",
+      "operation": "setenv",
+      "sensitive": true,
+      "source": "env_call"
+    },
+    {
+      "file": "src/swarm.c",
+      "line": 1257,
+      "mapped_constants": [],
+      "name": "DSCO_SAKANA_KEY_CLASS",
+      "operation": "string",
+      "sensitive": true,
+      "source": "envish_string_literal"
+    },
+    {
+      "file": "src/swarm.c",
+      "line": 1258,
+      "mapped_constants": [],
+      "name": "DSCO_SAKANA_KEY_CLASS",
+      "operation": "unsetenv",
+      "sensitive": true,
+      "source": "env_call"
+    },
+    {
+      "file": "src/swarm.c",
+      "line": 1258,
+      "mapped_constants": [],
+      "name": "DSCO_SAKANA_KEY_CLASS",
+      "operation": "string",
+      "sensitive": true,
+      "source": "envish_string_literal"
+    },
+    {
+      "file": "src/swarm.c",
+      "line": 1274,
+      "mapped_constants": [],
+      "name": "DSCO_OR_PROVIDER_ONLY",
+      "operation": "getenv",
+      "sensitive": false,
+      "source": "env_call"
+    },
+    {
+      "file": "src/swarm.c",
+      "line": 1274,
+      "mapped_constants": [],
+      "name": "DSCO_OR_PROVIDER_ONLY",
+      "operation": "string",
+      "sensitive": false,
+      "source": "envish_string_literal"
+    },
+    {
+      "file": "src/swarm.c",
+      "line": 1275,
+      "mapped_constants": [],
+      "name": "DSCO_OR_QUANTIZATIONS",
+      "operation": "getenv",
       "sensitive": false,
       "source": "env_call"
     },
@@ -51204,7 +51546,7 @@
       "file": "src/swarm.c",
       "line": 1275,
       "mapped_constants": [],
-      "name": "DSCO_OR_PROVIDER_ONLY",
+      "name": "DSCO_OR_QUANTIZATIONS",
       "operation": "string",
       "sensitive": false,
       "source": "envish_string_literal"
@@ -51214,7 +51556,7 @@
       "line": 1276,
       "mapped_constants": [],
       "name": "DSCO_OR_ALLOW_FALLBACKS",
-      "operation": "setenv",
+      "operation": "getenv",
       "sensitive": false,
       "source": "env_call"
     },
@@ -51229,37 +51571,10 @@
     },
     {
       "file": "src/swarm.c",
-      "line": 1279,
-      "mapped_constants": [],
-      "name": "DSCO_OR_QUANTIZATIONS",
-      "operation": "setenv",
-      "sensitive": false,
-      "source": "env_call"
-    },
-    {
-      "file": "src/swarm.c",
-      "line": 1279,
-      "mapped_constants": [],
-      "name": "DSCO_OR_QUANTIZATIONS",
-      "operation": "string",
-      "sensitive": false,
-      "source": "envish_string_literal"
-    },
-    {
-      "file": "src/swarm.c",
       "line": 1281,
       "mapped_constants": [],
       "name": "DSCO_OR_PROVIDER_ONLY",
       "operation": "setenv",
-      "sensitive": false,
-      "source": "env_call"
-    },
-    {
-      "file": "src/swarm.c",
-      "line": 1281,
-      "mapped_constants": [],
-      "name": "DSCO_OR_PROVIDER_ONLY",
-      "operation": "unsetenv",
       "sensitive": false,
       "source": "env_call"
     },
@@ -51276,7 +51591,7 @@
       "file": "src/swarm.c",
       "line": 1282,
       "mapped_constants": [],
-      "name": "DSCO_OR_QUANTIZATIONS",
+      "name": "DSCO_OR_ALLOW_FALLBACKS",
       "operation": "setenv",
       "sensitive": false,
       "source": "env_call"
@@ -51285,14 +51600,23 @@
       "file": "src/swarm.c",
       "line": 1282,
       "mapped_constants": [],
+      "name": "DSCO_OR_ALLOW_FALLBACKS",
+      "operation": "string",
+      "sensitive": false,
+      "source": "envish_string_literal"
+    },
+    {
+      "file": "src/swarm.c",
+      "line": 1285,
+      "mapped_constants": [],
       "name": "DSCO_OR_QUANTIZATIONS",
-      "operation": "unsetenv",
+      "operation": "setenv",
       "sensitive": false,
       "source": "env_call"
     },
     {
       "file": "src/swarm.c",
-      "line": 1282,
+      "line": 1285,
       "mapped_constants": [],
       "name": "DSCO_OR_QUANTIZATIONS",
       "operation": "string",
@@ -51301,7 +51625,61 @@
     },
     {
       "file": "src/swarm.c",
-      "line": 1283,
+      "line": 1287,
+      "mapped_constants": [],
+      "name": "DSCO_OR_PROVIDER_ONLY",
+      "operation": "setenv",
+      "sensitive": false,
+      "source": "env_call"
+    },
+    {
+      "file": "src/swarm.c",
+      "line": 1287,
+      "mapped_constants": [],
+      "name": "DSCO_OR_PROVIDER_ONLY",
+      "operation": "unsetenv",
+      "sensitive": false,
+      "source": "env_call"
+    },
+    {
+      "file": "src/swarm.c",
+      "line": 1287,
+      "mapped_constants": [],
+      "name": "DSCO_OR_PROVIDER_ONLY",
+      "operation": "string",
+      "sensitive": false,
+      "source": "envish_string_literal"
+    },
+    {
+      "file": "src/swarm.c",
+      "line": 1288,
+      "mapped_constants": [],
+      "name": "DSCO_OR_QUANTIZATIONS",
+      "operation": "setenv",
+      "sensitive": false,
+      "source": "env_call"
+    },
+    {
+      "file": "src/swarm.c",
+      "line": 1288,
+      "mapped_constants": [],
+      "name": "DSCO_OR_QUANTIZATIONS",
+      "operation": "unsetenv",
+      "sensitive": false,
+      "source": "env_call"
+    },
+    {
+      "file": "src/swarm.c",
+      "line": 1288,
+      "mapped_constants": [],
+      "name": "DSCO_OR_QUANTIZATIONS",
+      "operation": "string",
+      "sensitive": false,
+      "source": "envish_string_literal"
+    },
+    {
+      "file": "src/swarm.c",
+      "line": 1289,
       "mapped_constants": [],
       "name": "DSCO_OR_ALLOW_FALLBACKS",
       "operation": "setenv",
@@ -51310,7 +51688,7 @@
     },
     {
       "file": "src/swarm.c",
-      "line": 1283,
+      "line": 1289,
       "mapped_constants": [],
       "name": "DSCO_OR_ALLOW_FALLBACKS",
       "operation": "unsetenv",
@@ -51319,7 +51697,7 @@
     },
     {
       "file": "src/swarm.c",
-      "line": 1283,
+      "line": 1289,
       "mapped_constants": [],
       "name": "DSCO_OR_ALLOW_FALLBACKS",
       "operation": "string",
@@ -51328,7 +51706,7 @@
     },
     {
       "file": "src/swarm.c",
-      "line": 1969,
+      "line": 1975,
       "mapped_constants": [],
       "name": "DSCO_GROK_PROFILE",
       "operation": "getenv",
@@ -51337,7 +51715,7 @@
     },
     {
       "file": "src/swarm.c",
-      "line": 1969,
+      "line": 1975,
       "mapped_constants": [],
       "name": "DSCO_GROK_PROFILE",
       "operation": "string",
@@ -51346,7 +51724,7 @@
     },
     {
       "file": "src/swarm.c",
-      "line": 1980,
+      "line": 1986,
       "mapped_constants": [],
       "name": "KIMI_API_KEY",
       "operation": "getenv",
@@ -51355,7 +51733,7 @@
     },
     {
       "file": "src/swarm.c",
-      "line": 1980,
+      "line": 1986,
       "mapped_constants": [],
       "name": "KIMI_API_KEY",
       "operation": "string",
@@ -51364,7 +51742,7 @@
     },
     {
       "file": "src/swarm.c",
-      "line": 1995,
+      "line": 2001,
       "mapped_constants": [],
       "name": "DSCO_CHATGPT_OAUTH_TOKEN",
       "operation": "getenv",
@@ -51373,7 +51751,7 @@
     },
     {
       "file": "src/swarm.c",
-      "line": 1995,
+      "line": 2001,
       "mapped_constants": [],
       "name": "DSCO_CHATGPT_OAUTH_TOKEN",
       "operation": "string",
@@ -51382,7 +51760,7 @@
     },
     {
       "file": "src/swarm.c",
-      "line": 1996,
+      "line": 2002,
       "mapped_constants": [],
       "name": "CHATGPT_OAUTH_TOKEN",
       "operation": "getenv",
@@ -51391,7 +51769,7 @@
     },
     {
       "file": "src/swarm.c",
-      "line": 1996,
+      "line": 2002,
       "mapped_constants": [],
       "name": "CHATGPT_OAUTH_TOKEN",
       "operation": "string",
@@ -51400,7 +51778,7 @@
     },
     {
       "file": "src/swarm.c",
-      "line": 1998,
+      "line": 2004,
       "mapped_constants": [],
       "name": "CHATGPT_OAUTH_TOKEN",
       "operation": "setenv",
@@ -51409,7 +51787,7 @@
     },
     {
       "file": "src/swarm.c",
-      "line": 1998,
+      "line": 2004,
       "mapped_constants": [],
       "name": "CHATGPT_OAUTH_TOKEN",
       "operation": "string",
@@ -51418,7 +51796,7 @@
     },
     {
       "file": "src/swarm.c",
-      "line": 2000,
+      "line": 2006,
       "mapped_constants": [],
       "name": "DSCO_CHATGPT_OAUTH_TOKEN",
       "operation": "setenv",
@@ -51427,7 +51805,7 @@
     },
     {
       "file": "src/swarm.c",
-      "line": 2000,
+      "line": 2006,
       "mapped_constants": [],
       "name": "DSCO_CHATGPT_OAUTH_TOKEN",
       "operation": "string",
@@ -51436,7 +51814,7 @@
     },
     {
       "file": "src/swarm.c",
-      "line": 2006,
+      "line": 2012,
       "mapped_constants": [],
       "name": "DSCO_GROK_PROFILE",
       "operation": "getenv",
@@ -51445,7 +51823,7 @@
     },
     {
       "file": "src/swarm.c",
-      "line": 2006,
+      "line": 2012,
       "mapped_constants": [],
       "name": "DSCO_GROK_PROFILE",
       "operation": "string",
@@ -51454,7 +51832,7 @@
     },
     {
       "file": "src/swarm.c",
-      "line": 2022,
+      "line": 2028,
       "mapped_constants": [],
       "name": "ANTHROPIC_API_KEY",
       "operation": "unsetenv",
@@ -51463,7 +51841,7 @@
     },
     {
       "file": "src/swarm.c",
-      "line": 2022,
+      "line": 2028,
       "mapped_constants": [],
       "name": "ANTHROPIC_API_KEY",
       "operation": "string",
@@ -51472,7 +51850,7 @@
     },
     {
       "file": "src/swarm.c",
-      "line": 2023,
+      "line": 2029,
       "mapped_constants": [],
       "name": "ANTHROPIC_AUTH_TOKEN",
       "operation": "unsetenv",
@@ -51481,7 +51859,7 @@
     },
     {
       "file": "src/swarm.c",
-      "line": 2023,
+      "line": 2029,
       "mapped_constants": [],
       "name": "ANTHROPIC_AUTH_TOKEN",
       "operation": "string",
@@ -51490,7 +51868,7 @@
     },
     {
       "file": "src/swarm.c",
-      "line": 2024,
+      "line": 2030,
       "mapped_constants": [],
       "name": "ANTHROPIC_BASE_URL",
       "operation": "unsetenv",
@@ -51499,7 +51877,7 @@
     },
     {
       "file": "src/swarm.c",
-      "line": 2024,
+      "line": 2030,
       "mapped_constants": [],
       "name": "ANTHROPIC_BASE_URL",
       "operation": "string",
@@ -51508,7 +51886,7 @@
     },
     {
       "file": "src/swarm.c",
-      "line": 2025,
+      "line": 2031,
       "mapped_constants": [],
       "name": "ANTHROPIC_MODEL",
       "operation": "unsetenv",
@@ -51517,7 +51895,7 @@
     },
     {
       "file": "src/swarm.c",
-      "line": 2026,
+      "line": 2032,
       "mapped_constants": [],
       "name": "DSCO_CLAUDE_CODE_OAUTH_TOKEN",
       "operation": "setenv",
@@ -51526,7 +51904,7 @@
     },
     {
       "file": "src/swarm.c",
-      "line": 2026,
+      "line": 2032,
       "mapped_constants": [],
       "name": "DSCO_CLAUDE_CODE_OAUTH_TOKEN",
       "operation": "string",
@@ -51535,7 +51913,7 @@
     },
     {
       "file": "src/swarm.c",
-      "line": 2027,
+      "line": 2033,
       "mapped_constants": [],
       "name": "CLAUDE_CODE_OAUTH_TOKEN",
       "operation": "setenv",
@@ -51544,7 +51922,7 @@
     },
     {
       "file": "src/swarm.c",
-      "line": 2027,
+      "line": 2033,
       "mapped_constants": [],
       "name": "CLAUDE_CODE_OAUTH_TOKEN",
       "operation": "string",
@@ -51553,7 +51931,7 @@
     },
     {
       "file": "src/swarm.c",
-      "line": 2267,
+      "line": 2273,
       "mapped_constants": [],
       "name": "DSCO_SWARM_INHERIT_ENV",
       "operation": "unsetenv",
@@ -51562,7 +51940,7 @@
     },
     {
       "file": "src/swarm.c",
-      "line": 2267,
+      "line": 2273,
       "mapped_constants": [],
       "name": "DSCO_SWARM_INHERIT_ENV",
       "operation": "string",
@@ -51571,7 +51949,7 @@
     },
     {
       "file": "src/swarm.c",
-      "line": 2268,
+      "line": 2274,
       "mapped_constants": [],
       "name": "DSCO_SWARM_ISOLATE_AUTHORITY",
       "operation": "setenv",
@@ -51580,7 +51958,7 @@
     },
     {
       "file": "src/swarm.c",
-      "line": 2268,
+      "line": 2274,
       "mapped_constants": [],
       "name": "DSCO_SWARM_ISOLATE_AUTHORITY",
       "operation": "string",
@@ -51589,7 +51967,7 @@
     },
     {
       "file": "src/swarm.c",
-      "line": 2270,
+      "line": 2276,
       "mapped_constants": [],
       "name": "DSCO_EXEC",
       "operation": "unsetenv",
@@ -51598,7 +51976,7 @@
     },
     {
       "file": "src/swarm.c",
-      "line": 2270,
+      "line": 2276,
       "mapped_constants": [],
       "name": "DSCO_EXEC",
       "operation": "string",
@@ -51607,7 +51985,7 @@
     },
     {
       "file": "src/swarm.c",
-      "line": 2333,
+      "line": 2339,
       "mapped_constants": [],
       "name": "DSCO_SUBSIDIZED_EXECUTORS",
       "operation": "getenv",
@@ -51616,7 +51994,7 @@
     },
     {
       "file": "src/swarm.c",
-      "line": 2333,
+      "line": 2339,
       "mapped_constants": [],
       "name": "DSCO_SUBSIDIZED_EXECUTORS",
       "operation": "string",
@@ -52269,7 +52647,7 @@
     },
     {
       "file": "src/tools.c",
-      "line": 519,
+      "line": 521,
       "mapped_constants": [],
       "name": "DSCO_SWARM_PRESERVE_CHILDREN",
       "operation": "getenv",
@@ -52278,7 +52656,7 @@
     },
     {
       "file": "src/tools.c",
-      "line": 519,
+      "line": 521,
       "mapped_constants": [],
       "name": "DSCO_SWARM_PRESERVE_CHILDREN",
       "operation": "string",
@@ -52287,7 +52665,7 @@
     },
     {
       "file": "src/tools.c",
-      "line": 602,
+      "line": 604,
       "mapped_constants": [],
       "name": "DSCO_TRACE",
       "operation": "getenv",
@@ -52296,7 +52674,7 @@
     },
     {
       "file": "src/tools.c",
-      "line": 602,
+      "line": 604,
       "mapped_constants": [],
       "name": "DSCO_TRACE",
       "operation": "string",
@@ -52305,7 +52683,7 @@
     },
     {
       "file": "src/tools.c",
-      "line": 2180,
+      "line": 2182,
       "mapped_constants": [],
       "name": "DSCO_CONTEXT_OFFLOAD_BYTES",
       "operation": "getenv",
@@ -52314,7 +52692,7 @@
     },
     {
       "file": "src/tools.c",
-      "line": 2180,
+      "line": 2182,
       "mapped_constants": [],
       "name": "DSCO_CONTEXT_OFFLOAD_BYTES",
       "operation": "string",
@@ -52323,7 +52701,7 @@
     },
     {
       "file": "src/tools.c",
-      "line": 3485,
+      "line": 3487,
       "mapped_constants": [],
       "name": "DSCO_READ_DEDUP",
       "operation": "getenv",
@@ -52332,7 +52710,7 @@
     },
     {
       "file": "src/tools.c",
-      "line": 3485,
+      "line": 3487,
       "mapped_constants": [],
       "name": "DSCO_READ_DEDUP",
       "operation": "string",
@@ -52341,7 +52719,7 @@
     },
     {
       "file": "src/tools.c",
-      "line": 5170,
+      "line": 5172,
       "mapped_constants": [],
       "name": "DSCO_TRUST_TIER",
       "operation": "string",
@@ -52350,7 +52728,7 @@
     },
     {
       "file": "src/tools.c",
-      "line": 5170,
+      "line": 5172,
       "mapped_constants": [],
       "name": "DSCO_APPROVAL_MODE",
       "operation": "string",
@@ -52359,7 +52737,7 @@
     },
     {
       "file": "src/tools.c",
-      "line": 5171,
+      "line": 5173,
       "mapped_constants": [],
       "name": "DSCO_ACTIVATE",
       "operation": "string",
@@ -52368,7 +52746,7 @@
     },
     {
       "file": "src/tools.c",
-      "line": 8852,
+      "line": 8901,
       "mapped_constants": [],
       "name": "DSCO_SWARM_DEPTH",
       "operation": "getenv",
@@ -52377,7 +52755,7 @@
     },
     {
       "file": "src/tools.c",
-      "line": 8852,
+      "line": 8901,
       "mapped_constants": [],
       "name": "DSCO_SWARM_DEPTH",
       "operation": "string",
@@ -52386,7 +52764,7 @@
     },
     {
       "file": "src/tools.c",
-      "line": 10200,
+      "line": 10249,
       "mapped_constants": [],
       "name": "DSCO_TOPO_HETERO",
       "operation": "getenv",
@@ -52395,7 +52773,7 @@
     },
     {
       "file": "src/tools.c",
-      "line": 10200,
+      "line": 10249,
       "mapped_constants": [],
       "name": "DSCO_TOPO_HETERO",
       "operation": "string",
@@ -52404,7 +52782,7 @@
     },
     {
       "file": "src/tools.c",
-      "line": 10204,
+      "line": 10253,
       "mapped_constants": [],
       "name": "DSCO_TOPO_HETERO",
       "operation": "setenv",
@@ -52413,7 +52791,7 @@
     },
     {
       "file": "src/tools.c",
-      "line": 10204,
+      "line": 10253,
       "mapped_constants": [],
       "name": "DSCO_TOPO_HETERO",
       "operation": "string",
@@ -52422,7 +52800,7 @@
     },
     {
       "file": "src/tools.c",
-      "line": 10255,
+      "line": 10304,
       "mapped_constants": [],
       "name": "DSCO_TOPO_HETERO",
       "operation": "setenv",
@@ -52431,7 +52809,7 @@
     },
     {
       "file": "src/tools.c",
-      "line": 10255,
+      "line": 10304,
       "mapped_constants": [],
       "name": "DSCO_TOPO_HETERO",
       "operation": "string",
@@ -52440,7 +52818,7 @@
     },
     {
       "file": "src/tools.c",
-      "line": 10257,
+      "line": 10306,
       "mapped_constants": [],
       "name": "DSCO_TOPO_HETERO",
       "operation": "unsetenv",
@@ -52449,7 +52827,7 @@
     },
     {
       "file": "src/tools.c",
-      "line": 10257,
+      "line": 10306,
       "mapped_constants": [],
       "name": "DSCO_TOPO_HETERO",
       "operation": "string",
@@ -52458,7 +52836,7 @@
     },
     {
       "file": "src/tools.c",
-      "line": 12896,
+      "line": 12945,
       "mapped_constants": [],
       "name": "OPENROUTER_API_KEY",
       "operation": "getenv",
@@ -52467,7 +52845,7 @@
     },
     {
       "file": "src/tools.c",
-      "line": 12896,
+      "line": 12945,
       "mapped_constants": [],
       "name": "OPENROUTER_API_KEY",
       "operation": "string",
@@ -52476,7 +52854,7 @@
     },
     {
       "file": "src/tools.c",
-      "line": 13765,
+      "line": 13814,
       "mapped_constants": [],
       "name": "DSCO_FABRIC_SUBLANES",
       "operation": "getenv",
@@ -52485,7 +52863,7 @@
     },
     {
       "file": "src/tools.c",
-      "line": 13765,
+      "line": 13814,
       "mapped_constants": [],
       "name": "DSCO_FABRIC_SUBLANES",
       "operation": "string",
@@ -52494,7 +52872,7 @@
     },
     {
       "file": "src/tools.c",
-      "line": 13870,
+      "line": 13919,
       "mapped_constants": [],
       "name": "DSCO_PROMPT_CACHE_KEY",
       "operation": "getenv",
@@ -52503,7 +52881,7 @@
     },
     {
       "file": "src/tools.c",
-      "line": 13870,
+      "line": 13919,
       "mapped_constants": [],
       "name": "DSCO_PROMPT_CACHE_KEY",
       "operation": "string",
@@ -52512,7 +52890,7 @@
     },
     {
       "file": "src/tools.c",
-      "line": 13871,
+      "line": 13920,
       "mapped_constants": [],
       "name": "DSCO_PROMPT_CACHE_RETENTION",
       "operation": "getenv",
@@ -52521,7 +52899,7 @@
     },
     {
       "file": "src/tools.c",
-      "line": 13871,
+      "line": 13920,
       "mapped_constants": [],
       "name": "DSCO_PROMPT_CACHE_RETENTION",
       "operation": "string",
@@ -52530,7 +52908,7 @@
     },
     {
       "file": "src/tools.c",
-      "line": 13878,
+      "line": 13927,
       "mapped_constants": [],
       "name": "DSCO_PROMPT_CACHE_KEY",
       "operation": "setenv",
@@ -52539,7 +52917,7 @@
     },
     {
       "file": "src/tools.c",
-      "line": 13878,
+      "line": 13927,
       "mapped_constants": [],
       "name": "DSCO_PROMPT_CACHE_KEY",
       "operation": "string",
@@ -52548,7 +52926,7 @@
     },
     {
       "file": "src/tools.c",
-      "line": 13882,
+      "line": 13931,
       "mapped_constants": [],
       "name": "DSCO_PROMPT_CACHE_RETENTION",
       "operation": "setenv",
@@ -52557,7 +52935,7 @@
     },
     {
       "file": "src/tools.c",
-      "line": 13882,
+      "line": 13931,
       "mapped_constants": [],
       "name": "DSCO_PROMPT_CACHE_RETENTION",
       "operation": "string",
@@ -52566,7 +52944,7 @@
     },
     {
       "file": "src/tools.c",
-      "line": 13890,
+      "line": 13939,
       "mapped_constants": [],
       "name": "DSCO_PROMPT_CACHE_KEY",
       "operation": "setenv",
@@ -52575,7 +52953,7 @@
     },
     {
       "file": "src/tools.c",
-      "line": 13890,
+      "line": 13939,
       "mapped_constants": [],
       "name": "DSCO_PROMPT_CACHE_KEY",
       "operation": "string",
@@ -52584,7 +52962,7 @@
     },
     {
       "file": "src/tools.c",
-      "line": 13892,
+      "line": 13941,
       "mapped_constants": [],
       "name": "DSCO_PROMPT_CACHE_KEY",
       "operation": "unsetenv",
@@ -52593,7 +52971,7 @@
     },
     {
       "file": "src/tools.c",
-      "line": 13892,
+      "line": 13941,
       "mapped_constants": [],
       "name": "DSCO_PROMPT_CACHE_KEY",
       "operation": "string",
@@ -52602,7 +52980,7 @@
     },
     {
       "file": "src/tools.c",
-      "line": 13894,
+      "line": 13943,
       "mapped_constants": [],
       "name": "DSCO_PROMPT_CACHE_RETENTION",
       "operation": "setenv",
@@ -52611,7 +52989,7 @@
     },
     {
       "file": "src/tools.c",
-      "line": 13894,
+      "line": 13943,
       "mapped_constants": [],
       "name": "DSCO_PROMPT_CACHE_RETENTION",
       "operation": "string",
@@ -52620,7 +52998,7 @@
     },
     {
       "file": "src/tools.c",
-      "line": 13896,
+      "line": 13945,
       "mapped_constants": [],
       "name": "DSCO_PROMPT_CACHE_RETENTION",
       "operation": "unsetenv",
@@ -52629,7 +53007,7 @@
     },
     {
       "file": "src/tools.c",
-      "line": 13896,
+      "line": 13945,
       "mapped_constants": [],
       "name": "DSCO_PROMPT_CACHE_RETENTION",
       "operation": "string",
@@ -52638,7 +53016,7 @@
     },
     {
       "file": "src/tools.c",
-      "line": 14065,
+      "line": 14114,
       "mapped_constants": [],
       "name": "DSCO_FABRIC_LOCAL_LANES",
       "operation": "getenv",
@@ -52647,7 +53025,7 @@
     },
     {
       "file": "src/tools.c",
-      "line": 14065,
+      "line": 14114,
       "mapped_constants": [],
       "name": "DSCO_FABRIC_LOCAL_LANES",
       "operation": "string",
@@ -52656,7 +53034,7 @@
     },
     {
       "file": "src/tools.c",
-      "line": 14067,
+      "line": 14116,
       "mapped_constants": [],
       "name": "DSCO_LOCAL_FABRIC_LANES",
       "operation": "getenv",
@@ -52665,7 +53043,7 @@
     },
     {
       "file": "src/tools.c",
-      "line": 14067,
+      "line": 14116,
       "mapped_constants": [],
       "name": "DSCO_LOCAL_FABRIC_LANES",
       "operation": "string",
@@ -52674,7 +53052,7 @@
     },
     {
       "file": "src/tools.c",
-      "line": 14084,
+      "line": 14133,
       "mapped_constants": [],
       "name": "DSCO_FABRIC_AUTO_LOCAL",
       "operation": "string",
@@ -52683,7 +53061,7 @@
     },
     {
       "file": "src/tools.c",
-      "line": 14086,
+      "line": 14135,
       "mapped_constants": [],
       "name": "DSCO_FABRIC_MAX_LOCAL_LANES",
       "operation": "string",
@@ -52692,7 +53070,7 @@
     },
     {
       "file": "src/tools.c",
-      "line": 14871,
+      "line": 14920,
       "mapped_constants": [],
       "name": "DSCO_FABRIC_BUDGET_USD",
       "operation": "getenv",
@@ -52701,7 +53079,7 @@
     },
     {
       "file": "src/tools.c",
-      "line": 14871,
+      "line": 14920,
       "mapped_constants": [],
       "name": "DSCO_FABRIC_BUDGET_USD",
       "operation": "string",
@@ -52710,7 +53088,7 @@
     },
     {
       "file": "src/tools.c",
-      "line": 14922,
+      "line": 14971,
       "mapped_constants": [],
       "name": "DSCO_FABRIC_INCLUDE_METERED",
       "operation": "string",
@@ -52719,7 +53097,7 @@
     },
     {
       "file": "src/tools.c",
-      "line": 14938,
+      "line": 14987,
       "mapped_constants": [],
       "name": "DSCO_PROVIDER_FABRIC_RACE_TIMEOUT_S",
       "operation": "string",
@@ -52728,7 +53106,7 @@
     },
     {
       "file": "src/tools.c",
-      "line": 15008,
+      "line": 15057,
       "mapped_constants": [],
       "name": "DSCO_PROVIDER_FABRIC_MAX_AGENTS",
       "operation": "string",
@@ -52737,7 +53115,7 @@
     },
     {
       "file": "src/tools.c",
-      "line": 15018,
+      "line": 15067,
       "mapped_constants": [],
       "name": "DSCO_PROVIDER_FABRIC_REPLICAS",
       "operation": "string",
@@ -52746,7 +53124,7 @@
     },
     {
       "file": "src/tools.c",
-      "line": 15024,
+      "line": 15073,
       "mapped_constants": [],
       "name": "DSCO_FUGU_FABRIC_REPLICAS",
       "operation": "string",
@@ -52755,7 +53133,7 @@
     },
     {
       "file": "src/tools.c",
-      "line": 15030,
+      "line": 15079,
       "mapped_constants": [],
       "name": "DSCO_FABRIC_LOCAL_REPLICAS",
       "operation": "string",
@@ -52764,7 +53142,7 @@
     },
     {
       "file": "src/tools.c",
-      "line": 15042,
+      "line": 15091,
       "mapped_constants": [],
       "name": "DSCO_FABRIC_SUBLANES_ONLY",
       "operation": "string",
@@ -52773,7 +53151,7 @@
     },
     {
       "file": "src/tools.c",
-      "line": 15141,
+      "line": 15190,
       "mapped_constants": [],
       "name": "DSCO_FABRIC_OR_MAX_MODELS",
       "operation": "string",
@@ -52782,7 +53160,7 @@
     },
     {
       "file": "src/tools.c",
-      "line": 15143,
+      "line": 15192,
       "mapped_constants": [],
       "name": "DSCO_FABRIC_OR_DIVERSIFY_ORGS",
       "operation": "string",
@@ -52791,7 +53169,7 @@
     },
     {
       "file": "src/tools.c",
-      "line": 15146,
+      "line": 15195,
       "mapped_constants": [],
       "name": "DSCO_FABRIC_OR_ENDPOINTS_PER_MODEL",
       "operation": "string",
@@ -52800,7 +53178,7 @@
     },
     {
       "file": "src/tools.c",
-      "line": 15190,
+      "line": 15239,
       "mapped_constants": [],
       "name": "DSCO_FABRIC_CACHE_AWARE",
       "operation": "string",
@@ -52809,7 +53187,7 @@
     },
     {
       "file": "src/tools.c",
-      "line": 15195,
+      "line": 15244,
       "mapped_constants": [],
       "name": "DSCO_FABRIC_CACHE_HIT_TOKENS",
       "operation": "string",
@@ -52818,7 +53196,7 @@
     },
     {
       "file": "src/tools.c",
-      "line": 15203,
+      "line": 15252,
       "mapped_constants": [],
       "name": "DSCO_FABRIC_CACHE_AFFINITY_PROVIDER",
       "operation": "getenv",
@@ -52827,7 +53205,7 @@
     },
     {
       "file": "src/tools.c",
-      "line": 15203,
+      "line": 15252,
       "mapped_constants": [],
       "name": "DSCO_FABRIC_CACHE_AFFINITY_PROVIDER",
       "operation": "string",
@@ -52836,7 +53214,7 @@
     },
     {
       "file": "src/tools.c",
-      "line": 15214,
+      "line": 15263,
       "mapped_constants": [],
       "name": "DSCO_FABRIC_CACHE_AFFINITY_MODEL",
       "operation": "getenv",
@@ -52845,7 +53223,7 @@
     },
     {
       "file": "src/tools.c",
-      "line": 15214,
+      "line": 15263,
       "mapped_constants": [],
       "name": "DSCO_FABRIC_CACHE_AFFINITY_MODEL",
       "operation": "string",
@@ -52854,7 +53232,7 @@
     },
     {
       "file": "src/tools.c",
-      "line": 15228,
+      "line": 15277,
       "mapped_constants": [],
       "name": "DSCO_FABRIC_ALLOW_COLD_CACHE_HEDGE",
       "operation": "string",
@@ -52863,7 +53241,7 @@
     },
     {
       "file": "src/tools.c",
-      "line": 15229,
+      "line": 15278,
       "mapped_constants": [],
       "name": "DSCO_FABRIC_CROSS_PROVIDER_CACHE_HEDGE",
       "operation": "string",
@@ -52872,7 +53250,7 @@
     },
     {
       "file": "src/tools.c",
-      "line": 15231,
+      "line": 15280,
       "mapped_constants": [],
       "name": "DSCO_FABRIC_LONG_PROMPT_TOKENS",
       "operation": "string",
@@ -52881,7 +53259,7 @@
     },
     {
       "file": "src/tools.c",
-      "line": 15233,
+      "line": 15282,
       "mapped_constants": [],
       "name": "DSCO_FABRIC_MEDIUM_PROMPT_TOKENS",
       "operation": "string",
@@ -52890,7 +53268,7 @@
     },
     {
       "file": "src/tools.c",
-      "line": 15234,
+      "line": 15283,
       "mapped_constants": [],
       "name": "DSCO_FABRIC_HIGH_CACHE_HIT_TOKENS",
       "operation": "string",
@@ -52899,7 +53277,7 @@
     },
     {
       "file": "src/tools.c",
-      "line": 15277,
+      "line": 15326,
       "mapped_constants": [],
       "name": "DSCO_FABRIC_LONG_HEDGE_LANES",
       "operation": "string",
@@ -52908,7 +53286,7 @@
     },
     {
       "file": "src/tools.c",
-      "line": 15280,
+      "line": 15329,
       "mapped_constants": [],
       "name": "DSCO_FABRIC_MEDIUM_HEDGE_LANES",
       "operation": "string",
@@ -52917,7 +53295,7 @@
     },
     {
       "file": "src/tools.c",
-      "line": 15387,
+      "line": 15436,
       "mapped_constants": [],
       "name": "DSCO_EFFORT",
       "operation": "getenv",
@@ -52926,7 +53304,7 @@
     },
     {
       "file": "src/tools.c",
-      "line": 15387,
+      "line": 15436,
       "mapped_constants": [],
       "name": "DSCO_EFFORT",
       "operation": "string",
@@ -52935,7 +53313,7 @@
     },
     {
       "file": "src/tools.c",
-      "line": 15392,
+      "line": 15441,
       "mapped_constants": [],
       "name": "DSCO_EFFORT",
       "operation": "setenv",
@@ -52944,7 +53322,7 @@
     },
     {
       "file": "src/tools.c",
-      "line": 15392,
+      "line": 15441,
       "mapped_constants": [],
       "name": "DSCO_EFFORT",
       "operation": "string",
@@ -52953,7 +53331,7 @@
     },
     {
       "file": "src/tools.c",
-      "line": 15393,
+      "line": 15442,
       "mapped_constants": [],
       "name": "DSCO_DISABLE_DEFAULT_FALLBACKS",
       "operation": "string",
@@ -52962,7 +53340,7 @@
     },
     {
       "file": "src/tools.c",
-      "line": 15393,
+      "line": 15442,
       "mapped_constants": [],
       "name": "DSCO_AUTO_FALLBACK",
       "operation": "string",
@@ -52971,7 +53349,7 @@
     },
     {
       "file": "src/tools.c",
-      "line": 15393,
+      "line": 15442,
       "mapped_constants": [],
       "name": "DSCO_LOCAL_FALLBACK_MODEL",
       "operation": "string",
@@ -52980,7 +53358,7 @@
     },
     {
       "file": "src/tools.c",
-      "line": 15393,
+      "line": 15442,
       "mapped_constants": [],
       "name": "DSCO_OR_ALLOW_FALLBACKS",
       "operation": "string",
@@ -52989,7 +53367,7 @@
     },
     {
       "file": "src/tools.c",
-      "line": 15422,
+      "line": 15471,
       "mapped_constants": [],
       "name": "DSCO_EFFORT",
       "operation": "setenv",
@@ -52998,7 +53376,7 @@
     },
     {
       "file": "src/tools.c",
-      "line": 15422,
+      "line": 15471,
       "mapped_constants": [],
       "name": "DSCO_EFFORT",
       "operation": "string",
@@ -53007,7 +53385,7 @@
     },
     {
       "file": "src/tools.c",
-      "line": 15424,
+      "line": 15473,
       "mapped_constants": [],
       "name": "DSCO_EFFORT",
       "operation": "unsetenv",
@@ -53016,7 +53394,7 @@
     },
     {
       "file": "src/tools.c",
-      "line": 15424,
+      "line": 15473,
       "mapped_constants": [],
       "name": "DSCO_EFFORT",
       "operation": "string",
@@ -53025,7 +53403,7 @@
     },
     {
       "file": "src/tools.c",
-      "line": 15858,
+      "line": 15907,
       "mapped_constants": [],
       "name": "DSCO_SWARM_DEPTH",
       "operation": "getenv",
@@ -53034,7 +53412,7 @@
     },
     {
       "file": "src/tools.c",
-      "line": 15858,
+      "line": 15907,
       "mapped_constants": [],
       "name": "DSCO_SWARM_DEPTH",
       "operation": "string",
@@ -53043,7 +53421,7 @@
     },
     {
       "file": "src/tools.c",
-      "line": 15859,
+      "line": 15908,
       "mapped_constants": [],
       "name": "DSCO_PARENT_INSTANCE_ID",
       "operation": "getenv",
@@ -53052,7 +53430,7 @@
     },
     {
       "file": "src/tools.c",
-      "line": 15859,
+      "line": 15908,
       "mapped_constants": [],
       "name": "DSCO_PARENT_INSTANCE_ID",
       "operation": "string",
@@ -53061,7 +53439,7 @@
     },
     {
       "file": "src/tools.c",
-      "line": 16414,
+      "line": 16463,
       "mapped_constants": [],
       "name": "DSCO_AST_DB",
       "operation": "getenv",
@@ -53070,7 +53448,7 @@
     },
     {
       "file": "src/tools.c",
-      "line": 16414,
+      "line": 16463,
       "mapped_constants": [],
       "name": "DSCO_AST_DB",
       "operation": "string",
@@ -53079,7 +53457,7 @@
     },
     {
       "file": "src/tools.c",
-      "line": 16500,
+      "line": 16549,
       "mapped_constants": [],
       "name": "DSCO_AST_EMBED_TASK",
       "operation": "getenv",
@@ -53088,7 +53466,7 @@
     },
     {
       "file": "src/tools.c",
-      "line": 16500,
+      "line": 16549,
       "mapped_constants": [],
       "name": "DSCO_AST_EMBED_TASK",
       "operation": "string",
@@ -53097,7 +53475,7 @@
     },
     {
       "file": "src/tools.c",
-      "line": 16606,
+      "line": 16655,
       "mapped_constants": [],
       "name": "DSCO_AST_ROOT",
       "operation": "getenv",
@@ -53106,7 +53484,7 @@
     },
     {
       "file": "src/tools.c",
-      "line": 16606,
+      "line": 16655,
       "mapped_constants": [],
       "name": "DSCO_AST_ROOT",
       "operation": "string",
@@ -53115,7 +53493,7 @@
     },
     {
       "file": "src/tools.c",
-      "line": 16634,
+      "line": 16683,
       "mapped_constants": [],
       "name": "DSCO_AST_EMBED",
       "operation": "getenv",
@@ -53124,7 +53502,7 @@
     },
     {
       "file": "src/tools.c",
-      "line": 16634,
+      "line": 16683,
       "mapped_constants": [],
       "name": "DSCO_AST_EMBED",
       "operation": "string",
@@ -53133,7 +53511,7 @@
     },
     {
       "file": "src/tools.c",
-      "line": 16635,
+      "line": 16684,
       "mapped_constants": [],
       "name": "DSCO_AST_EMBED_MODEL",
       "operation": "getenv",
@@ -53142,7 +53520,7 @@
     },
     {
       "file": "src/tools.c",
-      "line": 16635,
+      "line": 16684,
       "mapped_constants": [],
       "name": "DSCO_AST_EMBED_MODEL",
       "operation": "string",
@@ -53151,7 +53529,7 @@
     },
     {
       "file": "src/tools.c",
-      "line": 16639,
+      "line": 16688,
       "mapped_constants": [],
       "name": "JINA_API_KEY",
       "operation": "getenv",
@@ -53160,7 +53538,7 @@
     },
     {
       "file": "src/tools.c",
-      "line": 16639,
+      "line": 16688,
       "mapped_constants": [],
       "name": "JINA_API_KEY",
       "operation": "string",
@@ -53169,7 +53547,7 @@
     },
     {
       "file": "src/tools.c",
-      "line": 16802,
+      "line": 16851,
       "mapped_constants": [],
       "name": "JINA_API_KEY",
       "operation": "getenv",
@@ -53178,7 +53556,7 @@
     },
     {
       "file": "src/tools.c",
-      "line": 16802,
+      "line": 16851,
       "mapped_constants": [],
       "name": "JINA_API_KEY",
       "operation": "string",
@@ -53187,7 +53565,7 @@
     },
     {
       "file": "src/tools.c",
-      "line": 17002,
+      "line": 17051,
       "mapped_constants": [],
       "name": "DSCO_AST_ROOT",
       "operation": "getenv",
@@ -53196,7 +53574,7 @@
     },
     {
       "file": "src/tools.c",
-      "line": 17002,
+      "line": 17051,
       "mapped_constants": [],
       "name": "DSCO_AST_ROOT",
       "operation": "string",
@@ -53205,7 +53583,7 @@
     },
     {
       "file": "src/tools.c",
-      "line": 17879,
+      "line": 17928,
       "mapped_constants": [],
       "name": "DSCO_AST_ROOT",
       "operation": "getenv",
@@ -53214,7 +53592,7 @@
     },
     {
       "file": "src/tools.c",
-      "line": 17879,
+      "line": 17928,
       "mapped_constants": [],
       "name": "DSCO_AST_ROOT",
       "operation": "string",
@@ -53223,7 +53601,7 @@
     },
     {
       "file": "src/tools.c",
-      "line": 21478,
+      "line": 21527,
       "mapped_constants": [],
       "name": "DSCO_BROWSER_HOST_DB",
       "operation": "getenv",
@@ -53232,7 +53610,7 @@
     },
     {
       "file": "src/tools.c",
-      "line": 21478,
+      "line": 21527,
       "mapped_constants": [],
       "name": "DSCO_BROWSER_HOST_DB",
       "operation": "string",
@@ -53241,7 +53619,7 @@
     },
     {
       "file": "src/tools.c",
-      "line": 21653,
+      "line": 21702,
       "mapped_constants": [],
       "name": "DSCO_BROWSER_HOST_FLUSH_SEC",
       "operation": "getenv",
@@ -53250,7 +53628,7 @@
     },
     {
       "file": "src/tools.c",
-      "line": 21653,
+      "line": 21702,
       "mapped_constants": [],
       "name": "DSCO_BROWSER_HOST_FLUSH_SEC",
       "operation": "string",
@@ -53259,7 +53637,7 @@
     },
     {
       "file": "src/tools.c",
-      "line": 21830,
+      "line": 21879,
       "mapped_constants": [],
       "name": "DSCO_BROWSER_MAX_PASSES",
       "operation": "getenv",
@@ -53268,7 +53646,7 @@
     },
     {
       "file": "src/tools.c",
-      "line": 21830,
+      "line": 21879,
       "mapped_constants": [],
       "name": "DSCO_BROWSER_MAX_PASSES",
       "operation": "string",
@@ -53277,7 +53655,7 @@
     },
     {
       "file": "src/tools.c",
-      "line": 22543,
+      "line": 22592,
       "mapped_constants": [],
       "name": "DSCO_SANDBOX_FORCE_NO_DOCKER",
       "operation": "getenv",
@@ -53286,7 +53664,7 @@
     },
     {
       "file": "src/tools.c",
-      "line": 22543,
+      "line": 22592,
       "mapped_constants": [],
       "name": "DSCO_SANDBOX_FORCE_NO_DOCKER",
       "operation": "string",
@@ -53295,7 +53673,7 @@
     },
     {
       "file": "src/tools.c",
-      "line": 23868,
+      "line": 23917,
       "mapped_constants": [],
       "name": "DSCO_AGENT_ID",
       "operation": "getenv",
@@ -53304,7 +53682,7 @@
     },
     {
       "file": "src/tools.c",
-      "line": 23868,
+      "line": 23917,
       "mapped_constants": [],
       "name": "DSCO_AGENT_ID",
       "operation": "string",
@@ -53313,7 +53691,7 @@
     },
     {
       "file": "src/tools.c",
-      "line": 23873,
+      "line": 23922,
       "mapped_constants": [],
       "name": "DSCO_AGENT_BUDGET_GSU",
       "operation": "getenv",
@@ -53322,7 +53700,7 @@
     },
     {
       "file": "src/tools.c",
-      "line": 23873,
+      "line": 23922,
       "mapped_constants": [],
       "name": "DSCO_AGENT_BUDGET_GSU",
       "operation": "string",
@@ -53331,7 +53709,7 @@
     },
     {
       "file": "src/tools.c",
-      "line": 39659,
+      "line": 39722,
       "mapped_constants": [],
       "name": "DSCO_TRUST_TIER",
       "operation": "getenv",
@@ -53340,7 +53718,7 @@
     },
     {
       "file": "src/tools.c",
-      "line": 39659,
+      "line": 39722,
       "mapped_constants": [],
       "name": "DSCO_TRUST_TIER",
       "operation": "string",
@@ -53349,7 +53727,7 @@
     },
     {
       "file": "src/tools.c",
-      "line": 39701,
+      "line": 39764,
       "mapped_constants": [],
       "name": "DSCO_TOOL_PROFILE",
       "operation": "getenv",
@@ -53358,7 +53736,7 @@
     },
     {
       "file": "src/tools.c",
-      "line": 39701,
+      "line": 39764,
       "mapped_constants": [],
       "name": "DSCO_TOOL_PROFILE",
       "operation": "string",
@@ -53367,7 +53745,7 @@
     },
     {
       "file": "src/tools.c",
-      "line": 39739,
+      "line": 39802,
       "mapped_constants": [],
       "name": "DSCO_CLOUD_SKIP_PLUGIN_INIT",
       "operation": "getenv",
@@ -53376,7 +53754,7 @@
     },
     {
       "file": "src/tools.c",
-      "line": 39739,
+      "line": 39802,
       "mapped_constants": [],
       "name": "DSCO_CLOUD_SKIP_PLUGIN_INIT",
       "operation": "string",
@@ -53385,7 +53763,7 @@
     },
     {
       "file": "src/tools.c",
-      "line": 39744,
+      "line": 39807,
       "mapped_constants": [],
       "name": "DSCO_CLOUD_SKIP_BROWSER_PROFILES",
       "operation": "getenv",
@@ -53394,7 +53772,7 @@
     },
     {
       "file": "src/tools.c",
-      "line": 39744,
+      "line": 39807,
       "mapped_constants": [],
       "name": "DSCO_CLOUD_SKIP_BROWSER_PROFILES",
       "operation": "string",
@@ -53403,7 +53781,7 @@
     },
     {
       "file": "src/tools.c",
-      "line": 39746,
+      "line": 39809,
       "mapped_constants": [],
       "name": "DSCO_CLOUD_SKIP_BROWSER_PROFILES",
       "operation": "getenv",
@@ -53412,7 +53790,7 @@
     },
     {
       "file": "src/tools.c",
-      "line": 39746,
+      "line": 39809,
       "mapped_constants": [],
       "name": "DSCO_CLOUD_SKIP_BROWSER_PROFILES",
       "operation": "string",
@@ -53421,7 +53799,7 @@
     },
     {
       "file": "src/tools.c",
-      "line": 39753,
+      "line": 39816,
       "mapped_constants": [],
       "name": "DSCO_CLOUD_SKIP_IPC_INIT",
       "operation": "getenv",
@@ -53430,7 +53808,7 @@
     },
     {
       "file": "src/tools.c",
-      "line": 39753,
+      "line": 39816,
       "mapped_constants": [],
       "name": "DSCO_CLOUD_SKIP_IPC_INIT",
       "operation": "string",
@@ -53439,7 +53817,7 @@
     },
     {
       "file": "src/tools.c",
-      "line": 39755,
+      "line": 39818,
       "mapped_constants": [],
       "name": "DSCO_SWARM_DEPTH",
       "operation": "getenv",
@@ -53448,7 +53826,7 @@
     },
     {
       "file": "src/tools.c",
-      "line": 39755,
+      "line": 39818,
       "mapped_constants": [],
       "name": "DSCO_SWARM_DEPTH",
       "operation": "string",
@@ -53457,7 +53835,7 @@
     },
     {
       "file": "src/tools.c",
-      "line": 39756,
+      "line": 39819,
       "mapped_constants": [],
       "name": "DSCO_PARENT_INSTANCE_ID",
       "operation": "getenv",
@@ -53466,7 +53844,7 @@
     },
     {
       "file": "src/tools.c",
-      "line": 39756,
+      "line": 39819,
       "mapped_constants": [],
       "name": "DSCO_PARENT_INSTANCE_ID",
       "operation": "string",
@@ -53475,7 +53853,7 @@
     },
     {
       "file": "src/tools.c",
-      "line": 39758,
+      "line": 39821,
       "mapped_constants": [],
       "name": "DSCO_SUBAGENT",
       "operation": "getenv",
@@ -53484,7 +53862,7 @@
     },
     {
       "file": "src/tools.c",
-      "line": 39758,
+      "line": 39821,
       "mapped_constants": [],
       "name": "DSCO_SUBAGENT",
       "operation": "string",
@@ -53493,7 +53871,7 @@
     },
     {
       "file": "src/tools.c",
-      "line": 39772,
+      "line": 39835,
       "mapped_constants": [],
       "name": "DSCO_TOOL_ALLOWLIST",
       "operation": "getenv",
@@ -53502,7 +53880,7 @@
     },
     {
       "file": "src/tools.c",
-      "line": 39772,
+      "line": 39835,
       "mapped_constants": [],
       "name": "DSCO_TOOL_ALLOWLIST",
       "operation": "string",
@@ -53511,7 +53889,7 @@
     },
     {
       "file": "src/tools.c",
-      "line": 39923,
+      "line": 39986,
       "mapped_constants": [],
       "name": "DSCO_TOOL_LOAD_STATUS",
       "operation": "dsco_env_bool",
@@ -53520,7 +53898,7 @@
     },
     {
       "file": "src/tools.c",
-      "line": 39923,
+      "line": 39986,
       "mapped_constants": [],
       "name": "DSCO_TOOL_LOAD_STATUS",
       "operation": "string",
@@ -53529,7 +53907,7 @@
     },
     {
       "file": "src/tools.c",
-      "line": 39933,
+      "line": 39996,
       "mapped_constants": [],
       "name": "DSCO_TOOL_EMBEDDINGS_FILE",
       "operation": "getenv",
@@ -53538,7 +53916,7 @@
     },
     {
       "file": "src/tools.c",
-      "line": 39933,
+      "line": 39996,
       "mapped_constants": [],
       "name": "DSCO_TOOL_EMBEDDINGS_FILE",
       "operation": "string",
@@ -53547,7 +53925,7 @@
     },
     {
       "file": "src/tools.c",
-      "line": 40063,
+      "line": 40126,
       "mapped_constants": [],
       "name": "DSCO_EMBED_MODEL",
       "operation": "getenv",
@@ -53556,7 +53934,7 @@
     },
     {
       "file": "src/tools.c",
-      "line": 40063,
+      "line": 40126,
       "mapped_constants": [],
       "name": "DSCO_EMBED_MODEL",
       "operation": "string",
@@ -53565,7 +53943,7 @@
     },
     {
       "file": "src/tools.c",
-      "line": 40172,
+      "line": 40235,
       "mapped_constants": [],
       "name": "JINA_API_KEY",
       "operation": "getenv",
@@ -53574,7 +53952,7 @@
     },
     {
       "file": "src/tools.c",
-      "line": 40172,
+      "line": 40235,
       "mapped_constants": [],
       "name": "JINA_API_KEY",
       "operation": "string",
@@ -53583,7 +53961,7 @@
     },
     {
       "file": "src/tools.c",
-      "line": 40285,
+      "line": 40348,
       "mapped_constants": [],
       "name": "DSCO_EMBED_REMOTE",
       "operation": "string",
@@ -53592,7 +53970,7 @@
     },
     {
       "file": "src/tools.c",
-      "line": 41035,
+      "line": 41098,
       "mapped_constants": [],
       "name": "DSCO_TOOL_ALLOWLIST",
       "operation": "getenv",
@@ -53601,7 +53979,7 @@
     },
     {
       "file": "src/tools.c",
-      "line": 41035,
+      "line": 41098,
       "mapped_constants": [],
       "name": "DSCO_TOOL_ALLOWLIST",
       "operation": "string",
@@ -53610,7 +53988,7 @@
     },
     {
       "file": "src/tools.c",
-      "line": 41972,
+      "line": 42035,
       "mapped_constants": [],
       "name": "DSCO_QUORUM_GATE",
       "operation": "getenv",
@@ -53619,7 +53997,7 @@
     },
     {
       "file": "src/tools.c",
-      "line": 41972,
+      "line": 42035,
       "mapped_constants": [],
       "name": "DSCO_QUORUM_GATE",
       "operation": "string",
@@ -53628,13 +54006,13 @@
     },
     {
       "file": "src/tools.c",
-      "line": 42290,
+      "line": 42353,
       "mapped_constants": [
         {
           "confidence": "direct",
           "constant": "LOADED_EXTERNAL_MAX",
           "file": "src/tools.c",
-          "line": 42287,
+          "line": 42350,
           "reason": "env name equals constant or DSCO_<constant>",
           "score": 1.0
         },
@@ -53642,7 +54020,7 @@
           "confidence": "direct",
           "constant": "LOADED_EXTERNAL_MAX",
           "file": "src/tools.c",
-          "line": 42287,
+          "line": 42350,
           "reason": "env name suffix equals constant",
           "score": 0.95
         },
@@ -53650,7 +54028,7 @@
           "confidence": "high",
           "constant": "LOADED_EXTERNAL_DEFAULT",
           "file": "src/tools.c",
-          "line": 42286,
+          "line": 42349,
           "reason": "same-file proximity (4 lines) + token overlap",
           "score": 1.0
         },
@@ -53658,7 +54036,7 @@
           "confidence": "high",
           "constant": "LOADED_EXTERNAL_MAX",
           "file": "src/tools.c",
-          "line": 42287,
+          "line": 42350,
           "reason": "same-file proximity (3 lines) + token overlap",
           "score": 1.0
         }
@@ -53670,7 +54048,7 @@
     },
     {
       "file": "src/tools.c",
-      "line": 42290,
+      "line": 42353,
       "mapped_constants": [],
       "name": "DSCO_LOADED_EXTERNAL_MAX",
       "operation": "string",
@@ -53679,7 +54057,7 @@
     },
     {
       "file": "src/tools.c",
-      "line": 42292,
+      "line": 42355,
       "mapped_constants": [],
       "name": "DSCO_LOADED_TOOL_MAX",
       "operation": "getenv",
@@ -53688,7 +54066,7 @@
     },
     {
       "file": "src/tools.c",
-      "line": 42292,
+      "line": 42355,
       "mapped_constants": [],
       "name": "DSCO_LOADED_TOOL_MAX",
       "operation": "string",
@@ -53697,7 +54075,7 @@
     },
     {
       "file": "src/tools.c",
-      "line": 43224,
+      "line": 43287,
       "mapped_constants": [],
       "name": "DSCO_TRUST_TIER",
       "operation": "getenv",
@@ -53706,7 +54084,7 @@
     },
     {
       "file": "src/tools.c",
-      "line": 43224,
+      "line": 43287,
       "mapped_constants": [],
       "name": "DSCO_TRUST_TIER",
       "operation": "string",
@@ -53715,7 +54093,7 @@
     },
     {
       "file": "src/tools.c",
-      "line": 43381,
+      "line": 43444,
       "mapped_constants": [],
       "name": "DSCO_DISABLE_APPROVAL_PROMPTS",
       "operation": "string",
@@ -53724,7 +54102,7 @@
     },
     {
       "file": "src/tools.c",
-      "line": 43383,
+      "line": 43446,
       "mapped_constants": [],
       "name": "DSCO_NO_APPROVAL_PROMPTS",
       "operation": "string",
@@ -53733,7 +54111,7 @@
     },
     {
       "file": "src/tools.c",
-      "line": 43758,
+      "line": 43821,
       "mapped_constants": [],
       "name": "DSCO_APPROVAL_ALWAYS_TTL",
       "operation": "dsco_env_int",
@@ -53742,7 +54120,7 @@
     },
     {
       "file": "src/tools.c",
-      "line": 43758,
+      "line": 43821,
       "mapped_constants": [],
       "name": "DSCO_APPROVAL_ALWAYS_TTL",
       "operation": "string",
@@ -53751,7 +54129,7 @@
     },
     {
       "file": "src/tools.c",
-      "line": 43792,
+      "line": 43855,
       "mapped_constants": [],
       "name": "DSCO_APPROVAL_ALWAYS",
       "operation": "string",
@@ -53760,7 +54138,7 @@
     },
     {
       "file": "src/tools.c",
-      "line": 43828,
+      "line": 43891,
       "mapped_constants": [],
       "name": "DSCO_PARANOID_SECRETS",
       "operation": "string",
@@ -53769,7 +54147,7 @@
     },
     {
       "file": "src/tools.c",
-      "line": 43860,
+      "line": 43923,
       "mapped_constants": [],
       "name": "DSCO_APPROVAL_ALWAYS",
       "operation": "string",
@@ -53778,7 +54156,7 @@
     },
     {
       "file": "src/tools.c",
-      "line": 43865,
+      "line": 43928,
       "mapped_constants": [],
       "name": "DSCO_APPROVAL_NEVER",
       "operation": "string",
@@ -53787,7 +54165,7 @@
     },
     {
       "file": "src/tools.c",
-      "line": 43877,
+      "line": 43940,
       "mapped_constants": [],
       "name": "DSCO_APPROVAL_MODE",
       "operation": "getenv",
@@ -53796,7 +54174,7 @@
     },
     {
       "file": "src/tools.c",
-      "line": 43877,
+      "line": 43940,
       "mapped_constants": [],
       "name": "DSCO_APPROVAL_MODE",
       "operation": "string",
@@ -53805,7 +54183,7 @@
     },
     {
       "file": "src/tools.c",
-      "line": 44102,
+      "line": 44165,
       "mapped_constants": [],
       "name": "DSCO_JEV_TOOL_GATE",
       "operation": "getenv",
@@ -53814,7 +54192,7 @@
     },
     {
       "file": "src/tools.c",
-      "line": 44102,
+      "line": 44165,
       "mapped_constants": [],
       "name": "DSCO_JEV_TOOL_GATE",
       "operation": "string",
@@ -55072,6 +55450,78 @@
       "source": "envish_string_literal"
     },
     {
+      "file": "src/vision_ground.c",
+      "line": 22,
+      "mapped_constants": [],
+      "name": "DSCO_VISION_GROUND",
+      "operation": "getenv",
+      "sensitive": false,
+      "source": "env_call"
+    },
+    {
+      "file": "src/vision_ground.c",
+      "line": 22,
+      "mapped_constants": [],
+      "name": "DSCO_VISION_GROUND",
+      "operation": "string",
+      "sensitive": false,
+      "source": "envish_string_literal"
+    },
+    {
+      "file": "src/vision_ground.c",
+      "line": 25,
+      "mapped_constants": [],
+      "name": "TYPESAFE_API_KEY",
+      "operation": "getenv",
+      "sensitive": true,
+      "source": "env_call"
+    },
+    {
+      "file": "src/vision_ground.c",
+      "line": 25,
+      "mapped_constants": [],
+      "name": "TYPESAFE_API_KEY",
+      "operation": "string",
+      "sensitive": true,
+      "source": "envish_string_literal"
+    },
+    {
+      "file": "src/vision_ground.c",
+      "line": 158,
+      "mapped_constants": [],
+      "name": "DSCO_VISION_GROUND_MODEL",
+      "operation": "getenv",
+      "sensitive": false,
+      "source": "env_call"
+    },
+    {
+      "file": "src/vision_ground.c",
+      "line": 158,
+      "mapped_constants": [],
+      "name": "DSCO_VISION_GROUND_MODEL",
+      "operation": "string",
+      "sensitive": false,
+      "source": "envish_string_literal"
+    },
+    {
+      "file": "src/vision_ground.c",
+      "line": 170,
+      "mapped_constants": [],
+      "name": "TYPESAFE_API_KEY",
+      "operation": "getenv",
+      "sensitive": true,
+      "source": "env_call"
+    },
+    {
+      "file": "src/vision_ground.c",
+      "line": 170,
+      "mapped_constants": [],
+      "name": "TYPESAFE_API_KEY",
+      "operation": "string",
+      "sensitive": true,
+      "source": "envish_string_literal"
+    },
+    {
       "file": "src/voice_session.c",
       "line": 47,
       "mapped_constants": [],
@@ -55211,19 +55661,19 @@
     "constant_categories": {
       "bit_flag_or_magic": 55,
       "capability_mask": 71,
-      "include_guard": 350,
+      "include_guard": 353,
       "macro_constant": 126,
       "macro_function": 209,
-      "numeric_expression": 261,
-      "numeric_literal": 877,
-      "prompt_or_blob": 33,
-      "string_default": 350
+      "numeric_expression": 263,
+      "numeric_literal": 893,
+      "prompt_or_blob": 35,
+      "string_default": 354
     },
-    "constant_count": 2332,
-    "env_occurrence_count": 2820,
+    "constant_count": 2359,
+    "env_occurrence_count": 2834,
     "mapped_constant_count": 51,
     "mapped_unique_env_var_count": 45,
-    "proposed_env_constant_count": 1567,
+    "proposed_env_constant_count": 1589,
     "top_constant_files": {
       "include/config.h": 72,
       "include/dsco_c.h": 144,
@@ -55278,8 +55728,8 @@
       "src/trading.c": 62,
       "src/tui.c": 28
     },
-    "unique_env_var_count": 775,
-    "unmapped_constant_count": 2281,
-    "unmapped_unique_env_var_count": 730
+    "unique_env_var_count": 778,
+    "unmapped_constant_count": 2308,
+    "unmapped_unique_env_var_count": 733
   }
 }

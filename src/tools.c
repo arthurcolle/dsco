@@ -1,10 +1,10 @@
-#include "mcp_diagnostics.h"
 /* Must precede all includes: expose posix_spawn_file_actions_addchdir_np,
  * which glibc hides without _GNU_SOURCE and Darwin hides when
  * _POSIX_C_SOURCE is set without _DARWIN_C_SOURCE. The POSIX-2024 name
  * (no _np) is missing from Xcode 16 SDKs and glibc <= 2.39. */
 #define _GNU_SOURCE 1
 #define _DARWIN_C_SOURCE 1
+#include "mcp_diagnostics.h"
 #include "shell_jobs.h"
 #include "timeout_policy.h"
 #include "cost_frontier.h"
@@ -874,7 +874,7 @@ static int run_cmd_ex(const char *cmd, char *out, size_t out_len, const run_opts
     posix_spawnattr_setflags(&attr, POSIX_SPAWN_SETPGROUP);
     posix_spawnattr_setpgroup(&attr, 0);
 
-    posix_spawn_file_actions_addchdir(&fa, opts->cwd ? opts->cwd : ".");
+    posix_spawn_file_actions_addchdir_np(&fa, opts->cwd ? opts->cwd : ".");
 
     char *spawn_argv[] = {(char *)(opts->shell ? opts->shell : "sh"), "-c", (char *)cmd, NULL};
     pid_t pid = -1;

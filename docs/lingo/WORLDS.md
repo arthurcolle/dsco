@@ -1,7 +1,7 @@
 # Named worlds, source identity and GraphSub artifacts
 
 Implemented in core API 0.2. `lingo.platform` and `lingo.workspace` module APIs are
-0.1. See [the platform language definition](../../../LINGO.md) for the full model.
+0.1. See [the platform language definition](../LINGO.md) for the full model.
 
 ## World and declaration identity
 
@@ -212,6 +212,4 @@ python3 scripts/verify_lingo_workspace.py ./dsco
 
 The last script launches an isolated actual GraphSub engine, publishes two worlds,
 kills only its owned process, restarts with the same data, and reopens both under
-read-only grants. The [retained real restart proof](../../reports/lingo-world-20260910/real-restart-proof.json)
-and [adversarial transport checks](../../reports/lingo-world-20260910/transport-tests.json)
-separate server-path evidence from controlled failure fixtures.
+read-only grants. Keep the restart results separate from controlled transport failure fixtures.

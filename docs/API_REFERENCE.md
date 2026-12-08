@@ -3,7 +3,7 @@
 This file is auto-generated from header declarations in `include/`.
 
 - Generator: `./scripts/gen_api_reference.sh`
-- Headers scanned: 351
+- Headers scanned: 355
 
 ## Regeneration
 
@@ -254,6 +254,16 @@ Function-like declarations: 17
 - `void anim_raw_enable(anim_raw_t *r);`
 - `void anim_raw_restore(anim_raw_t *r);`
 - `int anim_poll_key(void);`
+
+## `app_control.h`
+
+Function-like declarations: 3
+
+### Declarations
+
+- `"Operate a macOS app in the background without touching the user's cursor or focus. " \ "Target an app by pid or app name. observe lists actionable UI elements with ids and " \ "window-relative frames; find ranks elements for a description (accessibility text first, " \ "TypeSafe vision fallback on the window image); press/set_value/focus act on an element id; " \ "type/key send keystrokes only to that app; menu picks a menu path like [\"File\",\"Save\"]; " \ "screenshot attaches only that window. Prefer press/set_value/menu over type/key. " \ "Re-observe after actions that change the UI." "{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{" \ "\"action\":{\"type\":\"string\",\"enum\":[\"apps\",\"observe\",\"find\",\"press\"," \ "\"set_value\",\"focus\",\"type\",\"key\",\"menu\",\"screenshot\"]}," \ "\"pid\":{\"type\":\"integer\",\"minimum\":1}," \ "\"app\":{\"type\":\"string\",\"description\":\"App name (alternative to pid)\"}," \ "\"window_id\":{\"type\":\"integer\",\"minimum\":1,\"description\":\"Defaults to the app's focused or main window\"}," \ "\"element\":{\"type\":\"string\",\"description\":\"Element id from observe/find, e.g. e12\"}," \ "\"query\":{\"type\":\"string\",\"description\":\"find: what to locate, e.g. 'Save button'\"}," \ "\"text\":{\"type\":\"string\",\"description\":\"set_value/type text\"}," \ "\"keys\":{\"type\":\"string\",\"description\":\"key: combo like cmd+s, return, shift+tab\"}," \ "\"path\":{\"type\":\"array\",\"items\":{\"type\":\"string\"},\"description\":\"menu: titles from the menu bar down\"}," \ "\"max_elements\":{\"type\":\"integer\",\"minimum\":1,\"maximum\":400}," \ "\"include_text\":{\"type\":\"boolean\",\"description\":\"observe: include static text (default true)\"}," \ "\"screenshot\":{\"type\":\"boolean\",\"description\":\"observe: also attach the window image (default false)\"}," \ "\"vision\":{\"type\":\"boolean\",\"description\":\"find: allow TypeSafe vision fallback (default true when configured)\"}," \ "\"min_confidence\":{\"type\":\"number\",\"minimum\":0,\"maximum\":1}" \ "},\"required\":[\"action\"]}" bool tool_app_control(const char *input_json, char *result, size_t result_len);`
+- `double app_control_match_score(const char *query, const char *role, const char *label, const char *value, bool enabled);`
+- `bool app_control_action_mutates(const char *action);`
 
 ## `arena_alloc.h`
 
@@ -764,6 +774,19 @@ Function-like declarations: 2
 
 - `void compute_register_backends(void);`
 - `int dsco_compute_cli(int argc, char **argv);`
+
+## `computer_screen.h`
+
+Function-like declarations: 6
+
+### Declarations
+
+- `void computer_space_fit(int display_w, int display_h, int max_long, int max_short, computer_space_t *out);`
+- `void computer_space_current(int display_w, int display_h, computer_space_t *out);`
+- `void computer_space_to_display(const computer_space_t *s, int x, int y, int *px, int *py);`
+- `void computer_space_to_shot(const computer_space_t *s, int px, int py, int *x, int *y);`
+- `bool computer_screen_capture(const computer_space_t *s, char *path, size_t path_len);`
+- `bool computer_screen_zoom(const computer_space_t *s, int x1, int y1, int x2, int y2, char *path, size_t path_len, int *out_w, int *out_h);`
 
 ## `config.h`
 
@@ -3268,6 +3291,34 @@ Function-like declarations: 13
 - `uint16_t netsrv_port(dsco_net_server_t *s);`
 - `bool netsrv_gen_tls_cert(const char *cert_path, const char *key_path, const char *cn);`
 - `char *netsrv_client_post(const char *host, uint16_t port, const char *path, const char *json_body, const uint8_t *auth_key, size_t auth_key_len, bool use_tls);`
+
+## `oauth_clients.h`
+
+Function-like declarations: 21
+
+### Declarations
+
+- `const char *dsco_secret(const char *key);`
+- `static inline bool dsco_oauth_clients_json_str(const char *json, const char *key, char *out, size_t out_len) { size_t klen = strlen(key);`
+- `const char *override = getenv(DSCO_OAUTH_CLIENTS_FILE_ENV);`
+- `if (override && override[0]) { snprintf(path, sizeof(path), "%s", override);`
+- `} else { const char *home = getenv("HOME");`
+- `snprintf(path, sizeof(path), "%s%s", home, DSCO_OAUTH_CLIENTS_DEFAULT_REL);`
+- `} FILE *f = fopen(path, "rb");`
+- `char *buf = (char *)malloc(DSCO_OAUTH_CLIENTS_FILE_MAX + 1);`
+- `if (!buf) { fclose(f);`
+- `} size_t n = fread(buf, 1, DSCO_OAUTH_CLIENTS_FILE_MAX, f);`
+- `fclose(f);`
+- `bool ok = dsco_oauth_clients_json_str(buf, key, out, out_len);`
+- `free(buf);`
+- `const char *env = getenv(env_name);`
+- `pthread_mutex_lock(&lock);`
+- `snprintf(slot->key, sizeof(slot->key), "%s", env_name);`
+- `} } if (slot) { if (!slot->found) slot->found = dsco_oauth_clients_file_lookup(env_name, slot->value, sizeof(slot->value));`
+- `if (!slot->found) { const char *s = dsco_secret(env_name);`
+- `if (s && s[0]) { snprintf(slot->value, sizeof(slot->value), "%s", s);`
+- `fprintf(stderr, "dsco: %s is not configured. Set %s in the environment or add it to " "~/.dsco/oauth_clients.json (see .env.example).\n", purpose ? purpose : "OAuth client", env_name);`
+- `} } pthread_mutex_unlock(&lock);`
 
 ## `ooda.h`
 
@@ -5879,6 +5930,17 @@ Function-like declarations: 31
 - `bool vfs_pin_is_active(vfs_db_t *db, const char *key);`
 - `int vfs_pin_evict_expired(vfs_db_t *db);`
 - `int vfs_maintain(vfs_db_t *db, int64_t max_db_bytes);`
+
+## `vision_ground.h`
+
+Function-like declarations: 4
+
+### Declarations
+
+- `bool vision_ground_available(void);`
+- `bool vision_ground_box(const char *image_path, const char *target, vision_box_t *out, char *detail, size_t detail_len);`
+- `bool vision_ground_build_body(const unsigned char *image, size_t image_len, const char *format, const char *target, const char *model, const char *ref, char **body_out, size_t *body_len);`
+- `bool vision_ground_parse(const char *response, size_t len, vision_box_t *out, char *detail, size_t detail_len);`
 
 ## `vm.h`
 

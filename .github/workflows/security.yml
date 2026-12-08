@@ -92,9 +92,11 @@ jobs:
             done < <(find "$dir" \( -iname 'COPYING*' -o -iname 'LICENSE*' -o -iname 'COPYRIGHT*' \) -print0)
           done
 
-          if git ls-files | grep -qE '(^|/)\.env($|\.)'; then
-            echo "Tracked .env file found:" >&2
-            git ls-files | grep -E '(^|/)\.env($|\.)' >&2
+          # The root .env.example is the documented template, not a runtime env file.
+          # Use Git's path matching so pipefail cannot mask a match via SIGPIPE.
+          tracked_env=$(git ls-files -- '.env' '.env.*' ':(glob)**/.env' ':(glob)**/.env.*' ':(top,exclude).env.example')
+          if [[ -n "$tracked_env" ]]; then
+            printf 'Tracked .env file found:\n%s\n' "$tracked_env" >&2
             problematic=1
           fi
 
