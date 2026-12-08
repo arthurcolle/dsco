@@ -2577,3 +2577,7 @@ test-model-catalog-pricing:
 	$(BUILD_DIR)/test_model_catalog_pricing
 	$(CC) -std=c11 -D_DARWIN_C_SOURCE -D_GNU_SOURCE -ffunction-sections -fdata-sections -Iinclude $$(pkg-config --cflags libcurl) tests/test_dynamic_catalog_pricing.c src/model_pricing.c src/json_util.c $$(pkg-config --libs libcurl) -lpthread -Wl,-dead_strip -o $(BUILD_DIR)/test_dynamic_catalog_pricing
 	$(BUILD_DIR)/test_dynamic_catalog_pricing
+test_native_power:
+	@mkdir -p $(BUILD_DIR)
+	$(CC) $(TEST_CFLAGS) -fsanitize=address,undefined -g -o $(BUILD_DIR)/$@ tests/test_native_power.c src/native_power.c src/native_symbols.c src/pixel_fx.c -lm
+	$(BUILD_DIR)/$@
