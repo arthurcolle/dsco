@@ -3903,6 +3903,7 @@ static const slash_command_t s_slash_commands[] = {
     {"/code", "toggle code execution"},
     {"/image", "attach image — type @ in composer or paste from clipboard (Alt+I)"},
     {"/mcp", "show MCP servers and tools"},
+    {"/mcp add <name>", "connect one configured MCP server"},
     {"/mcp reload", "reload MCP servers/tools"},
     {"/provider", "show or pin the active provider (/provider <name>|auto)"},
     {"/providers", "show the durable provider pool + health (alias /pool)"},
@@ -9147,6 +9148,19 @@ bool agent_run(const char *api_key, const char *model, const char *topology_name
             plugin_list(&g_plugins, buf, sizeof(buf));
             fprintf(stderr, "\n%s\n", buf);
             baseline_log("command", "/plugins", NULL, NULL);
+            continue;
+        }
+        if (!strcmp(input_buf, "/mcp add") || !strncmp(input_buf, "/mcp add ", 9)) {
+            const char *name = input_buf + 8;
+            while (*name == ' ') ++name;
+            if (!*name) { tui_info("usage: /mcp add <name>"); continue; }
+            if (__atomic_load_n(&g_mcp_bg_active, __ATOMIC_ACQUIRE)) {
+                tui_info("MCP loading in background; retry once loaded"); continue;
+            }
+            mcp_bg_init_join();
+            int added = mcp_add_server(&g_mcp, name);
+            if (added > 0) mcp_register_discovered_tools(&g_mcp);
+            tui_info(added > 0 ? "MCP server connected" : added == 0 ? "MCP server already connected" : "MCP server not available");
             continue;
         }
         if (strcmp(input_buf, "/mcp") == 0 || strcmp(input_buf, "/mcp reload") == 0) {

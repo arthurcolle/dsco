@@ -114,6 +114,8 @@ void mcp_cancel(void);
 void mcp_cancel_reset(void);
 
 /* Shutdown all servers */
+int mcp_add_server(mcp_registry_t *reg, const char *name);
+
 void mcp_shutdown(mcp_registry_t *reg);
 
 /* Get discovered tools */

@@ -2232,6 +2232,29 @@ int mcp_init(mcp_registry_t *reg) {
     return reg->tool_count;
 }
 
+/* Append one configured peer; the caller serializes registry access. Do not
+ * allocate a second registry (larger than a typical worker stack). */
+int mcp_add_server(mcp_registry_t *reg, const char *name) {
+    if (!reg || !name || !*name) return -1;
+    char wanted[256];
+    sanitize_name(name, wanted, sizeof(wanted));
+    for (int i = 0; i < reg->server_count; ++i)
+        if (reg->servers[i].initialized && strcmp(reg->servers[i].name, wanted) == 0)
+            return 0;
+    if (reg->server_count >= MCP_MAX_SERVERS) return -1;
+    pending_list_t collect = {0};
+    mcp_collect_configured(reg, &collect);
+    int before = reg->server_count;
+    for (int i = 0; i < collect.count; ++i) {
+        if (strcmp(collect.items[i].name, wanted) != 0) continue;
+        pending_list_t selected = {.items = &collect.items[i], .count = 1, .cap = 1};
+        if (!mcp_cancelled()) mcp_connect_all(reg, &selected);
+        break;
+    }
+    free(collect.items);
+    return reg->server_count > before ? 1 : -1;
+}
+
 void mcp_shutdown(mcp_registry_t *reg) {
     for (int i = 0; i < reg->server_count; i++) {
         stop_server(&reg->servers[i]);
