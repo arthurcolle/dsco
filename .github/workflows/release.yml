@@ -13,6 +13,7 @@ on:
 
 permissions:
   contents: read
+  actions: read
 
 concurrency:
   group: release-${{ github.event_name == 'workflow_dispatch' && github.event.inputs.tag || github.ref }}
@@ -35,6 +36,7 @@ jobs:
     outputs:
       tag: ${{ steps.meta.outputs.tag }}
       version: ${{ steps.meta.outputs.version }}
+      sha: ${{ steps.meta.outputs.sha }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -52,10 +54,12 @@ jobs:
 
       - name: Validate tag, changelog, and package metadata
         id: meta
+        env:
+          REQUESTED_TAG: ${{ github.event.inputs.tag }}
         run: |
           set -euo pipefail
           if [[ "${{ github.event_name }}" == "workflow_dispatch" ]]; then
-            TAG="${{ github.event.inputs.tag }}"
+            TAG="$REQUESTED_TAG"
           else
             TAG="${GITHUB_REF_NAME}"
           fi
@@ -82,9 +86,23 @@ jobs:
           }
           git rev-parse --verify --quiet "$TAG^{commit}" >/dev/null
 
-          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
-          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          {
+            echo "sha=$(git rev-parse HEAD)"
+            echo "tag=$TAG"
+            echo "version=$VERSION"
+          } >> "$GITHUB_OUTPUT"
           echo "Validated DSCO $TAG" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Require exact-commit CI and security evidence
+        uses: actions/github-script@v7
+        env:
+          CANDIDATE_SHA: ${{ steps.meta.outputs.sha }}
+          RELEASE_TAG: ${{ steps.meta.outputs.tag }}
+        with:
+          script: |
+            const gate = require('./scripts/release_gate.cjs');
+            const receipts = await gate({github, context, sha: process.env.CANDIDATE_SHA, tag: process.env.RELEASE_TAG});
+            core.info(JSON.stringify(receipts));
 
       - name: Validate npm package dry run
         working-directory: npm/dsco
@@ -119,7 +137,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ needs.validate-release.outputs.tag }}
+          ref: ${{ needs.validate-release.outputs.sha }}
 
       - uses: ./.github/actions/setup-native
 
@@ -163,16 +181,15 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-          ref: ${{ needs.validate-release.outputs.tag }}
+          ref: ${{ needs.validate-release.outputs.sha }}
 
       - name: Create source tarball
         run: |
           set -euo pipefail
           VERSION="${{ needs.validate-release.outputs.version }}"
-          TAG="${{ needs.validate-release.outputs.tag }}"
           mkdir -p dist
           git archive --format=tar.gz --prefix="dsco-${VERSION}/" \
-            -o "dist/dsco-${VERSION}.tar.gz" "$TAG"
+            -o "dist/dsco-${VERSION}.tar.gz" "${{ needs.validate-release.outputs.sha }}"
           sha256sum "dist/dsco-${VERSION}.tar.gz" > "dist/dsco-${VERSION}.tar.gz.sha256"
 
           {
@@ -198,7 +215,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-          ref: ${{ needs.validate-release.outputs.tag }}
+          ref: ${{ needs.validate-release.outputs.sha }}
 
       - name: Build and smoke-test portable APE
         run: |
@@ -230,13 +247,14 @@ jobs:
     timeout-minutes: 15
     permissions:
       contents: write
+      actions: read
       attestations: write
       id-token: write
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-          ref: ${{ needs.validate-release.outputs.tag }}
+          ref: ${{ needs.validate-release.outputs.sha }}
 
       - name: Download all artifacts
         uses: actions/download-artifact@v4
@@ -279,6 +297,17 @@ jobs:
             dist/*.tar.gz
             dist/dsco.distributed.systems
             dist/*.sha256
+
+      - name: Recheck exact-commit evidence immediately before publishing
+        uses: actions/github-script@v7
+        env:
+          CANDIDATE_SHA: ${{ needs.validate-release.outputs.sha }}
+          RELEASE_TAG: ${{ needs.validate-release.outputs.tag }}
+        with:
+          script: |
+            const gate = require('./scripts/release_gate.cjs');
+            const receipts = await gate({github, context, sha: process.env.CANDIDATE_SHA, tag: process.env.RELEASE_TAG});
+            core.info(JSON.stringify(receipts));
 
       - name: Create release
         uses: softprops/action-gh-release@v2

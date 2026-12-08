@@ -175,6 +175,9 @@ jobs:
           cache: npm
           cache-dependency-path: npm/dsco/package.json
 
+      - name: Test release evidence gate
+        run: node --test tests/test_release_gate.cjs
+
       - name: Formatting, docs, and version checks
         run: |
           set -euo pipefail
