@@ -71,30 +71,76 @@ def main() -> None:
         session_id = created["result"]["sessionId"]
         assert session_id.startswith("dsco-")
 
+        def prompt_turn(rid: int, blocks: list) -> tuple[str, dict]:
+            """Send one prompt; return the fake child's echoed text and the result."""
+            proc.stdin.write(
+                json.dumps(
+                    {
+                        "jsonrpc": "2.0",
+                        "id": rid,
+                        "method": "session/prompt",
+                        "params": {"sessionId": session_id, "prompt": blocks},
+                    }
+                )
+                + "\n"
+            )
+            proc.stdin.flush()
+            echoed = ""
+            while True:
+                row = json.loads(proc.stdout.readline())
+                if row.get("id") == rid:
+                    return echoed, row
+                assert row["method"] == "session/update"
+                text = row["params"]["update"]["content"]["text"]
+                if "FAKE_DSCO_RESULT" in text:
+                    echoed = text
+                else:
+                    assert "[DSCO router]" in text
+
+        # The standard block key order (type before text) must deliver the
+        # prompt exactly once.
+        echoed, done = prompt_turn(3, [{"type": "text", "text": "format this short request"}])
+        assert echoed.count("format this short request") == 1, echoed
+        assert done["result"]["stopReason"] == "end_turn"
+
+        # Blocks arrive once each and in order; json.dumps emits \uXXXX escapes
+        # for the non-ASCII text, which must decode to the original characters.
+        echoed, done = prompt_turn(
+            4,
+            [
+                {"type": "text", "text": "ALPHA café"},
+                {
+                    "type": "resource",
+                    "resource": {"uri": "file:///tmp/note.c", "mimeType": "text/x-c", "text": "BRAVO"},
+                },
+                {"type": "resource_link", "uri": "file:///tmp/linked.h", "name": "linked.h"},
+                {"type": "text", "text": "CHARLIE"},
+            ],
+        )
+        body = echoed.split("prompt=", 1)[1]
+        assert body.count("ALPHA") == 1 and body.count("BRAVO") == 1 and body.count("CHARLIE") == 1, echoed
+        assert "café" in body, echoed
+        order = [body.index(mark) for mark in ("ALPHA", "file:///tmp/note.c", "BRAVO", "file:///tmp/linked.h", "CHARLIE")]
+        assert order == sorted(order), echoed
+        assert done["result"]["stopReason"] == "end_turn"
+
+        # A prompt without any usable block is rejected, not run.
         proc.stdin.write(
             json.dumps(
                 {
                     "jsonrpc": "2.0",
-                    "id": 3,
+                    "id": 5,
                     "method": "session/prompt",
-                    "params": {
-                        "sessionId": session_id,
-                        "prompt": [{"type": "text", "text": "format this short request"}],
-                    },
+                    "params": {"sessionId": session_id, "prompt": [{"type": "image", "data": "", "mimeType": "image/png"}]},
                 }
             )
             + "\n"
         )
         proc.stdin.close()
-        rows = [json.loads(line) for line in proc.stdout if line.strip()]
+        rejected = json.loads(proc.stdout.readline())
+        assert rejected["id"] == 5 and rejected["error"]["code"] == -32602, rejected
         stderr = proc.stderr.read()
         assert proc.wait(timeout=20) == 0, stderr
-        assert rows[0]["method"] == "session/update"
-        assert "[DSCO router]" in rows[0]["params"]["update"]["content"]["text"]
-        assert rows[1]["method"] == "session/update"
-        assert "FAKE_DSCO_RESULT" in rows[1]["params"]["update"]["content"]["text"]
-        assert "format this short request" in rows[1]["params"]["update"]["content"]["text"]
-        assert rows[2]["result"]["stopReason"] == "end_turn"
 
     print("dsco ACP server smoke: PASS")
 
