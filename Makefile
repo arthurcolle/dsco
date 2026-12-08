@@ -2577,3 +2577,9 @@ test-model-catalog-pricing:
 	$(BUILD_DIR)/test_model_catalog_pricing
 	$(CC) -std=c11 -D_DARWIN_C_SOURCE -D_GNU_SOURCE -ffunction-sections -fdata-sections -Iinclude $$(pkg-config --cflags libcurl) tests/test_dynamic_catalog_pricing.c src/model_pricing.c src/json_util.c $$(pkg-config --libs libcurl) -lpthread -Wl,-dead_strip -o $(BUILD_DIR)/test_dynamic_catalog_pricing
 	$(BUILD_DIR)/test_dynamic_catalog_pricing
+
+.PHONY: test_rsi_evidence
+test_rsi_evidence: tests/test_rsi_evidence.c src/rsi_curriculum.c src/json_util.c src/json_fast.c include/rsi_curriculum.h
+	@mkdir -p $(BUILD_DIR)
+	$(CC) $(filter-out -D_FORTIFY_SOURCE=2,$(TEST_CFLAGS)) -O1 -fsanitize=address,undefined -o $(BUILD_DIR)/$@ tests/test_rsi_evidence.c src/rsi_curriculum.c src/json_util.c src/json_fast.c -lm
+	$(BUILD_DIR)/$@
