@@ -21198,11 +21198,11 @@
     },
     {
       "category": "bit_flag_or_magic",
-      "comment": "* (kitty, ghostty, wezterm, konsole, iTerm2 \u2265 3.6, \u2026) acknowledge the APC * with `_G\u2026;OK` before answering DA1; everything answers DA1, so a DA1 reply * without the acknowledgement is a definitive \"no\" rather than a timeout. * The result is cached for the process \u2014 the tty's identity cannot change. */ /* \"KPRQ\" */",
+      "comment": "* (kitty, ghostty, wezterm, konsole, iTerm2 \u2265 3.6, \u2026) acknowledge the APC * with `_G\u2026;OK` before answering DA1; everything answers DA1, so a DA1 reply * without the acknowledgement is a definitive \"no\" rather than a timeout. * Conclusive results are cached for the most recently probed TTY. */ /* \"KPRQ\" */",
       "env_status": "none",
       "file": "src/kitty_graphics.c",
       "function_like": false,
-      "line": 296,
+      "line": 297,
       "mapped_env": [],
       "name": "KITTY_PROBE_IMAGE_ID",
       "proposed_env": null,
@@ -21210,11 +21210,11 @@
     },
     {
       "category": "numeric_literal",
-      "comment": "* with `_G\u2026;OK` before answering DA1; everything answers DA1, so a DA1 reply * without the acknowledgement is a definitive \"no\" rather than a timeout. * The result is cached for the process \u2014 the tty's identity cannot change. */",
+      "comment": "* with `_G\u2026;OK` before answering DA1; everything answers DA1, so a DA1 reply * without the acknowledgement is a definitive \"no\" rather than a timeout. * Conclusive results are cached for the most recently probed TTY. */ /* Require a complete, exact acknowledgement. An unrelated APC, an image ID",
       "env_status": "proposed",
       "file": "src/kitty_graphics.c",
       "function_like": false,
-      "line": 297,
+      "line": 298,
       "mapped_env": [],
       "name": "KITTY_PROBE_TIMEOUT_MS",
       "proposed_env": "DSCO_KITTY_PROBE_TIMEOUT_MS",
@@ -23420,7 +23420,7 @@
       "env_status": "proposed",
       "file": "src/pixel_tui.c",
       "function_like": false,
-      "line": 1234,
+      "line": 1237,
       "mapped_env": [],
       "name": "CANVAS_POOL_SLOTS",
       "proposed_env": "DSCO_CANVAS_POOL_SLOTS",
@@ -23432,7 +23432,7 @@
       "env_status": "proposed",
       "file": "src/pixel_tui.c",
       "function_like": false,
-      "line": 2232,
+      "line": 2235,
       "mapped_env": [],
       "name": "LIVE_OP_CARD_H",
       "proposed_env": "DSCO_LIVE_OP_CARD_H",
@@ -23444,7 +23444,7 @@
       "env_status": "proposed",
       "file": "src/pixel_tui.c",
       "function_like": false,
-      "line": 2233,
+      "line": 2236,
       "mapped_env": [],
       "name": "LIVE_OP_CARD_COMPACT_H",
       "proposed_env": "DSCO_LIVE_OP_CARD_COMPACT_H",
@@ -23456,7 +23456,7 @@
       "env_status": "proposed",
       "file": "src/pixel_tui.c",
       "function_like": false,
-      "line": 2234,
+      "line": 2237,
       "mapped_env": [],
       "name": "LIVE_OP_CARD_GAP",
       "proposed_env": "DSCO_LIVE_OP_CARD_GAP",
@@ -23468,7 +23468,7 @@
       "env_status": "proposed",
       "file": "src/pixel_tui.c",
       "function_like": false,
-      "line": 2235,
+      "line": 2238,
       "mapped_env": [],
       "name": "LIVE_OP_CARD_MAX",
       "proposed_env": "DSCO_LIVE_OP_CARD_MAX",
@@ -23480,7 +23480,7 @@
       "env_status": "proposed",
       "file": "src/pixel_tui.c",
       "function_like": false,
-      "line": 2596,
+      "line": 2599,
       "mapped_env": [],
       "name": "PIXEL_TOOL_RESULT_COMPACT_BYTES",
       "proposed_env": "DSCO_PIXEL_TOOL_RESULT_COMPACT_BYTES",
@@ -23492,7 +23492,7 @@
       "env_status": "proposed",
       "file": "src/pixel_tui.c",
       "function_like": false,
-      "line": 2597,
+      "line": 2600,
       "mapped_env": [],
       "name": "PIXEL_TOOL_RESULT_FULL_BYTES",
       "proposed_env": "DSCO_PIXEL_TOOL_RESULT_FULL_BYTES",
@@ -23504,7 +23504,7 @@
       "env_status": "proposed",
       "file": "src/pixel_tui.c",
       "function_like": false,
-      "line": 2598,
+      "line": 2601,
       "mapped_env": [],
       "name": "PIXEL_TOOL_RESULT_FULL_LINES",
       "proposed_env": "DSCO_PIXEL_TOOL_RESULT_FULL_LINES",
@@ -23516,7 +23516,7 @@
       "env_status": "none",
       "file": "src/pixel_tui.c",
       "function_like": false,
-      "line": 2900,
+      "line": 2903,
       "mapped_env": [],
       "name": "PIXEL_VISUAL_RUN_CAP",
       "proposed_env": null,
@@ -23528,7 +23528,7 @@
       "env_status": "proposed",
       "file": "src/pixel_tui.c",
       "function_like": false,
-      "line": 2901,
+      "line": 2904,
       "mapped_env": [],
       "name": "PIXEL_VISUAL_RUN_TEXT",
       "proposed_env": "DSCO_PIXEL_VISUAL_RUN_TEXT",
@@ -23540,7 +23540,7 @@
       "env_status": "proposed",
       "file": "src/pixel_tui.c",
       "function_like": false,
-      "line": 2951,
+      "line": 2954,
       "mapped_env": [],
       "name": "PIXEL_RICH_TOKEN_MIN",
       "proposed_env": "DSCO_PIXEL_RICH_TOKEN_MIN",
@@ -23552,7 +23552,7 @@
       "env_status": "proposed",
       "file": "src/pixel_tui.c",
       "function_like": false,
-      "line": 2952,
+      "line": 2955,
       "mapped_env": [],
       "name": "PIXEL_RICH_TOKEN_MAX",
       "proposed_env": "DSCO_PIXEL_RICH_TOKEN_MAX",
@@ -23564,7 +23564,7 @@
       "env_status": "proposed",
       "file": "src/pixel_tui.c",
       "function_like": false,
-      "line": 3587,
+      "line": 3590,
       "mapped_env": [],
       "name": "SESSION_TRANSCRIPT_BODY_SIZE",
       "proposed_env": "DSCO_SESSION_TRANSCRIPT_BODY_SIZE",
@@ -23576,7 +23576,7 @@
       "env_status": "proposed",
       "file": "src/pixel_tui.c",
       "function_like": false,
-      "line": 4238,
+      "line": 4241,
       "mapped_env": [],
       "name": "SESSION_INPUT_TEXT_SCALE",
       "proposed_env": "DSCO_SESSION_INPUT_TEXT_SCALE",
@@ -23588,7 +23588,7 @@
       "env_status": "none",
       "file": "src/pixel_tui.c",
       "function_like": false,
-      "line": 4443,
+      "line": 4446,
       "mapped_env": [],
       "name": "FOLLOWUP_ACTION_CAP",
       "proposed_env": null,
@@ -23600,7 +23600,7 @@
       "env_status": "proposed",
       "file": "src/pixel_tui.c",
       "function_like": false,
-      "line": 6147,
+      "line": 6152,
       "mapped_env": [],
       "name": "SESSION_DAMAGE_TILE",
       "proposed_env": "DSCO_SESSION_DAMAGE_TILE",
@@ -23612,7 +23612,7 @@
       "env_status": "proposed",
       "file": "src/pixel_tui.c",
       "function_like": false,
-      "line": 6148,
+      "line": 6153,
       "mapped_env": [],
       "name": "SESSION_DAMAGE_MAX_RECTS",
       "proposed_env": "DSCO_SESSION_DAMAGE_MAX_RECTS",
@@ -23624,7 +23624,7 @@
       "env_status": "proposed",
       "file": "src/pixel_tui.c",
       "function_like": false,
-      "line": 6150,
+      "line": 6155,
       "mapped_env": [],
       "name": "SESSION_DAMAGE_MAX_COVERAGE",
       "proposed_env": "DSCO_SESSION_DAMAGE_MAX_COVERAGE",
@@ -23636,7 +23636,7 @@
       "env_status": "proposed",
       "file": "src/pixel_tui.c",
       "function_like": false,
-      "line": 6152,
+      "line": 6157,
       "mapped_env": [],
       "name": "SESSION_PATCH_STREAK_LIMIT",
       "proposed_env": "DSCO_SESSION_PATCH_STREAK_LIMIT",
@@ -36565,7 +36565,7 @@
     },
     {
       "file": "src/kitty_graphics.c",
-      "line": 253,
+      "line": 254,
       "mapped_constants": [],
       "name": "DSCO_KITTY_GRAPHICS",
       "operation": "string",
@@ -36574,21 +36574,12 @@
     },
     {
       "file": "src/kitty_graphics.c",
-      "line": 255,
+      "line": 256,
       "mapped_constants": [],
       "name": "DSCO_KITTY_GRAPHICS",
       "operation": "getenv",
       "sensitive": false,
       "source": "env_call"
-    },
-    {
-      "file": "src/kitty_graphics.c",
-      "line": 255,
-      "mapped_constants": [],
-      "name": "DSCO_KITTY_GRAPHICS",
-      "operation": "string",
-      "sensitive": false,
-      "source": "envish_string_literal"
     },
     {
       "file": "src/kitty_graphics.c",
@@ -36601,16 +36592,7 @@
     },
     {
       "file": "src/kitty_graphics.c",
-      "line": 370,
-      "mapped_constants": [],
-      "name": "DSCO_KITTY_PROBE",
-      "operation": "string",
-      "sensitive": false,
-      "source": "envish_string_literal"
-    },
-    {
-      "file": "src/kitty_graphics.c",
-      "line": 382,
+      "line": 257,
       "mapped_constants": [],
       "name": "DSCO_KITTY_GRAPHICS",
       "operation": "string",
@@ -36619,9 +36601,45 @@
     },
     {
       "file": "src/kitty_graphics.c",
-      "line": 392,
+      "line": 385,
       "mapped_constants": [],
       "name": "DSCO_KITTY_PROBE",
+      "operation": "string",
+      "sensitive": false,
+      "source": "envish_string_literal"
+    },
+    {
+      "file": "src/kitty_graphics.c",
+      "line": 399,
+      "mapped_constants": [],
+      "name": "DSCO_KITTY_PROBE",
+      "operation": "getenv",
+      "sensitive": false,
+      "source": "env_call"
+    },
+    {
+      "file": "src/kitty_graphics.c",
+      "line": 399,
+      "mapped_constants": [],
+      "name": "DSCO_KITTY_PROBE",
+      "operation": "string",
+      "sensitive": false,
+      "source": "envish_string_literal"
+    },
+    {
+      "file": "src/kitty_graphics.c",
+      "line": 400,
+      "mapped_constants": [],
+      "name": "DSCO_KITTY_PROBE",
+      "operation": "string",
+      "sensitive": false,
+      "source": "envish_string_literal"
+    },
+    {
+      "file": "src/kitty_graphics.c",
+      "line": 407,
+      "mapped_constants": [],
+      "name": "DSCO_KITTY_GRAPHICS",
       "operation": "string",
       "sensitive": false,
       "source": "envish_string_literal"
@@ -42902,30 +42920,12 @@
     },
     {
       "file": "src/pixel_tui.c",
-      "line": 5605,
+      "line": 5608,
       "mapped_constants": [],
       "name": "DSCO_PIXEL_TUI_MOUSE",
       "operation": "getenv",
       "sensitive": false,
       "source": "env_call"
-    },
-    {
-      "file": "src/pixel_tui.c",
-      "line": 5605,
-      "mapped_constants": [],
-      "name": "DSCO_PIXEL_TUI_MOUSE",
-      "operation": "string",
-      "sensitive": false,
-      "source": "envish_string_literal"
-    },
-    {
-      "file": "src/pixel_tui.c",
-      "line": 5607,
-      "mapped_constants": [],
-      "name": "DSCO_PIXEL_TUI_MOUSE",
-      "operation": "string",
-      "sensitive": false,
-      "source": "envish_string_literal"
     },
     {
       "file": "src/pixel_tui.c",
@@ -42940,7 +42940,7 @@
       "file": "src/pixel_tui.c",
       "line": 5610,
       "mapped_constants": [],
-      "name": "DSCO_MOUSE",
+      "name": "DSCO_PIXEL_TUI_MOUSE",
       "operation": "string",
       "sensitive": false,
       "source": "envish_string_literal"
@@ -42949,6 +42949,15 @@
       "file": "src/pixel_tui.c",
       "line": 5611,
       "mapped_constants": [],
+      "name": "DSCO_PIXEL_TUI_MOUSE",
+      "operation": "string",
+      "sensitive": false,
+      "source": "envish_string_literal"
+    },
+    {
+      "file": "src/pixel_tui.c",
+      "line": 5613,
+      "mapped_constants": [],
       "name": "DSCO_MOUSE",
       "operation": "string",
       "sensitive": false,
@@ -42956,7 +42965,16 @@
     },
     {
       "file": "src/pixel_tui.c",
-      "line": 5633,
+      "line": 5614,
+      "mapped_constants": [],
+      "name": "DSCO_MOUSE",
+      "operation": "string",
+      "sensitive": false,
+      "source": "envish_string_literal"
+    },
+    {
+      "file": "src/pixel_tui.c",
+      "line": 5637,
       "mapped_constants": [],
       "name": "DSCO_PIXEL_TUI",
       "operation": "string",
@@ -42965,7 +42983,7 @@
     },
     {
       "file": "src/pixel_tui.c",
-      "line": 5635,
+      "line": 5639,
       "mapped_constants": [],
       "name": "DSCO_PIXEL_TUI",
       "operation": "getenv",
@@ -42974,7 +42992,7 @@
     },
     {
       "file": "src/pixel_tui.c",
-      "line": 5635,
+      "line": 5639,
       "mapped_constants": [],
       "name": "DSCO_PIXEL_TUI",
       "operation": "string",
@@ -42983,7 +43001,7 @@
     },
     {
       "file": "src/pixel_tui.c",
-      "line": 5636,
+      "line": 5640,
       "mapped_constants": [],
       "name": "DSCO_PIXEL_TUI",
       "operation": "string",
@@ -42992,7 +43010,7 @@
     },
     {
       "file": "src/pixel_tui.c",
-      "line": 5638,
+      "line": 5642,
       "mapped_constants": [],
       "name": "DSCO_PIXEL_TUI",
       "operation": "string",
@@ -43001,7 +43019,7 @@
     },
     {
       "file": "src/pixel_tui.c",
-      "line": 5833,
+      "line": 5838,
       "mapped_constants": [],
       "name": "DSCO_PIXEL_TUI_DPR",
       "operation": "getenv",
@@ -43010,7 +43028,7 @@
     },
     {
       "file": "src/pixel_tui.c",
-      "line": 5833,
+      "line": 5838,
       "mapped_constants": [],
       "name": "DSCO_PIXEL_TUI_DPR",
       "operation": "string",
@@ -43019,7 +43037,7 @@
     },
     {
       "file": "src/pixel_tui.c",
-      "line": 5849,
+      "line": 5854,
       "mapped_constants": [],
       "name": "DSCO_PIXEL_TUI_ZOOM",
       "operation": "getenv",
@@ -43028,7 +43046,7 @@
     },
     {
       "file": "src/pixel_tui.c",
-      "line": 5849,
+      "line": 5854,
       "mapped_constants": [],
       "name": "DSCO_PIXEL_TUI_ZOOM",
       "operation": "string",
@@ -43037,7 +43055,7 @@
     },
     {
       "file": "src/pixel_tui.c",
-      "line": 5956,
+      "line": 5961,
       "mapped_constants": [],
       "name": "DSCO_PIXEL_TUI_SESSION_SNAPSHOT",
       "operation": "getenv",
@@ -43046,7 +43064,7 @@
     },
     {
       "file": "src/pixel_tui.c",
-      "line": 5956,
+      "line": 5961,
       "mapped_constants": [],
       "name": "DSCO_PIXEL_TUI_SESSION_SNAPSHOT",
       "operation": "string",
@@ -43055,7 +43073,7 @@
     },
     {
       "file": "src/pixel_tui.c",
-      "line": 6357,
+      "line": 6362,
       "mapped_constants": [],
       "name": "DSCO_PIXEL_TUI_SESSION_SNAPSHOT",
       "operation": "getenv",
@@ -43064,7 +43082,7 @@
     },
     {
       "file": "src/pixel_tui.c",
-      "line": 6357,
+      "line": 6362,
       "mapped_constants": [],
       "name": "DSCO_PIXEL_TUI_SESSION_SNAPSHOT",
       "operation": "string",
@@ -43073,7 +43091,7 @@
     },
     {
       "file": "src/pixel_tui.c",
-      "line": 6554,
+      "line": 6559,
       "mapped_constants": [],
       "name": "DSCO_PIXEL_TUI_SESSION_SNAPSHOT",
       "operation": "getenv",
@@ -43082,7 +43100,7 @@
     },
     {
       "file": "src/pixel_tui.c",
-      "line": 6554,
+      "line": 6559,
       "mapped_constants": [],
       "name": "DSCO_PIXEL_TUI_SESSION_SNAPSHOT",
       "operation": "string",
@@ -43091,7 +43109,7 @@
     },
     {
       "file": "src/pixel_tui.c",
-      "line": 6655,
+      "line": 6660,
       "mapped_constants": [],
       "name": "DSCO_PIXEL_TUI_SESSION_SNAPSHOT",
       "operation": "getenv",
@@ -43100,7 +43118,7 @@
     },
     {
       "file": "src/pixel_tui.c",
-      "line": 6655,
+      "line": 6660,
       "mapped_constants": [],
       "name": "DSCO_PIXEL_TUI_SESSION_SNAPSHOT",
       "operation": "string",
@@ -43109,7 +43127,7 @@
     },
     {
       "file": "src/pixel_tui.c",
-      "line": 7001,
+      "line": 7006,
       "mapped_constants": [],
       "name": "DSCO_PIXEL_TUI_SESSION_SNAPSHOT",
       "operation": "getenv",
@@ -43118,7 +43136,7 @@
     },
     {
       "file": "src/pixel_tui.c",
-      "line": 7001,
+      "line": 7006,
       "mapped_constants": [],
       "name": "DSCO_PIXEL_TUI_SESSION_SNAPSHOT",
       "operation": "string",
@@ -43127,7 +43145,7 @@
     },
     {
       "file": "src/pixel_tui.c",
-      "line": 7389,
+      "line": 7394,
       "mapped_constants": [],
       "name": "DSCO_PIXEL_TUI_ANIMATIONS",
       "operation": "string",
@@ -43136,7 +43154,7 @@
     },
     {
       "file": "src/pixel_tui.c",
-      "line": 7389,
+      "line": 7394,
       "mapped_constants": [],
       "name": "DSCO_REDUCED_MOTION",
       "operation": "string",
@@ -43145,7 +43163,7 @@
     },
     {
       "file": "src/pixel_tui.c",
-      "line": 7395,
+      "line": 7400,
       "mapped_constants": [],
       "name": "DSCO_PIXEL_TUI_FPS",
       "operation": "getenv",
@@ -43154,7 +43172,7 @@
     },
     {
       "file": "src/pixel_tui.c",
-      "line": 7395,
+      "line": 7400,
       "mapped_constants": [],
       "name": "DSCO_PIXEL_TUI_FPS",
       "operation": "string",
@@ -43163,7 +43181,7 @@
     },
     {
       "file": "src/pixel_tui.c",
-      "line": 7436,
+      "line": 7441,
       "mapped_constants": [],
       "name": "DSCO_PIXEL_TUI_PATCH",
       "operation": "string",
@@ -43172,7 +43190,7 @@
     },
     {
       "file": "src/pixel_tui.c",
-      "line": 7444,
+      "line": 7449,
       "mapped_constants": [],
       "name": "DSCO_PIXEL_TUI_TOOLS",
       "operation": "getenv",
@@ -43181,7 +43199,7 @@
     },
     {
       "file": "src/pixel_tui.c",
-      "line": 7444,
+      "line": 7449,
       "mapped_constants": [],
       "name": "DSCO_PIXEL_TUI_TOOLS",
       "operation": "string",
@@ -43190,7 +43208,7 @@
     },
     {
       "file": "src/pixel_tui.c",
-      "line": 8729,
+      "line": 8734,
       "mapped_constants": [],
       "name": "DSCO_TRUST_TIER",
       "operation": "getenv",
@@ -43199,7 +43217,7 @@
     },
     {
       "file": "src/pixel_tui.c",
-      "line": 8729,
+      "line": 8734,
       "mapped_constants": [],
       "name": "DSCO_TRUST_TIER",
       "operation": "string",
@@ -43208,7 +43226,7 @@
     },
     {
       "file": "src/pixel_tui.c",
-      "line": 9011,
+      "line": 9016,
       "mapped_constants": [],
       "name": "DSCO_PLAN_VIEW",
       "operation": "getenv",
@@ -43217,7 +43235,7 @@
     },
     {
       "file": "src/pixel_tui.c",
-      "line": 9011,
+      "line": 9016,
       "mapped_constants": [],
       "name": "DSCO_PLAN_VIEW",
       "operation": "string",
@@ -43226,7 +43244,7 @@
     },
     {
       "file": "src/pixel_tui.c",
-      "line": 9041,
+      "line": 9046,
       "mapped_constants": [],
       "name": "DSCO_PIXEL_TUI_SNAPSHOT",
       "operation": "getenv",
@@ -43235,7 +43253,7 @@
     },
     {
       "file": "src/pixel_tui.c",
-      "line": 9041,
+      "line": 9046,
       "mapped_constants": [],
       "name": "DSCO_PIXEL_TUI_SNAPSHOT",
       "operation": "string",
@@ -43244,7 +43262,7 @@
     },
     {
       "file": "src/pixel_tui.c",
-      "line": 9247,
+      "line": 9252,
       "mapped_constants": [],
       "name": "DSCO_ACCOUNT_CAPSULE",
       "operation": "getenv",
@@ -43253,7 +43271,7 @@
     },
     {
       "file": "src/pixel_tui.c",
-      "line": 9247,
+      "line": 9252,
       "mapped_constants": [],
       "name": "DSCO_ACCOUNT_CAPSULE_KEY",
       "operation": "getenv",
@@ -43262,7 +43280,7 @@
     },
     {
       "file": "src/pixel_tui.c",
-      "line": 9247,
+      "line": 9252,
       "mapped_constants": [],
       "name": "DSCO_ACCOUNT_CAPSULE",
       "operation": "string",
@@ -43271,88 +43289,88 @@
     },
     {
       "file": "src/pixel_tui.c",
-      "line": 9247,
+      "line": 9252,
       "mapped_constants": [],
       "name": "DSCO_ACCOUNT_CAPSULE_KEY",
       "operation": "string",
       "sensitive": true,
-      "source": "envish_string_literal"
-    },
-    {
-      "file": "src/pixel_tui.c",
-      "line": 9278,
-      "mapped_constants": [],
-      "name": "DSCO_KITTY_SIGNATURE",
-      "operation": "getenv",
-      "sensitive": false,
-      "source": "env_call"
-    },
-    {
-      "file": "src/pixel_tui.c",
-      "line": 9278,
-      "mapped_constants": [],
-      "name": "DSCO_KITTY_SIGNATURE",
-      "operation": "string",
-      "sensitive": false,
-      "source": "envish_string_literal"
-    },
-    {
-      "file": "src/pixel_tui.c",
-      "line": 9280,
-      "mapped_constants": [],
-      "name": "DSCO_ACCOUNT_DISPLAY_NAME",
-      "operation": "getenv",
-      "sensitive": false,
-      "source": "env_call"
-    },
-    {
-      "file": "src/pixel_tui.c",
-      "line": 9280,
-      "mapped_constants": [],
-      "name": "DSCO_ACCOUNT_DISPLAY_NAME",
-      "operation": "string",
-      "sensitive": false,
-      "source": "envish_string_literal"
-    },
-    {
-      "file": "src/pixel_tui.c",
-      "line": 9281,
-      "mapped_constants": [],
-      "name": "DSCO_ACCOUNT_PROJECT_ID",
-      "operation": "getenv",
-      "sensitive": false,
-      "source": "env_call"
-    },
-    {
-      "file": "src/pixel_tui.c",
-      "line": 9281,
-      "mapped_constants": [],
-      "name": "DSCO_ACCOUNT_PROJECT_ID",
-      "operation": "string",
-      "sensitive": false,
-      "source": "envish_string_literal"
-    },
-    {
-      "file": "src/pixel_tui.c",
-      "line": 9282,
-      "mapped_constants": [],
-      "name": "DSCO_ACCOUNT_PRINCIPAL_ID",
-      "operation": "getenv",
-      "sensitive": false,
-      "source": "env_call"
-    },
-    {
-      "file": "src/pixel_tui.c",
-      "line": 9282,
-      "mapped_constants": [],
-      "name": "DSCO_ACCOUNT_PRINCIPAL_ID",
-      "operation": "string",
-      "sensitive": false,
       "source": "envish_string_literal"
     },
     {
       "file": "src/pixel_tui.c",
       "line": 9283,
+      "mapped_constants": [],
+      "name": "DSCO_KITTY_SIGNATURE",
+      "operation": "getenv",
+      "sensitive": false,
+      "source": "env_call"
+    },
+    {
+      "file": "src/pixel_tui.c",
+      "line": 9283,
+      "mapped_constants": [],
+      "name": "DSCO_KITTY_SIGNATURE",
+      "operation": "string",
+      "sensitive": false,
+      "source": "envish_string_literal"
+    },
+    {
+      "file": "src/pixel_tui.c",
+      "line": 9285,
+      "mapped_constants": [],
+      "name": "DSCO_ACCOUNT_DISPLAY_NAME",
+      "operation": "getenv",
+      "sensitive": false,
+      "source": "env_call"
+    },
+    {
+      "file": "src/pixel_tui.c",
+      "line": 9285,
+      "mapped_constants": [],
+      "name": "DSCO_ACCOUNT_DISPLAY_NAME",
+      "operation": "string",
+      "sensitive": false,
+      "source": "envish_string_literal"
+    },
+    {
+      "file": "src/pixel_tui.c",
+      "line": 9286,
+      "mapped_constants": [],
+      "name": "DSCO_ACCOUNT_PROJECT_ID",
+      "operation": "getenv",
+      "sensitive": false,
+      "source": "env_call"
+    },
+    {
+      "file": "src/pixel_tui.c",
+      "line": 9286,
+      "mapped_constants": [],
+      "name": "DSCO_ACCOUNT_PROJECT_ID",
+      "operation": "string",
+      "sensitive": false,
+      "source": "envish_string_literal"
+    },
+    {
+      "file": "src/pixel_tui.c",
+      "line": 9287,
+      "mapped_constants": [],
+      "name": "DSCO_ACCOUNT_PRINCIPAL_ID",
+      "operation": "getenv",
+      "sensitive": false,
+      "source": "env_call"
+    },
+    {
+      "file": "src/pixel_tui.c",
+      "line": 9287,
+      "mapped_constants": [],
+      "name": "DSCO_ACCOUNT_PRINCIPAL_ID",
+      "operation": "string",
+      "sensitive": false,
+      "source": "envish_string_literal"
+    },
+    {
+      "file": "src/pixel_tui.c",
+      "line": 9288,
       "mapped_constants": [],
       "name": "DSCO_ACCOUNT_SESSION_ID",
       "operation": "getenv",
@@ -43361,7 +43379,7 @@
     },
     {
       "file": "src/pixel_tui.c",
-      "line": 9283,
+      "line": 9288,
       "mapped_constants": [],
       "name": "DSCO_ACCOUNT_SESSION_ID",
       "operation": "string",
@@ -55670,7 +55688,7 @@
       "string_default": 354
     },
     "constant_count": 2359,
-    "env_occurrence_count": 2834,
+    "env_occurrence_count": 2836,
     "mapped_constant_count": 51,
     "mapped_unique_env_var_count": 45,
     "proposed_env_constant_count": 1589,

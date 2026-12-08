@@ -6,7 +6,7 @@ This manifest is generated from `git ls-files` plus the coverage generator/outpu
 
 ## Summary
 
-- Total covered files: 1794
+- Total covered files: 1795
 
 | Category | Files |
 |---|---:|
@@ -14,7 +14,7 @@ This manifest is generated from `git ls-files` plus the coverage generator/outpu
 | Repository policy and CI | 16 |
 | Documentation | 99 |
 | Runtime source and headers | 730 |
-| Tests | 427 |
+| Tests | 428 |
 | Scripts and tooling | 94 |
 | Generated data assets | 5 |
 | Provider metadata | 17 |
@@ -1101,6 +1101,7 @@ This manifest is generated from `git ls-files` plus the coverage generator/outpu
 - `tests/test_kitty_graphics.c`
 - `tests/test_kitty_lab.c`
 - `tests/test_kitty_patch_live.c`
+- `tests/test_kitty_probe_pty.py`
 - `tests/test_kitty_remote_transport.c`
 - `tests/test_learned_cost.c`
 - `tests/test_lingo.py`
