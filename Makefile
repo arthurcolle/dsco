@@ -1592,7 +1592,7 @@ format:
 format-check:
 	./scripts/clang_format_check.sh
 
-clang-tidy:
+clang-tidy: $(GENERATED_REGISTRY) include/embedded_key.gen.h
 	@if ! command -v clang-tidy >/dev/null 2>&1; then \
 		echo "clang-tidy not found" >&2; \
 		exit 1; \

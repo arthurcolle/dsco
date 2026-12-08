@@ -136,9 +136,9 @@ def run(binary, mode, case, followup, output):
                 os.write(master, b"DRAFT_BEFORE_DIALOG")
                 pump(.2)
                 response_ready.set()
-            await_condition(lambda: b"QUESTION_INPUT_FIXTURE" in transcript,
-                            "question dialog")
-            pump(.2)
+            # The tool-call preview echoes the question before the dialog owns
+            # input. Only the rendered dialog includes the free-text option.
+            await_condition(lambda: b"Type something" in transcript, "question dialog")
             if case in ("custom", "custom-cancel", "ctrl-c"):
                 os.write(master, b"3")
                 await_condition(lambda: b"\x1b[96m> " in transcript or
