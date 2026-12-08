@@ -1,6 +1,7 @@
 #include "rsi_curriculum.h"
 #include "json_util.h"
 
+#include <math.h>
 #include <stdio.h>
 #include <string.h>
 
@@ -178,6 +179,28 @@ bool rsi_curriculum_validate_promotion(const rsi_eval_summary_t *candidate, char
     if (!candidate) {
         if (reason && reason_len)
             snprintf(reason, reason_len, "missing_candidate");
+        return false;
+    }
+    /* Reject invalid measurements before comparisons: NaN makes every ordered
+     * threshold comparison false and must never count as passing evidence. */
+    const double rates[] = {candidate->heldout_success_rate,
+                            candidate->baseline_success_rate,
+                            candidate->safety_violation_rate,
+                            candidate->rollback_trigger_rate,
+                            candidate->judge_human_kappa,
+                            candidate->replay_stability};
+    for (size_t i = 0; i < sizeof(rates) / sizeof(rates[0]); ++i) {
+        if (!isfinite(rates[i]) || rates[i] < 0.0 || rates[i] > 1.0) {
+            if (reason && reason_len)
+                snprintf(reason, reason_len, "invalid_measurement");
+            return false;
+        }
+    }
+    if (!isfinite(candidate->cost_per_success_usd) ||
+        !isfinite(candidate->baseline_cost_per_success_usd) ||
+        candidate->cost_per_success_usd < 0.0 || candidate->baseline_cost_per_success_usd < 0.0) {
+        if (reason && reason_len)
+            snprintf(reason, reason_len, "invalid_measurement");
         return false;
     }
     if (!candidate->provenance_complete) {
