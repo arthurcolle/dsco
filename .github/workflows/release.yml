@@ -113,6 +113,10 @@ jobs:
             triple: linux-x64
             arch: x86-64
             cc: gcc
+          - runner: ubuntu-24.04-arm
+            triple: linux-arm64
+            arch: arm64
+            cc: gcc
     env:
       CC: ${{ matrix.cc }}
       DSCO_ARCH: ${{ matrix.arch }}
@@ -189,6 +193,17 @@ jobs:
           path: dist/dsco-${{ needs.validate-release.outputs.version }}.tar.gz*
           if-no-files-found: error
 
+      - name: Package Windows setup
+        run: |
+          zip -j dist/dsco-windows-setup.zip packaging/windows/{Install-DSCO.cmd,install.ps1,install-wsl.sh,README.md}
+          sha256sum dist/dsco-windows-setup.zip > dist/dsco-windows-setup.zip.sha256
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dsco-windows-setup
+          path: dist/dsco-windows-setup.zip*
+          if-no-files-found: error
+
   build-cosmopolitan:
     name: build portable APE
     needs: validate-release
@@ -261,6 +276,8 @@ jobs:
             "dsco-darwin-arm64.tar.gz"
             "dsco-darwin-x64.tar.gz"
             "dsco-linux-x64.tar.gz"
+            "dsco-linux-arm64.tar.gz"
+            "dsco-windows-setup.zip"
             "dsco-${{ needs.validate-release.outputs.version }}.tar.gz"
             "dsco.distributed.systems"
           )
@@ -277,6 +294,7 @@ jobs:
         with:
           subject-path: |
             dist/*.tar.gz
+            dist/dsco-windows-setup.zip
             dist/dsco.distributed.systems
             dist/*.sha256
 
@@ -288,6 +306,7 @@ jobs:
           body_path: /tmp/release_notes.md
           files: |
             dist/*.tar.gz
+            dist/dsco-windows-setup.zip
             dist/dsco.distributed.systems
             dist/*.sha256
           draft: false

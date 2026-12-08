@@ -1,0 +1,67 @@
+name: Windows setup
+on:
+  pull_request:
+    paths:
+      - 'packaging/windows/**'
+      - '.github/workflows/windows-setup.yml'
+      - '.github/workflows/release.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  install:
+    runs-on: windows-2025
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: Vampire/setup-wsl@887f39deb6c0976365e546926fe66f41b77d65ff # v6
+        with:
+          distribution: Ubuntu-24.04
+          wsl-version: '2'
+      - name: Install and update from a Windows path with spaces
+        shell: powershell
+        run: |
+          $dir = Join-Path $env:RUNNER_TEMP 'DSCO Windows Setup'
+          Copy-Item packaging/windows $dir -Recurse
+          1..2 | ForEach-Object { & "$dir/install.ps1" -Release v1.1.0 }
+      - name: Exercise the installed shortcut command and governed CLI
+        shell: powershell
+        run: |
+          $file = Join-Path $env:LOCALAPPDATA 'Microsoft\Windows Terminal\Fragments\DSCO\dsco.json'
+          $terminalProfile = (Get-Content -Raw $file | ConvertFrom-Json).profiles[0]
+          $link = (New-Object -ComObject WScript.Shell).CreateShortcut(
+              (Join-Path ([Environment]::GetFolderPath('Programs')) 'DSCO.lnk'))
+          if ($terminalProfile.name -ne 'DSCO' -or $terminalProfile.commandline -ne "wsl.exe $($link.Arguments)") {
+              throw 'Start and Terminal entries must select the same installed runtime'
+          }
+          $arguments = $link.Arguments.Split(' ')
+          $arguments[-1] = '--version'
+          $version = & $link.TargetPath @arguments
+          if ($LASTEXITCODE -ne 0 -or "$version" -notmatch '1\.1\.0') { throw "Version check failed: $version" }
+          wsl.exe -d Ubuntu-24.04 --cd '~' --exec ./.local/bin/dsco --tool-exec cwd '{}'
+          if ($LASTEXITCODE -ne 0) { throw 'Installed tool call failed' }
+      - name: Confirm a corrupt update preserves the working executable
+        shell: wsl-bash {0}
+        run: |
+          set -euo pipefail
+          before=$(sha256sum "$HOME/.local/bin/dsco")
+          scratch=$(mktemp -d)
+          trap 'rm -rf "$scratch"' EXIT
+          cat > "$scratch/curl" <<'SH'
+          #!/bin/bash
+          if [[ ${*} == *'.sha256 '* ]]; then
+            printf '%064d  dist/dsco-linux-x64.tar.gz\n' 0 > "${!#}"
+          else
+            printf 'corrupt archive' > "${!#}"
+          fi
+          SH
+          chmod +x "$scratch/curl"
+          if PATH="$scratch:$PATH" bash packaging/windows/install-wsl.sh v1.1.0 > "$scratch/result" 2>&1; then
+            echo 'Unexpected successful update' >&2
+            exit 1
+          fi
+          grep -F 'Checksum mismatch' "$scratch/result"
+          test "$before" = "$(sha256sum "$HOME/.local/bin/dsco")"
+          "$HOME/.local/bin/dsco" --version
