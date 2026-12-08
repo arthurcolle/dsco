@@ -6,13 +6,13 @@ The [release desk](../../examples/lingo/release-desk.lingo) applies this to a co
 
 ## Run the complete local proof
 
-From the DSCO CLI checkout:
+The complete proof requires the release integration workspace; the standalone CLI checkout does not ship its verifier, worker, or retained reports. From that workspace:
 
 ```sh
 python3 scripts/verify_lingo_release.py --binary ./dsco --report-dir reports/lingo-release-20260910
 ```
 
-The [verifier](../../scripts/verify_lingo_release.py) creates an actual Autobot app, persistent tool/execution registries, an MCP worker and a native GraphSub engine on unused loopback ports with fresh local storage. Autobot authentication stays enabled with generated credentials. It registers the worker in Autobot's persistent tool store; no execution route or result is replaced with a fixture. Child environments omit provider keys. The workflow does not run inference or deploy anything.
+The release verifier creates an actual Autobot app, persistent tool/execution registries, an MCP worker and a native GraphSub engine on unused loopback ports with fresh local storage. Autobot authentication stays enabled with generated credentials. It registers the worker in Autobot's persistent tool store; no execution route or result is replaced with a fixture. Child environments omit provider keys. The workflow does not run inference or deploy anything.
 
 The retained reports include the composition receipt, exact source/binary digests, original and refreshed evidence, GraphSub artifact address, reconstructed world, idempotent replay, key reconciliation, and policy comparisons. It restarts Autobot before reconciling the original execution and kills/restarts GraphSub before reopening the exact release artifact. The verifier then shuts down its owned services. Its final local session remains directly usable without them:
 
@@ -38,7 +38,7 @@ Historical evidence yields `HOLD_STALE` when its recorded binary or source hashe
 
 ## The actual work
 
-The [worker](../../scripts/lingo_release_worker.py) exposes three bounded MCP tools. Workspace roots, executable paths, commands and output directories belong to its host configuration; workflow inputs cannot replace them.
+The release worker exposes three bounded MCP tools. Workspace roots, executable paths, commands and output directories belong to its host configuration; workflow inputs cannot replace them.
 
 | Stage | Work and retained evidence |
 | --- | --- |

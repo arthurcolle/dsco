@@ -16,7 +16,7 @@ The defaults use this checkout's parent workspace and its collector. To run from
 
 The desk initially ranks scopes with conflicts first, then the largest changed-source-path count. It excludes scopes with no reported work and requires usable observations before selecting a scope. Counts guide inspection priority; they are not test results or measures of code quality. The queue includes a suggested next action, such as inspecting conflicts.
 
-Try these commands at `lingo> `:
+Try these commands at `lingo>`:
 
 ```text
 why

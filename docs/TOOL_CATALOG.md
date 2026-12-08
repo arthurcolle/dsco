@@ -3,8 +3,8 @@
 This catalog is generated from the static `src/tools.c` built-in tool registry.
 
 - Source: `src/tools.c`
-- Total built-in tools: 323
-- Core tools: 69
+- Total built-in tools: 324
+- Core tools: 70
 - Read-only tools: 175
 - Concurrent tools: 180
 - Interactive tools: 1
@@ -31,6 +31,7 @@ Flags:
 | <code>agentic_commerce</code> |  | yes | yes |  | Agentic commerce protocol registry: list/status/coverage/plan for ACP, UCP, AP2, x402, Stripe MPP/SPT, Visa, Mastercard, and clearing watchlist protocols. |
 | <code>alpha_vantage</code> |  | yes | yes |  | Alpha Vantage financial data API. Supports 100+ functions: time series (TIME_SERIES_DAILY, TIME_SERIES_INTRADAY), technical indicators (SMA, EMA, RSI, MACD, BBANDS, STOCH, ADX, CCI, OBV, ATR, VWAP), fundamentals (OVERVIEW, INCOME_STATEMENT, BALANCE_SHEET, EARNINGS), macro (CPI, REAL_GDP, UNEMPLOYMENT, TREASURY_YIELD), commodities (WTI, BRENT, NATURAL_GAS, GOLD_SILVER_SPOT), forex (CURRENCY_EXCHANGE_RATE, FX_DAILY), crypto (DIGITAL_CURRENCY_DAILY), options (REALTIME_OPTIONS), news (NEWS_SENTIMENT). |
 | <code>api_outline</code> |  | yes | yes |  | Public API of a file from the AST: non-static function signatures, structs, typedefs, defines. Faster than reading the whole file. |
+| <code>app_control</code> | yes |  |  |  |  |
 | <code>append_file</code> |  |  |  |  | Append content, fsync it, and verify appended bytes on disk. |
 | <code>apply_patch</code> |  |  |  |  | Apply a unified diff atomically across one or more files. Each hunk is matched by its context; if any hunk's context has drifted, NOTHING is written and the failing hunk is named. Safer than edit_file for multi-edit changes. Provide a standard `diff -u` patch with --- / +++ / @@ headers. |
 | <code>archive</code> |  |  |  |  | Create, list, or extract tar.gz archives with quoted archive/destination paths and a constrained files list for create. |
@@ -67,7 +68,7 @@ Flags:
 | <code>code_read</code> | yes | yes | yes |  | Read bounded UTF-8 source with exact line anchors and whole-file SHA256. Use the returned hash and anchors with code_edit; line text retains exact newline bytes. Rejects binary files, symlinks, hard links and files over 4 MiB. |
 | <code>code_search</code> |  | yes | yes |  | Search codebase by symbol or pattern. |
 | <code>compile</code> |  |  |  |  | Compile source code. |
-| <code>computer</code> |  |  |  |  | Control the local desktop like a human: screenshot, mouse_move, left_click, right_click, middle_click, double_click, triple_click, left_click_drag, key (combos like cmd+a), type, scroll, cursor_position, wait. Coordinates are display points [x,y]; a fresh screenshot is attached after each action so you can see the result. |
+| <code>computer</code> |  |  |  |  | Drives the user's real pointer and keyboard; prefer app_control, which operates a target app in the background without taking over the cursor or focus. Control the local desktop like a human: screenshot, mouse_move, left_click, right_click, middle_click, double_click, triple_click, left_click_drag, key (combos like cmd+a), type, scroll, cursor_position, wait, zoom. Coordinates are pixels [x,y] in the attached screenshot (scaled to the display automatically, including high-resolution displays); a fresh screenshot is attached after each action so you can see the result. zoom returns a native-resolution crop of region [x1,y1,x2,y2] for reading small UI. |
 | <code>ConstructColorSample</code> | yes | yes |  |  | Sample deterministic named colors or export dynamic highlight colors for the entire live MetaConstruct stack. Use action=sample with name/kind/state/weight for one named color, or action=palette to return colors for loop constructs, effects, signals, graph nodes/edges, dyads, MapReduce jobs, SRM records, measurements, operations, refinements, and schema rewrites. Returns RGB, hex, ansi256, and optional ANSI escapes. |
 | <code>context_compact</code> | yes |  |  |  | Archive eligible old assistant responses and completed tool exchanges until no further reduction, with verified full-fidelity storage and context_recall keys. Aggressive mode includes smaller candidates and shorter previews. Retains user instructions, recent messages and pending or unsupported blocks. Archive denial/failure retains unarchived evidence; no lossy fallback or model summary call. |
 | <code>context_control</code> | yes |  |  |  | Inspect and manage live session context. Mutate plain-text transcript messages or set/clear a session-local system directive overlay; tool protocol messages and higher-authority instructions are protected. |
