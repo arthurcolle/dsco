@@ -68,6 +68,11 @@ def main() -> int:
                 env.pop(key, None)
         env.update(
             {
+                "HOME": str(root),
+                "DSCO_ENV_FILE": os.devnull,
+                # A detached catalog refresher can outlive the MCP process
+                # and write into a case HOME during TemporaryDirectory cleanup.
+                "DSCO_PRICING_OFFLINE": "1",
                 "DSCO_CHRONICLE_DIR": str(chronicle),
                 "DSCO_RUNS_DIR": str(runs),
                 "DSCO_GOV_MODEL": "standard",
