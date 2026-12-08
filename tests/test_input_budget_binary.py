@@ -143,6 +143,8 @@ def run_case(binary, native, case, evidence):
                                 cwd=tmp, env=env, stdin=slave, stdout=slave, stderr=slave,
                                 start_new_session=True)
         os.close(slave)
+        os.set_blocking(master, False)
+        pending = bytearray()
         text_filter, transcript, raw_tail = TerminalText(), bytearray(), bytearray()
         started = time.monotonic()
         ready_at = rejection_at = clear_at = finished_at = response_received_at = None
@@ -167,9 +169,16 @@ def run_case(binary, native, case, evidence):
                     # A paste keeps the Unicode rejection fixture within the
                     # real composer cap without repainting once per byte.
                     payload = b"\x1b[200~" + initial.encode() + b"\x1b[201~\r"
-                    for offset in range(0, len(payload), 4096):
-                        os.write(master, payload[offset:offset + 4096])
+                    pending.extend(payload)
                     sent = True
+                # Keep draining output while the child consumes the large paste.
+                # Blocking here deadlocks if its native frame fills the PTY.
+                if pending:
+                    try:
+                        written = os.write(master, pending[:4096])
+                    except BlockingIOError:
+                        written = 0
+                    del pending[:written]
                 events = budget_events(root)
                 rejected = any(not event["admitted"] for event in events)
                 if rejected:

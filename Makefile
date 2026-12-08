@@ -8,7 +8,8 @@ UNAME_S := $(shell uname -s)
 UNAME_M := $(shell uname -m)
 CC_IS_CLANG := $(shell $(CC) --version 2>/dev/null | grep -qi clang && echo yes)
 ifeq ($(CC_IS_CLANG),yes)
-C2Y_WARNING_FLAGS := -Wno-deprecated-octal-literals
+# Older Apple Clang accepts -std=c2y but not this diagnostic group.
+C2Y_WARNING_FLAGS := $(shell $(CC) -Werror=unknown-warning-option -Wdeprecated-octal-literals -x c -fsyntax-only /dev/null >/dev/null 2>&1 && echo -Wno-deprecated-octal-literals)
 endif
 
 # Directories
@@ -1194,6 +1195,9 @@ test_runner_ubsan: $(UBSAN_TEST_OBJS) $(GSL_UBSAN_TEST_OBJS)
 test_runner_asan_ubsan: $(ASAN_UBSAN_TEST_OBJS) $(GSL_ASAN_UBSAN_TEST_OBJS)
 	$(CC) $(ASAN_UBSAN_CFLAGS) -o $@ $^ $(LDFLAGS) $(ASAN_UBSAN_LDFLAGS) $(LDLIBS)
 
+# The instrumented unit runners also fork/exec ./dsco for worker integration tests.
+asan-test leak-test ubsan-test asan-ubsan-test tsan-test: $(TARGET)
+
 asan-test: test_runner_asan
 	ASAN_OPTIONS='$(ASAN_RUNTIME_OPTIONS):halt_on_error=1:abort_on_error=1' ./test_runner_asan
 
@@ -1592,7 +1596,7 @@ format:
 format-check:
 	./scripts/clang_format_check.sh
 
-clang-tidy:
+clang-tidy: $(GENERATED_REGISTRY) include/embedded_key.gen.h
 	@if ! command -v clang-tidy >/dev/null 2>&1; then \
 		echo "clang-tidy not found" >&2; \
 		exit 1; \

@@ -1043,6 +1043,9 @@ static size_t utf8_char_bytes(const char *s) {
     return 1;
 }
 
+/* The fallback bitmap renderer advances one 5-dot cell plus spacing per byte. */
+enum { BITMAP_ADVANCE = 6 };
+
 static int draw_text(px_canvas_t *c, int x, int y, int scale, const char *text, px_color_t color,
                      double alpha, int max_width) {
     int origin = x;
@@ -1067,7 +1070,7 @@ static int draw_text(px_canvas_t *c, int x, int y, int scale, const char *text, 
                     fill_rect(c, x + gx * scale, y + gy * scale, scale, scale, color, alpha);
             }
         }
-        x += 6 * scale;
+        x += BITMAP_ADVANCE * scale;
     }
     return x - origin;
 }
@@ -3262,7 +3265,7 @@ static int rich_span_width(rich_style_t style, int level, const char *text, size
             measured = font_compat_measure_utf8_styled(span, rich_style_size(style, level), bold, italic);
         else
             measured = font_compat_measure_prose_utf8(span, rich_style_size(style, level), bold, italic);
-        width += measured > 0 ? measured : utf8_glyph_count(span, take) * 8;
+        width += measured >= 0 ? measured : (int)take * BITMAP_ADVANCE;
         text += take;
         bytes -= take;
     }
@@ -3620,7 +3623,7 @@ static int measure_rich_run(const pixel_visual_run_t *run, bool monospace) {
                     : (monospace || rich_style_is_code(run->style)
                           ? font_compat_measure_utf8_styled(run->text, (monospace ? SESSION_TRANSCRIPT_BODY_SIZE : rich_style_size(run->style, run->level)), bold, italic)
                           : font_compat_measure_prose_utf8(run->text, (monospace ? SESSION_TRANSCRIPT_BODY_SIZE : rich_style_size(run->style, run->level)), bold, italic));
-    return width > 0 ? width : (int)strlen(run->text) * 7;
+    return width >= 0 ? width : (int)strlen(run->text) * BITMAP_ADVANCE;
 }
 
 /* Transcript text selection: our own control over the pixel transcript.

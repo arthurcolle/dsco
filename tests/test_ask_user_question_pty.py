@@ -136,9 +136,9 @@ def run(binary, mode, case, followup, output):
                 os.write(master, b"DRAFT_BEFORE_DIALOG")
                 pump(.2)
                 response_ready.set()
-            await_condition(lambda: b"QUESTION_INPUT_FIXTURE" in transcript,
-                            "question dialog")
-            pump(.2)
+            # The tool-call preview echoes the question before the dialog owns
+            # input. Only the rendered dialog includes the free-text option.
+            await_condition(lambda: b"Type something" in transcript, "question dialog")
             if case in ("custom", "custom-cancel", "ctrl-c"):
                 os.write(master, b"3")
                 await_condition(lambda: b"\x1b[96m> " in transcript or
@@ -172,12 +172,20 @@ def run(binary, mode, case, followup, output):
             if case == "batch":
                 assert any("BATCH_READ_OK" in item["output"] for item in tools), tools
             pump(.3)
+            # With concurrent follow-up input disabled, each completed turn
+            # starts a fresh composer. Record a cursor before submitting so
+            # readiness from the previous turn cannot satisfy the quit wait.
+            recovery_start = len(transcript)
             os.write(master, b"-ok\r" if case == "draft" else
                      b"After the dialog, reply briefly.\r")
             await_condition(lambda: len(requests) >= 3, "composer did not recover")
             if case == "draft":
                 assert "DRAFT_BEFORE_DIALOG-ok" in json.dumps(requests[2]), "draft lost"
-            pump(.3)
+            if not followup:
+                await_condition(lambda: transcript.find(b"\x1b[?2004h", recovery_start) >= 0,
+                                "composer not ready for /quit")
+            else:
+                pump(.3)
             os.write(master, b"/quit\r")
             until = time.monotonic() + 5
             while process.poll() is None and time.monotonic() < until:

@@ -29,7 +29,8 @@ jobs:
   build-test:
     name: build-test (${{ matrix.label }})
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 40
+    # Intel Homebrew sometimes builds dependencies from source before our build starts.
+    timeout-minutes: ${{ matrix.os == 'macos-15-intel' && 65 || 40 }}
     strategy:
       fail-fast: false
       matrix:

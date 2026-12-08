@@ -9408,6 +9408,8 @@ static void test_output_guard_init_reset(void) {
     ASSERT(ok == true || ok == false, "returns bool");
     /* Reset should not crash */
     output_guard_reset();
+    /* Restore the runner's streams before later cases print their diagnostics. */
+    output_guard_shutdown();
     PASS();
 }
 
