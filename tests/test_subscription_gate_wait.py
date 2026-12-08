@@ -44,10 +44,18 @@ int main(int argc,char **argv) {
         assert(sigaction(SIGALRM,&action,NULL)==0);
         ualarm(!strcmp(mode,"latecancel")?1500000:150000,0);
     }
-    if (!strcmp(mode,"failopen")) { struct rlimit limit={0,0}; assert(setrlimit(RLIMIT_NOFILE,&limit)==0); }
+    struct rlimit saved_limit;
+    int exhaust_fds=!strcmp(mode,"failopen");
+    if (exhaust_fds) {
+        assert(getrlimit(RLIMIT_NOFILE,&saved_limit)==0);
+        struct rlimit limit=saved_limit;
+        limit.rlim_cur=0; /* Leave the hard limit intact so exit-time leak checks can run. */
+        assert(setrlimit(RLIMIT_NOFILE,&limit)==0);
+    }
     subscription_gate_t gate={.fd=-1}; long waited=-1;
     double started=ms(); int ok=subscription_gate_acquire(&gate,scope,&interrupted,&waited);
     int reason=errno; double acquired=ms(); int held=gate.held, acquired_fd=gate.fd;
+    if (exhaust_fds) assert(setrlimit(RLIMIT_NOFILE,&saved_limit)==0);
     if (!strcmp(mode,"holder")) {
         assert(ok && held);
         printf("{\"ready\":true,\"acquired_ms\":%.6f}\n",acquired); fflush(stdout);
