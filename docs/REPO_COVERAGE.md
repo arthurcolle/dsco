@@ -6,15 +6,15 @@ This manifest is generated from `git ls-files` plus the coverage generator/outpu
 
 ## Summary
 
-- Total covered files: 1795
+- Total covered files: 1798
 
 | Category | Files |
 |---|---:|
 | Root project files | 25 |
 | Repository policy and CI | 16 |
 | Documentation | 101 |
-| Runtime source and headers | 730 |
-| Tests | 428 |
+| Runtime source and headers | 732 |
+| Tests | 429 |
 | Scripts and tooling | 94 |
 | Generated data assets | 5 |
 | Provider metadata | 17 |
@@ -227,6 +227,7 @@ This manifest is generated from `git ls-files` plus the coverage generator/outpu
 - `include/capsule.h`
 - `include/chimera_scale.h`
 - `include/chronicle.h`
+- `include/claude_compat.h`
 - `include/claude_models.h`
 - `include/cloud_runtime.h`
 - `include/cluster.h`
@@ -590,6 +591,7 @@ This manifest is generated from `git ls-files` plus the coverage generator/outpu
 - `src/capsule.c`
 - `src/chimera_scale.c`
 - `src/chronicle.c`
+- `src/claude_compat.c`
 - `src/cloud_runtime.c`
 - `src/cluster.c`
 - `src/code_edit.c`
@@ -1009,6 +1011,7 @@ This manifest is generated from `git ls-files` plus the coverage generator/outpu
 - `tests/test_check_mcp_readiness.py`
 - `tests/test_chronicle_corpus.py`
 - `tests/test_chronicle_headless_binary.py`
+- `tests/test_claude_compat.py`
 - `tests/test_cli_global_flags.sh`
 - `tests/test_cloud_build_factory.py`
 - `tests/test_cloud_runtime_ceilings.c`
