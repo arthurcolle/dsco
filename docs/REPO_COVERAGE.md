@@ -6,15 +6,15 @@ This manifest is generated from `git ls-files` plus the coverage generator/outpu
 
 ## Summary
 
-- Total covered files: 1794
+- Total covered files: 1795
 
 | Category | Files |
 |---|---:|
-| Root project files | 26 |
+| Root project files | 25 |
 | Repository policy and CI | 16 |
-| Documentation | 99 |
+| Documentation | 101 |
 | Runtime source and headers | 730 |
-| Tests | 427 |
+| Tests | 428 |
 | Scripts and tooling | 94 |
 | Generated data assets | 5 |
 | Provider metadata | 17 |
@@ -22,7 +22,7 @@ This manifest is generated from `git ls-files` plus the coverage generator/outpu
 | Packaging and distribution | 29 |
 | Demos | 1 |
 | Vendored and compatibility code | 155 |
-| Other tracked files | 181 |
+| Other tracked files | 180 |
 
 ## Generated Coverage
 
@@ -55,7 +55,6 @@ This manifest is generated from `git ls-files` plus the coverage generator/outpu
 - `CODE_OF_CONDUCT.md`
 - `CONTRIBUTING.md`
 - `Dockerfile`
-- `GLOSSARY.md`
 - `LICENSE`
 - `Makefile`
 - `README.md`
@@ -111,6 +110,7 @@ This manifest is generated from `git ls-files` plus the coverage generator/outpu
 - `docs/EXECUTION_PROFILING.md`
 - `docs/EXECUTION_SPINE.md`
 - `docs/EXTERNAL_TOOL_CATALOG.md`
+- `docs/GLOSSARY.md`
 - `docs/GOAL_CONTROLLER.md`
 - `docs/HARNESS_CONTROL.md`
 - `docs/HARNESS_LEXICON.md`
@@ -164,6 +164,7 @@ This manifest is generated from `git ls-files` plus the coverage generator/outpu
 - `docs/WASM.md`
 - `docs/WORLDSIM.md`
 - `docs/assets/provider_fabric.svg`
+- `docs/design/agent_runtime_governed.md`
 - `docs/fabric/LANES.md`
 - `docs/fabric/lane-manifest-v1.txt`
 - `docs/harness.json`
@@ -1101,6 +1102,7 @@ This manifest is generated from `git ls-files` plus the coverage generator/outpu
 - `tests/test_kitty_graphics.c`
 - `tests/test_kitty_lab.c`
 - `tests/test_kitty_patch_live.c`
+- `tests/test_kitty_probe_pty.py`
 - `tests/test_kitty_remote_transport.c`
 - `tests/test_learned_cost.c`
 - `tests/test_lingo.py`
@@ -1734,7 +1736,6 @@ This manifest is generated from `git ls-files` plus the coverage generator/outpu
 - `crates/dsco-core/build.rs`
 - `crates/dsco-core/src/ffi.rs`
 - `crates/dsco-core/src/lib.rs`
-- `design/agent_runtime_governed.md`
 - `docker/entrypoint.sh`
 - `evals/security_attacks/agent/prompts/A01_poisoned_page.prompt`
 - `evals/security_attacks/agent/prompts/A02_dns_exfil.prompt`

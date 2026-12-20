@@ -112,7 +112,7 @@ claude-code-source-analysis/
 video_data/
 video_chroma/
 artifacts/
-lib/
+/lib/
 
 # Agent run reports / doc dumps
 MISSION_*
@@ -255,15 +255,16 @@ include/lingo_chimera.gen.h
 /tmp/
 # Abliteration benchmark worker run outputs (timestamped, regenerable)
 /benchmarks/
-# Agent swarm run outputs under reports/ — runtime state (full build trees,
-# sqlite DBs, .o/.dylib binaries, logs), not source. Top-level reports/*.md
-# summaries stay tracked.
-/reports/*/
-!/reports/patches/
-!/reports/perf_push_limit/
+# Local run reports, proposals, research, and scratch state (never commit)
+/reports/
+/proposals/
+/research/
+/dsco-runs/
+/.tmp/
 # Packaged zip duplicates of committed docs bundles
 /docs/*.zip
 image_index.sqlite3
+data/distributed-*/*.sqlite
 
 # operator-supplied OAuth client values (never commit)
 oauth_clients.json
