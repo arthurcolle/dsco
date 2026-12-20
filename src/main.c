@@ -127,6 +127,7 @@ int dsco_skills_cli(int argc, char **argv);
 #include "local_llm.h"
 #include "structured_process.h"
 #include "command_plane.h"
+#include "claude_compat.h"
 #include "gov_experiment.h"
 #include <stdio.h>
 #include <stdlib.h>
@@ -4798,6 +4799,8 @@ static int oneshot_mcp_attach(void) {
 int main(int argc, char **argv) {
     if (argc == 3 && strcmp(argv[1], "--shell-job-supervisor") == 0)
         return shell_jobs_supervise(argv[2]);
+    if (!claude_compat_consume_argv(&argc, argv))
+        return 2;
     /* An opt-in fictional terminal, before credentials, Chronicle, supervision,
      * native windows, and model/tool initialization. It has no host shell. */
     if (argc > 1 && strcmp(argv[1], "--worldsim") == 0) {
@@ -6820,7 +6823,7 @@ native_path:
                 (getenv("DSCO_VERIFY_COMMAND") && getenv("DSCO_VERIFY_COMMAND")[0]));
         if (oneshot_direct_candidate && oneshot_session.tool_choice[0] == '\0' &&
             !goal_is_active(&oneshot_session) && !oneshot_guard.assurance.required &&
-            !oneshot_guard.forced)
+            !oneshot_guard.forced && !claude_compat_active())
             oneshot_session.direct_answer_mode = true;
 
         /* Direct answers keep the small built-in registry for defensive
@@ -6836,6 +6839,7 @@ native_path:
         md_init(&s_oneshot_md, stdout);
         if (!oneshot_session.direct_answer_mode)
             (void)oneshot_mcp_attach();
+        claude_compat_on_session_start(oneshot_prompt);
         tools_loop_control_reset();
         /* Headless goals continue until verified completion, an explicit
          * operator limit, interruption, or a real execution failure. */
@@ -7179,6 +7183,8 @@ native_path:
                 &oneshot_guard, &sr.parsed, guard_repair, sizeof(guard_repair));
             bool held_output = s_oneshot_hold_text;
             s_oneshot_hold_text = false;
+        if (claude_compat_active())
+            claude_compat_fire_stop();
             if (guard_decision != TOOL_ASSURANCE_ACCEPT) {
                 md_reset(&s_oneshot_md);
                 baseline_log("agent", guard_decision == TOOL_ASSURANCE_RETRY
@@ -7196,6 +7202,24 @@ native_path:
                 continue;
             }
             conv_add_assistant_raw(&conv, &sr.parsed);
+            if (claude_compat_active()) {
+                const char *cc_txt = NULL;
+                for (int bi = 0; bi < sr.parsed.count; bi++) {
+                    if (sr.parsed.blocks[bi].type &&
+                        strcmp(sr.parsed.blocks[bi].type, "text") == 0 &&
+                        sr.parsed.blocks[bi].text && sr.parsed.blocks[bi].text[0]) {
+                        cc_txt = sr.parsed.blocks[bi].text;
+                        break;
+                    }
+                }
+                claude_compat_record_assistant_usage(
+                    oneshot_session.model,
+                    sr.usage.input_tokens,
+                    sr.usage.cache_creation_input_tokens,
+                    sr.usage.cache_read_input_tokens,
+                    sr.usage.output_tokens,
+                    cc_txt);
+            }
 
             bool has_tool_use = false;
             for (int i = 0; i < sr.parsed.count; i++) {
@@ -7349,6 +7373,8 @@ native_path:
             if (done) { oneshot_completed = true; break; }
         }
         s_oneshot_hold_text = false;
+        if (claude_compat_active())
+            claude_compat_fire_stop();
         if (!oneshot_completed && !oneshot_had_error) {
             fprintf(stderr, "error: headless run incomplete (interrupted or hard turn ceiling reached)\n");
             oneshot_had_error = true;

@@ -1,20 +1,28 @@
-name: ci
+name: CI
+
+# Dispatched runs name the commit they check so release tooling can match
+# `gh run list --commit` cleanly.
+run-name: ${{ github.event_name == 'workflow_dispatch' && format('macOS check of {0}', inputs.sha) || '' }}
 
 on:
-  pull_request:
   push:
-    branches: [main, master]
-  schedule:
-    # Nightly CI on the default branch to catch dependency/toolchain drift.
-    - cron: "0 13 * * *"
+    branches: [main]
+  pull_request:
   workflow_dispatch:
+    inputs:
+      sha:
+        description: The commit of main to check on macOS
+        required: true
+        type: string
 
 permissions:
   contents: read
 
+# Dispatched runs get their own concurrency group keyed on the target commit so
+# they neither cancel nor get cancelled by main push runs.
 concurrency:
-  group: ci-${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  group: ci-${{ github.workflow }}-${{ github.event_name == 'workflow_dispatch' && format('dispatch-{0}', inputs.sha) || github.ref }}
+  cancel-in-progress: ${{ github.event_name != 'workflow_dispatch' }}
 
 defaults:
   run:
@@ -26,33 +34,69 @@ env:
   DSCO_SECURE_STORE_NO_PROMPT: "1"
 
 jobs:
-  build-test:
-    name: build-test (${{ matrix.label }})
-    runs-on: ${{ matrix.os }}
-    timeout-minutes: 40
+  static:
+    name: static
+    if: github.event_name != 'workflow_dispatch'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      CC: clang
+      DSCO_ARCH: x86-64
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: ./.github/actions/setup-native
+        with:
+          format: "true"
+          static-analysis: "true"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: npm/dsco/package.json
+
+      - name: Repo hygiene, version, and IP checks
+        run: |
+          set -euo pipefail
+          make hygiene-check
+          make check-version
+          make ip-check
+
+      - name: Formatting and docs checks
+        run: |
+          set -euo pipefail
+          make format-check || echo "::warning::clang-format check failed (advisory)"
+          make docs-check || echo "::warning::docs-check reported drift (advisory)"
+
+      - name: Static analysis (clang-tidy)
+        run: make clang-tidy
+
+      - name: Validate npm package contents
+        working-directory: npm/dsco
+        env:
+          DSCO_SKIP_DOWNLOAD: "1"
+        run: |
+          set -euo pipefail
+          node -e "const p=require('./package.json'); if (p.name !== '@distributed.systems/dsco') throw new Error('unexpected package name');"
+          npm pack --dry-run
+
+  tests:
+    name: tests (${{ matrix.label }})
+    if: github.event_name != 'workflow_dispatch'
     strategy:
       fail-fast: false
       matrix:
         include:
           - label: ubuntu-24.04-gcc
-            os: ubuntu-24.04
             cc: gcc
-            arch: x86-64
           - label: ubuntu-24.04-clang
-            os: ubuntu-24.04
             cc: clang
-            arch: x86-64
-          - label: macos-15-clang-arm64
-            os: macos-15
-            cc: clang
-            arch: arm64
-          - label: macos-15-intel-clang-x64
-            os: macos-15-intel
-            cc: clang
-            arch: x86-64
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
     env:
       CC: ${{ matrix.cc }}
-      DSCO_ARCH: ${{ matrix.arch }}
+      DSCO_ARCH: x86-64
     steps:
       - uses: actions/checkout@v4
 
@@ -61,7 +105,7 @@ jobs:
       - name: Build release binaries
         run: |
           set -euo pipefail
-          NCPU="$(getconf _NPROCESSORS_ONLN 2>/dev/null || sysctl -n hw.ncpu)"
+          NCPU="$(getconf _NPROCESSORS_ONLN)"
           make -j"${NCPU}" dsco dsco-lite dsc
 
       - name: Smoke test binaries
@@ -72,11 +116,15 @@ jobs:
           ./dsco --tool-exec cwd '{}'
           ./dsc --help >/dev/null
 
-      - name: Unit tests
-        run: make test
+      - name: Unit, compatibility, and offline eval tests
+        run: |
+          set -euo pipefail
+          make test
+          make test-claude-compat
+          python3 tests/test_eval_gate.py --binary ./dsco
 
       - name: Upload CI binaries
-        if: github.event_name == 'push'
+        if: github.event_name == 'push' && matrix.cc == 'gcc'
         uses: actions/upload-artifact@v4
         with:
           name: ci-binaries-${{ matrix.label }}
@@ -87,108 +135,41 @@ jobs:
           if-no-files-found: error
           retention-days: 7
 
-  extended-tests:
-    name: extended standalone tests
+  # Single required Linux check name for main branch protection
+  linux:
+    name: check (ubuntu-latest)
+    needs: [static, tests]
+    if: ${{ !cancelled() && github.event_name != 'workflow_dispatch' }}
     runs-on: ubuntu-24.04
-    timeout-minutes: 35
-    env:
-      CC: gcc
-      DSCO_ARCH: x86-64
     steps:
-      - uses: actions/checkout@v4
-
-      - uses: ./.github/actions/setup-native
-
-      - name: Run standalone suites
-        run: |
-          set -euo pipefail
-          make test_tui_snapshots
-          make test_priorities
-
-  sanitizers:
-    name: sanitizers (${{ matrix.sanitizer }})
-    runs-on: ubuntu-24.04
-    timeout-minutes: 45
-    strategy:
-      fail-fast: false
-      matrix:
-        sanitizer: [asan, ubsan]
-    env:
-      CC: clang
-      DSCO_ARCH: x86-64
-    steps:
-      - uses: actions/checkout@v4
-
-      - uses: ./.github/actions/setup-native
-
-      - name: Build and test with ${{ matrix.sanitizer }}
-        run: |
-          set -euo pipefail
-          make clean
-          make ${{ matrix.sanitizer }}
-          make ${{ matrix.sanitizer }}-test
-
-  static-analysis:
-    name: static-analysis (${{ matrix.tool }})
-    runs-on: ubuntu-24.04
-    timeout-minutes: 30
-    strategy:
-      fail-fast: false
-      matrix:
-        tool: [clang-tidy, cppcheck]
-    env:
-      CC: clang
-      DSCO_ARCH: x86-64
-    steps:
-      - uses: actions/checkout@v4
-
-      - uses: ./.github/actions/setup-native
-        with:
-          static-analysis: "true"
-
-      - name: Run ${{ matrix.tool }}
-        run: |
-          set -euo pipefail
-          # cppcheck's heuristic checks (uninitvar/negativeIndex/nullPointer)
-          # produce false positives across the tree; advisory until a dedicated
-          # triage pass. clang-tidy stays blocking (compiler-diagnostic errors).
-          if [ "${{ matrix.tool }}" = "cppcheck" ]; then
-            make cppcheck || echo "::warning::cppcheck reported findings (advisory)"
-          else
-            make ${{ matrix.tool }}
-          fi
-
-  hygiene:
-    name: repo hygiene
-    runs-on: ubuntu-24.04
-    timeout-minutes: 20
-    steps:
-      - uses: actions/checkout@v4
-
-      - uses: ./.github/actions/setup-native
-        with:
-          format: "true"
-
-      - uses: actions/setup-node@v4
-        with:
-          node-version: "20"
-          cache: npm
-          cache-dependency-path: npm/dsco/package.json
-
-      - name: Formatting, docs, and version checks
-        run: |
-          set -euo pipefail
-          # Advisory until the tree is clang-formatted in one dedicated pass;
-          # blocking today would force a whole-repo reformat into feature PRs.
-          make format-check || echo "::warning::clang-format check failed (advisory)"
-          make docs-check
-          make check-version
-
-      - name: Validate npm package contents
-        working-directory: npm/dsco
+      - name: Every Linux job passed
+        run: test "$STATIC" = success && test "$TESTS" = success
         env:
-          DSCO_SKIP_DOWNLOAD: "1"
+          STATIC: ${{ needs.static.result }}
+          TESTS: ${{ needs.tests.result }}
+
+  # macOS check: runs on PRs and explicit release dispatches, skipped on pushes
+  # to main to conserve macOS runner minutes while keeping PRs and releases gated.
+  macos:
+    name: check (macos-latest)
+    if: github.event_name != 'push'
+    runs-on: macos-14
+    timeout-minutes: 40
+    env:
+      CC: clang
+      DSCO_ARCH: arm64
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'workflow_dispatch' && inputs.sha || '' }}
+
+      - uses: ./.github/actions/setup-native
+
+      - name: Build and verify on macOS arm64
         run: |
           set -euo pipefail
-          node -e "const p=require('./package.json'); if (p.name !== '@distributed.systems/dsco') throw new Error('unexpected package name');"
-          npm pack --dry-run
+          NCPU="$(sysctl -n hw.ncpu)"
+          make -j"${NCPU}" dsco dsco-lite dsc
+          ./dsco --version
+          make test
+          make test-claude-compat

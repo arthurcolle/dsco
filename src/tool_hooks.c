@@ -2,6 +2,7 @@
 
 #include "tool_hooks.h"
 
+#include "claude_compat.h"
 #include "env_config.h"
 #include "json_util.h"
 #include "process_capture.h"
@@ -219,6 +220,10 @@ bool dsco_tool_hook_before(const execution_attempt_t *attempt, const char *input
                            char *reason, size_t reason_len) {
     if (reason && reason_len)
         reason[0] = '\0';
+    if (claude_compat_active() &&
+        !claude_compat_pre_tool_use(attempt ? attempt->tool_name : NULL, input_json,
+                                    reason, reason_len))
+        return false;
     const char *path = hook_path_for(DSCO_TOOL_HOOK_BEFORE);
     if (!path || !hook_tool_selected(attempt ? attempt->tool_name : NULL))
         return true;
@@ -278,7 +283,11 @@ bool dsco_tool_hook_before(const execution_attempt_t *attempt, const char *input
 }
 
 void dsco_tool_hook_after(const execution_attempt_t *attempt, const char *result) {
-    if (!attempt || !hook_tool_selected(attempt->tool_name))
+    if (!attempt)
+        return;
+    if (claude_compat_active())
+        claude_compat_post_tool_use(attempt->tool_name, NULL, result);
+    if (!hook_tool_selected(attempt->tool_name))
         return;
 
     dsco_tool_hook_event_t event = DSCO_TOOL_HOOK_RESULT;

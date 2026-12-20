@@ -1,0 +1,73 @@
+name: Nightly
+
+# Heavyweight sanitizers, extended standalone suites, and repeated stress runs
+# execute nightly on main (and on demand) so PRs stay fast while catching UB,
+# memory bugs, and toolchain drift overnight.
+
+on:
+  schedule:
+    - cron: "17 7 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  DSCO_CI: "1"
+  DSCO_NO_SUPERVISE: "1"
+  DSCO_SECURE_STORE_NO_PROMPT: "1"
+
+jobs:
+  sanitizers:
+    name: sanitizers (${{ matrix.sanitizer }})
+    strategy:
+      fail-fast: false
+      matrix:
+        sanitizer: [asan, ubsan]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      CC: clang
+      DSCO_ARCH: x86-64
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: ./.github/actions/setup-native
+
+      - name: Build and test with ${{ matrix.sanitizer }}
+        run: |
+          set -euo pipefail
+          make clean
+          make ${{ matrix.sanitizer }}
+          make ${{ matrix.sanitizer }}-test
+
+  extended-and-stress:
+    name: extended & stress (${{ matrix.run }}/3)
+    strategy:
+      fail-fast: false
+      matrix:
+        run: [1, 2, 3]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    env:
+      CC: gcc
+      DSCO_ARCH: x86-64
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: ./.github/actions/setup-native
+
+      - name: Run standalone suites and compatibility stress
+        run: |
+          set -euo pipefail
+          NCPU="$(getconf _NPROCESSORS_ONLN)"
+          make -j"${NCPU}" dsco
+          make test-claude-compat
+          if [ "${{ matrix.run }}" = "1" ]; then
+            make test_tui_snapshots
+            make test_priorities
+          fi

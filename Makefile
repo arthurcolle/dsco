@@ -157,7 +157,7 @@ ASYNC_LIBRARY_OBJS = $(addprefix $(BUILD_DIR)/async-library/,$(addsuffix .o,$(AS
 
 TEST_SRC_NAMES = test.c
 
-SRC_NAMES += native_app.c native_app_store.c native_workbench_state.c
+SRC_NAMES += native_app.c native_app_store.c native_workbench_state.c claude_compat.c
 SRCS = $(addprefix $(SRC_DIR)/, $(SRC_NAMES))
 # GSL vendored sources (compiled as separate objects)
 GSL_OBJS = $(GSL_SRCS:gsl/src/%.c=$(OBJ_DIR)/gsl_%.o)
@@ -2577,3 +2577,16 @@ test-model-catalog-pricing:
 	$(BUILD_DIR)/test_model_catalog_pricing
 	$(CC) -std=c11 -D_DARWIN_C_SOURCE -D_GNU_SOURCE -ffunction-sections -fdata-sections -Iinclude $$(pkg-config --cflags libcurl) tests/test_dynamic_catalog_pricing.c src/model_pricing.c src/json_util.c $$(pkg-config --libs libcurl) -lpthread -Wl,-dead_strip -o $(BUILD_DIR)/test_dynamic_catalog_pricing
 	$(BUILD_DIR)/test_dynamic_catalog_pricing
+
+# ── Single-command local/CI verification gate ──────────────────────────────
+.PHONY: hygiene-check test-claude-compat check
+hygiene-check:
+	./scripts/repo-hygiene-check.sh
+
+test-claude-compat: $(TARGET)
+	python3 tests/test_claude_compat.py -v
+
+check: hygiene-check check-version $(TARGET) test-claude-compat
+	./$(TARGET) --version >/dev/null
+	./$(TARGET) --tool-exec cwd '{}' >/dev/null
+	@echo "dsco check: OK"
