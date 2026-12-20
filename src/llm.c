@@ -3,6 +3,7 @@
 #include "event_stream.h"
 #include "provider_events.h"
 #include "llm.h"
+#include "claude_compat.h"
 #include "context_archive.h"
 #include "context_eviction.h"
 #include "input_budget.h"
@@ -578,7 +579,7 @@ const char *llm_get_custom_system_prompt(void) {
     return dsco_workspace_prompt();
 }
 
-const char *llm_get_custom_system_prompt_for_session(const session_state_t *session) {
+static const char *base_custom_system_prompt_for_session(const session_state_t *session) {
     const char *override = getenv("DSCO_SYSTEM_PROMPT");
     if (override && *override)
         return override;
@@ -591,6 +592,29 @@ const char *llm_get_custom_system_prompt_for_session(const session_state_t *sess
     if (mode && (!strcasecmp(mode, "off") || !strcasecmp(mode, "none")))
         return NULL;
     return dsco_workspace_direct_prompt();
+}
+
+const char *llm_get_custom_system_prompt_for_session(const session_state_t *session) {
+    const char *base = base_custom_system_prompt_for_session(session);
+    const char *suffix = claude_compat_system_prompt_suffix();
+    if (!suffix || !suffix[0])
+        return base;
+    static char *s_combined = NULL;
+    size_t blen = (base && base[0]) ? strlen(base) : 0;
+    size_t slen = strlen(suffix);
+    char *next = realloc(s_combined, blen + slen + 4);
+    if (!next)
+        return base ? base : suffix;
+    s_combined = next;
+    if (blen > 0) {
+        memcpy(s_combined, base, blen);
+        s_combined[blen] = '\n';
+        s_combined[blen + 1] = '\n';
+        memcpy(s_combined + blen + 2, suffix, slen + 1);
+    } else {
+        memcpy(s_combined, suffix, slen + 1);
+    }
+    return s_combined;
 }
 
 /* ── Debug logging for failed requests ─────────────────────────────────── */

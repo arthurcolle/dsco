@@ -12,6 +12,7 @@
 #include "tool_assurance.h"
 #include "headless_tool_guard.h"
 #include "agent.h"
+#include "claude_compat.h"
 #include "critical_stamp.h"
 #include "tool_telemetry.h"
 #include "agent_event.h"
@@ -11602,6 +11603,25 @@ bool agent_run(const char *api_key, const char *model, const char *topology_name
                                   sr.parsed.stop_reason);
             journal_turn_checkpoint(turns, session.model, &sr.usage, accounted_turn_cost,
                                     sr.parsed.stop_reason);
+            if (claude_compat_active()) {
+                const char *cc_txt = NULL;
+                for (int bi = 0; bi < sr.parsed.count; bi++) {
+                    if (sr.parsed.blocks[bi].type &&
+                        strcmp(sr.parsed.blocks[bi].type, "text") == 0 &&
+                        sr.parsed.blocks[bi].text && sr.parsed.blocks[bi].text[0]) {
+                        cc_txt = sr.parsed.blocks[bi].text;
+                        break;
+                    }
+                }
+                claude_compat_on_session_start(NULL);
+                claude_compat_record_assistant_usage(
+                    session.model,
+                    sr.usage.input_tokens,
+                    sr.usage.cache_creation_input_tokens,
+                    sr.usage.cache_read_input_tokens,
+                    sr.usage.output_tokens,
+                    cc_txt);
+            }
             autosave(&conv, &session);
             last_turn_usage = sr.usage;
             last_turn_cost_usd = accounted_turn_cost;
@@ -13354,6 +13374,8 @@ bool agent_run(const char *api_key, const char *model, const char *topology_name
                 !goal_is_active(&session);
             json_free_response(&sr.parsed);
             arena_reset(&turn_arena);
+            if (done && claude_compat_active())
+                claude_compat_fire_stop();
             if (voice_handoff) {
                 if (done) prompt_done = true;
                 baseline_log("agent", "voice_handoff", "completed response/tool boundary", NULL);

@@ -1,4 +1,5 @@
 #include "mcp.h"
+#include "claude_compat.h"
 #include "cancel_wait.h"
 #include "timeout_policy.h"
 #include "mcp_response.h"
@@ -2156,6 +2157,9 @@ static void mcp_collect_configured(mcp_registry_t *reg, pending_list_t *collect)
         return;
     char path[1024];
     g_collect = collect;
+    const char *explicit_cfg = getenv("DSCO_MCP_CONFIG_FILE");
+    if (explicit_cfg && explicit_cfg[0])
+        load_json_config(reg, explicit_cfg, "cli:mcp-config", true, true);
     snprintf(path, sizeof(path), "%s/.dsco/mcp.json", home);
     load_json_config(reg, path, "dsco:mcp", true, true);
     snprintf(path, sizeof(path), "%s/.dsco/config.json", home);
@@ -2229,6 +2233,44 @@ int mcp_init(mcp_registry_t *reg) {
     }
 
     reg->loaded = true;
+    if (claude_compat_active()) {
+        int added_cap = reg->tool_count > 0 ? reg->tool_count : 1;
+        char **added_bufs = calloc((size_t)added_cap, sizeof(char *));
+        int added_n = 0;
+        const char *failed[MCP_MAX_SERVERS];
+        int failed_n = 0;
+        if (added_bufs) {
+            for (int t = 0; t < reg->tool_count; t++) {
+                int sidx = reg->tools[t].server_idx;
+                const char *sname = (sidx >= 0 && sidx < reg->server_count)
+                                        ? reg->servers[sidx].name
+                                        : "";
+                const char *rname = reg->tools[t].remote_name[0]
+                                        ? reg->tools[t].remote_name
+                                        : reg->tools[t].name;
+                size_t need = strlen(sname) + strlen(rname) + 16;
+                char *buf = malloc(need);
+                if (buf) {
+                    if (strncmp(rname, "mcp__", 5) == 0)
+                        snprintf(buf, need, "%s", rname);
+                    else
+                        snprintf(buf, need, "mcp__%s__%s", sname, rname);
+                    added_bufs[added_n++] = buf;
+                }
+            }
+        }
+        for (int s = 0; s < reg->server_count && failed_n < MCP_MAX_SERVERS; s++) {
+            if (!reg->servers[s].initialized)
+                failed[failed_n++] = reg->servers[s].name;
+        }
+        claude_compat_record_mcp_delta((const char *const *)added_bufs, added_n,
+                                       failed, failed_n);
+        if (added_bufs) {
+            for (int i = 0; i < added_n; i++)
+                free(added_bufs[i]);
+            free(added_bufs);
+        }
+    }
     return reg->tool_count;
 }
 

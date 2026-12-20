@@ -2921,7 +2921,9 @@ static bool openai_model_uses_max_completion_tokens(const char *provider_name,
     const char *m = openai_family_request_model(provider_name, request_model);
     if (!m)
         return false;
-    return strncmp(m, "gpt-5", 5) == 0 || strncmp(m, "o1", 2) == 0 ||
+    return strncmp(m, "gpt-5", 5) == 0 || strncmp(m, "gpt-6", 5) == 0 ||
+           strncmp(m, "gpt-7", 5) == 0 || strncmp(m, "gpt-8", 5) == 0 ||
+           strncmp(m, "gpt-9", 5) == 0 || strncmp(m, "o1", 2) == 0 ||
            strncmp(m, "o3", 2) == 0 || strncmp(m, "o4", 2) == 0;
 }
 

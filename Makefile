@@ -157,7 +157,7 @@ ASYNC_LIBRARY_OBJS = $(addprefix $(BUILD_DIR)/async-library/,$(addsuffix .o,$(AS
 
 TEST_SRC_NAMES = test.c
 
-SRC_NAMES += native_app.c native_app_store.c native_workbench_state.c
+SRC_NAMES += native_app.c native_app_store.c native_workbench_state.c claude_compat.c
 SRCS = $(addprefix $(SRC_DIR)/, $(SRC_NAMES))
 # GSL vendored sources (compiled as separate objects)
 GSL_OBJS = $(GSL_SRCS:gsl/src/%.c=$(OBJ_DIR)/gsl_%.o)
